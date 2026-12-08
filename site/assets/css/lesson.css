@@ -1,0 +1,285 @@
+.lesson-page {
+  padding-top: clamp(16px, 2.5vw, 30px);
+}
+
+.lesson-trail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(18px, 3vw, 32px);
+}
+
+.lesson-columns {
+  display: grid;
+  grid-template-columns: clamp(145px, 16vw, 205px) minmax(0, 850px);
+  gap: clamp(28px, 5vw, 70px);
+}
+
+.lesson-nav nav {
+  position: sticky;
+  top: 22px;
+  display: grid;
+  align-content: start;
+  border-left: 2px solid var(--line);
+  padding-left: 18px;
+}
+
+.lesson-nav strong {
+  margin-bottom: 9px;
+  font-size: .94rem;
+}
+
+.lesson-nav a,
+.mobile-lesson-nav nav a {
+  display: block;
+  padding-block: 7px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .9rem;
+}
+
+.lesson-nav a:hover,
+.mobile-lesson-nav nav a:hover {
+  color: var(--teal);
+  text-decoration: underline;
+}
+
+.mobile-lesson-nav { display: none; }
+.lesson-body { min-width: 0; }
+.lesson-body > section[id], .lesson-observe { scroll-margin-top: 16px; }
+.lesson-body h1, .writing-practice h2, .transfer-task h2 {
+  font-family: var(--serif);
+  line-height: 1.18;
+}
+
+.lesson-body h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.2vw, 3.65rem);
+  letter-spacing: -.04em;
+}
+
+.lesson-intro {
+  margin: 14px 0 24px;
+  max-width: 40em;
+  font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+  line-height: 1.75;
+}
+
+.lesson-lab {
+  border: 1px solid #adc6bb;
+  border-radius: 9px;
+  overflow: clip;
+  background: #fff;
+}
+
+.lab-toolbar {
+  padding: 12px clamp(12px, 2.5vw, 24px) 17px;
+  border-bottom: 1px solid var(--line);
+  background: var(--wash);
+}
+
+.lab-controls-title, .panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lab-controls-title h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.lesson-quiet, .lab-small {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.lesson-quiet { padding: 3px; text-decoration: underline; text-underline-offset: .24em; }
+.lab-modes { display: flex; gap: 7px; }
+
+.lab-modes button, .lab-small {
+  border: 1px solid #b6cbc1;
+  border-radius: 5px;
+  background: white;
+}
+
+.lab-modes button {
+  min-height: 44px;
+  padding: .35em clamp(12px, 1.6vw, 20px);
+  font-size: .92rem;
+  color: var(--ink);
+}
+
+.lab-small { padding: 4px 12px; }
+.lab-modes button:hover, .lab-small:hover:enabled { border-color: var(--teal); background: #edf6f1; }
+.lab-modes button[aria-pressed="true"] { color: white; border-color: var(--teal); background: var(--teal); }
+.lab-small:disabled { cursor: default; color: #607269; background: #ebefeb; }
+
+.lab-stage {
+  position: relative;
+  min-height: 244px;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.lab-list h3, .lab-row-main {
+  padding-inline: clamp(12px, 2.5vw, 24px);
+}
+
+.lab-list h3 { margin: 0; padding-block: 12px 9px; color: var(--muted); font-size: .84rem; }
+#model-list { list-style: none; margin: 0; padding: 0; }
+.lab-row { border-top: 1px solid #e0e7df; }
+.lab-row.is-selected { background: #edf5ef; }
+.lab-row:focus-within { box-shadow: inset 3px 0 var(--teal); }
+.lab-row-main { display: grid; grid-template-columns: minmax(62px, .42fr) minmax(80px, 1fr) auto; align-items: center; gap: 8px; min-height: 60px; }
+.lab-model { font-family: Georgia, var(--serif); font-weight: 700; font-size: 1.22rem; }
+.lab-purpose { font-size: .93rem; color: var(--muted); }
+.lab-open {
+  min-height: 44px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  font-size: .91rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.lab-drawer {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(58%, 365px);
+  padding: 11px clamp(12px, 2vw, 22px) 17px;
+  border-left: 1px solid #aac4b8;
+  background: #f8fcf7;
+  box-shadow: -6px 0 16px #193b2b15;
+  overflow-y: auto;
+}
+
+.lab-drawer.is-opening { animation: lesson-drawer-in 180ms cubic-bezier(.2,.7,.25,1) both; }
+@keyframes lesson-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.panel-top { min-height: 44px; color: var(--muted); font-size: .84rem; }
+.panel-top button { flex: none; }
+.spec-body h3 {
+  margin: 8px 0 10px;
+  font-family: Georgia, var(--serif);
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.spec-body dl, .lab-inline dl { margin: 0; font-size: .9rem; }
+.spec-body dl div, .lab-inline dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1px 9px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.spec-body dt, .lab-inline dt { color: var(--muted); }
+.spec-body dd, .lab-inline dd { margin: 0; font-weight: 650; }
+.lab-detail { padding: 10px clamp(12px, 2.5vw, 24px) 18px; }
+.lab-detail .spec-body { max-width: 540px; }
+.lab-inline { padding: 0 clamp(12px, 2.5vw, 24px) 12px; }
+.lab-inline dl { max-width: 410px; }
+.lab-inline dl div { padding: 5px 0; }
+.lesson-observe {
+  display: flex;
+  align-items: baseline;
+  gap: .85em;
+  margin: 15px 0 0;
+  padding: 11px 15px;
+  border-inline-start: 3px solid #bd7d39;
+  background: #f6efdf;
+}
+
+.lesson-observe strong { color: var(--warm); flex: none; }
+.related-term { margin: 12px 0 24px; color: var(--muted); font-size: .94rem; }
+.related-term strong { color: var(--ink); }
+.related-term a { display: inline-block; }
+
+.writing-practice {
+  padding: clamp(16px, 2.5vw, 25px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--wash);
+}
+
+.writing-practice h2, .transfer-task h2 { margin: 0 0 10px; font-size: clamp(1.4rem, 2.2vw, 1.75rem); }
+.writing-practice label { display: block; }
+.writing-practice textarea {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  padding: .7em .85em;
+  margin: 12px 0 6px;
+  border: 1px solid #a1bbae;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.draft-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 13px; }
+#draft-status, .lesson-feedback { color: var(--muted); font-size: .84rem; }
+.practice-reference { margin-top: 14px; border-top: 1px solid #c4d4c8; }
+.practice-reference summary, .transfer-task summary, .mobile-lesson-nav summary {
+  min-height: 44px;
+  padding-block: 10px 6px;
+  color: var(--teal);
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 600;
+}
+
+.practice-reference blockquote {
+  margin: 6px 0 0;
+  padding-inline-start: 13px;
+  border-inline-start: 2px solid #a4c6b6;
+}
+
+.transfer-task { margin: 28px 0 10px; }
+.transfer-task p { margin: 8px 0; max-width: 40em; }
+.transfer-task > a { display: inline-block; padding-block: 6px; }
+.transfer-task summary { font-size: .93rem; }
+.lesson-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 800px) {
+  .lesson-columns { display: block; }
+  .lesson-nav { display: none; }
+  .mobile-lesson-nav { display: block; position: relative; font-size: .86rem; }
+  .mobile-lesson-nav summary { padding: 10px 6px; }
+  .mobile-lesson-nav nav { position: absolute; right: 0; z-index: 2; width: 155px; padding: 5px 13px 7px; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; }
+  .mobile-lesson-nav nav a { min-height: 44px; padding-block: 10px; }
+}
+
+@media (max-width: 520px) {
+  .lesson-page { padding-top: 7px; }
+  .lesson-trail { margin-bottom: 12px; }
+  .lesson-trail .breadcrumb { font-size: .79rem; }
+  .lesson-body h1 { font-size: clamp(1.95rem, 8.2vw, 2.62rem); }
+  .lesson-intro { margin: 11px 0 18px; }
+  .lab-controls-title { gap: 5px; }
+  .lab-controls-title h2 { font-size: .92rem; }
+  .lab-toolbar { padding: 5px 11px 12px; }
+  .lab-modes { gap: 5px; }
+  .lab-modes button { flex: 1; padding-inline: 5px; }
+  .lab-row-main { grid-template-columns: minmax(57px, .54fr) minmax(64px, 1fr) auto; gap: 3px; }
+  .lab-drawer { width: max(60%, 174px); padding-inline: 12px; }
+  .lab-drawer .spec-body dl div { gap: 2px 5px; }
+  .lab-drawer .spec-body dl { font-size: .84rem; }
+  .lesson-observe { padding: 9px 12px; gap: .6em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-drawer.is-opening { animation: none; }
+}

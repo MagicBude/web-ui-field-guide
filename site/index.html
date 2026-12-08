@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="给第一次用 AI 做网站的人。用交互示例认识页面，按自己的说法查术语，把想要的效果写成一句需求。">
+  <title>网页表达课 · 把想做的网页讲给 AI 听</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body>
+  <header data-site-header data-root="./" data-active="home"></header>
+  <main class="container" id="main">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-intro">
+        <h1 id="home-title">先看懂网页，<br>再讲给 <span lang="en">AI</span> 听。</h1>
+        <p>“上面那一整条叫什么？”从一张书店活动页开始，点出你想改的地方，学会把它说给 AI。</p>
+        <a class="button start-lesson" href="learn/page-anatomy/index.html">第一课 · 认识一张完整网页 <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="map-preview">
+        <figcaption><strong>山页书店 · 页面拆解</strong><span>点选一块看讲解</span></figcaption>
+        <a class="map-row map-mast" href="learn/page-anatomy/index.html#header"><span class="mini-mast"><b>山页书店</b><small>活动　 到店</small></span><span class="map-callout">页眉</span></a>
+        <a class="map-row map-lead" href="learn/page-anatomy/index.html#hero"><span class="mini-hero"><strong>周末，<br>一起读山。</strong><i class="mini-cover" aria-hidden="true">山</i></span><span class="map-callout">主视觉 <small>Hero</small></span></a>
+        <a class="map-row map-body" href="learn/page-anatomy/index.html#section"><span class="mini-section"><b>本周场次</b><span>林间手记</span><span>河流来信</span></span><span class="map-callout">内容分区</span></a>
+        <a class="map-row map-end" href="learn/page-anatomy/index.html#footer"><span class="mini-footer">山页书店　·　开放时间与地址</span><span class="map-callout">页脚</span></a>
+      </figure>
+    </section>
+    <section class="home-search" aria-labelledby="search-title">
+      <h2 id="search-title">按现象搜索</h2>
+      <div>
+        <form action="search/index.html" method="get" role="search" class="home-search-field" id="home-search-form">
+          <span class="search-lens" aria-hidden="true"></span>
+          <input type="search" name="q" aria-label="用自己的话描述想找的效果" placeholder="试试输入「弹窗底下还能滑」">
+          <button type="submit">搜索</button>
+        </form>
+        <p class="suggested-queries">也可以搜 <a href="search/index.html?q=导航区">导航区</a><a href="search/index.html?q=从右边滑出来">从右边滑出来</a></p>
+      </div>
+    </section>
+    <section class="home-paths" aria-labelledby="paths-title">
+      <h2 id="paths-title">接下来想学什么？</h2>
+      <a href="learn/index.html"><strong>学做网页</strong><span>跟着一个具体任务比较做法，写出自己的要求。</span><i aria-hidden="true">↗</i></a>
+      <a href="terms/index.html"><strong>查术语</strong><span>用自己的话找到界面部件、动作或状态的名字。</span><i aria-hidden="true">↗</i></a>
+      <a href="examples/index.html"><strong>看示例</strong><span>试一试页面怎么变化，再比较哪种做法合适。</span><i aria-hidden="true">↗</i></a>
+    </section>
+  </main>
+  <footer data-site-footer data-root="./"></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>把面板出现的过程讲清楚 · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/studies.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/studies.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="learn"></header>
+  <main id="main" class="container guide-page">
+    <nav aria-label="当前位置" class="breadcrumb"><a href="../index.html">学做网页</a><span aria-hidden="true">/</span><span>动效与分镜</span></nav>
+    <header class="guide-head"><p>我说“弹出来柔和一点”，AI 怎么知道我想看的是什么？</p><h1>把面板出现的过程讲清楚</h1><p>把一次打开入场券的动作拆成三幅画。先看点之前，再看移动途中，最后看券停在哪里。</p></header>
+    <section class="guide-demo" id="compare" aria-labelledby="compare-title">
+  <header><h2 id="compare-title">沿着同一次动作找三个时刻</h2>
+  <fieldset class="study-options"><legend>选择要停住的画面</legend>
+  <label><input name="story" type="radio" value="before" checked> 点之前</label>
+  <label><input name="story" type="radio" value="moving"> 移动中</label>
+  <label><input name="story" type="radio" value="after"> 停稳后</label></fieldset></header>
+  <figure class="story-figure"><div class="story-frame" aria-hidden="true"><div class="story-home"><small>我的活动</small><strong>河岸走读</strong><span>查看入场券</span></div>
+  <b class="story-shade"></b><div class="story-ticket"><small>入场券</small><strong>河岸走读</strong><span>上午场 · 单人入场</span></div></div>
+  <figcaption><span class="story-before">点之前能看到“查看入场券”入口，券还在画面之外。</span><span class="story-moving">底层页面变暗，券的上边缘越过底边，先露出标题。</span><span class="story-after">券贴着底边停稳，场次和入场人数都能读清。</span></figcaption></figure>
+</section>
+    <div class="guide-explain"><section><h2>给动作一个起点和落点</h2><p>在动手实现以前，把关键时刻分别画下来，叫<strong>分镜（Storyboard）</strong>。先写触发动作，再指出哪个对象在动、从哪里出发、最后停在哪儿。这三幅画就能帮助两个人对齐预期。</p><p>还可以规定时间与节奏。比如让券在约四分之一秒内从下方升起，接近底边时放慢。若读者在系统中选择了减少动态效果，就直接显示停稳的画面。</p></section><section class="guide-assignment"><h2>换一个任务</h2><p>假如面板负责提示“还有一项没有填写”，它出现以后，读者怎样回到对应输入框？为你的落点画面加上这条操作说明。</p><details><summary>看看本例可以怎样写给 AI</summary><blockquote>点“查看入场券”后，券从屏幕底边升起，背景变暗。停住时能完整读到场次；关闭后回到刚才的按钮。开启减少动态效果时直接显示最终位置。</blockquote></details></section></div>
+    <p class="guide-next"><a href="../../examples/panel-motion/index.html">试三种进场方式，找出最合适的一种 →</a></p>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

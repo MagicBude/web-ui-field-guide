@@ -1,0 +1,4175 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页表达课 · 内容手册</title>
+<style>
+:root{--ink:#192c42;--blue:#234d9f;--line:#c7d4e4;--paper:#fff;font-family:Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.8;scroll-padding-top:4.6rem}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line);background:#f5f8fc}nav,main{max-width:64rem;margin:0 auto;padding:0 clamp(1rem,4vw,3rem)}nav{display:flex;align-items:center;gap:.2rem 1rem;flex-wrap:wrap;padding-block:.65rem}nav a{font-weight:650;font-size:.94rem;text-decoration:none}main{padding-bottom:5rem}article{min-width:0;padding:2rem 0 1rem;border-top:1px solid var(--line);overflow-wrap:anywhere}article:first-child{border:0}h1,h2,h3,h4{line-height:1.4;text-wrap:balance}h1{font-size:clamp(1.8rem,3vw,2.6rem);margin:0 0 1rem}h2{font-size:1.48rem;margin-top:1.8rem}h3{font-size:1.2rem}a{color:var(--blue);text-underline-offset:.16em}a:focus-visible,summary:focus-visible{outline:3px solid #a64900;outline-offset:3px}li+li{margin-top:.3rem}p,ul,ol,blockquote{max-width:56rem}blockquote{margin:1rem 0;border-left:4px solid #e1a43e;background:#fff6de;padding:.3rem 1rem}table{width:100%;border-collapse:collapse;font-size:.97rem}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:.55rem .65rem}th{background:#eef3fb}td:first-child{min-width:5em}pre{overflow-x:auto;background:#eef3fb;padding:1rem;border-radius:6px}code{font-family:"Cascadia Mono",Consolas,monospace;font-size:.94em}img{max-width:100%}.jump{font-size:.9rem}summary{cursor:pointer}article [id]{scroll-margin-top:1rem}@media(max-width:540px){:root{scroll-padding-top:6rem}nav{gap:.25rem .8rem}article{padding-top:1.4rem}table{display:block;overflow-x:auto}th,td{min-width:7rem}}@media print{header,.jump{display:none}article{break-before:page}article:first-child{break-before:auto}table{font-size:.9rem}}
+</style></head><body><header><nav aria-label="内容目录"><a href="#readme">网页表达课</a><a href="#terms--readme">术语</a><a href="#ui-design--readme">界面</a><a href="#workbenches--readme">工作台</a><a href="#motion--readme">动效</a><a href="content/examples/terms.html">打开交互词典</a></nav></header><main>
+<article id="readme">
+<h1 id="readme--ai">把你想要的网页讲给 AI 听</h1>
+<p>“手指往左拖了一半，我希望这张卡片也跟到一半。”你已经描述出了一个可以动手检查的效果。接下来可以查它叫什么，看看另一种做法，再决定自己想要哪一种。</p>
+<table>
+<thead>
+<tr>
+<th>从你的问题开始</th>
+<th>去哪里找</th>
+<th>可以试什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我见过这个效果，可不知道名字。</td>
+<td><a href="#terms--readme">术语词典 · 142 条</a></td>
+<td>查“手指按下去”“滚动”“键盘挡住”，从看到的现象找到词和例子。</td>
+</tr>
+<tr>
+<td>明明放了相同的内容，为什么有些页面更容易用？</td>
+<td><a href="#ui-design--readme">界面设计</a></td>
+<td>选择展示品牌、查产品或完成任务，比较首屏先放什么。</td>
+</tr>
+<tr>
+<td>我要让 AI 做一个工作台，第一步怎么说？</td>
+<td><a href="#workbenches--readme">工作台设计</a></td>
+<td>从一个人的一天开始，写出第一屏、一个核心动作和第二天回来时的数据。</td>
+</tr>
+<tr>
+<td>我想让某个画面动起来，怎么说清楚顺序和节奏？</td>
+<td><a href="#motion--readme">动效与分镜</a></td>
+<td>把同一个变化拆成开始、中途和结束，判断由时间还是由访客控制进度。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="readme--section">从一个亲手能做的例子开始</h2>
+<p>打开<a href="content/examples/terms.html#scroll-lock">滚动穿透的示例</a>，把商品列表滑到中间，点“筛选”，再试着滚动。先试“没锁滚动”，再试“锁了滚动”，看关闭筛选后，刚才那一行还在不在眼前。把观察写成一句需求，例如：“打开筛选时让底下的列表停在原处，关闭后还能接着看刚才的商品。”</p>
+<p>想换个效果，可以直接在<a href="content/examples/terms.html">交互词典</a>里用自己的话搜索。142 个词条中，130 条配有图解，43 条附有动手演示，二者有重叠。下载仓库后，用浏览器打开 <code>docs/index.html</code> 可以连续阅读四个模块，词典也可离线使用。</p>
+<h2 id="readme--section-1">查原始资料</h2>
+<p>四个模块都标有上游版本。可查看<a href="#sources">来源与许可</a>，也可以<a href="content/finesse-reference-texts.zip">下载原始参考文本</a>，对照完整技能定义、55 份参考文档和五份术语数据。</p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="terms--readme">
+<h1 id="terms--readme--section">按现象找网页术语</h1>
+<p>看到一个效果却不知道叫什么？在本页用浏览器查找（Ctrl+F，macOS 用 ⌘F），输入一句可能说出口的话，例如“按钮被挡住”“变化太生硬”或“宽度对不上”。点进词条，先看它是什么意思，再拿需求例句和检查方法去试自己的页面。</p>
+<h2 id="terms--readme--section-1">按使用场景浏览</h2>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th style="text-align: right;">条数</th>
+<th>可以先看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#terms--web">通用网页</a></td>
+<td style="text-align: right;">57</td>
+<td>从网页上能点到、看到的东西学起。先找出按钮或面板，再观察它在输入、等待、成功和失败时怎么变。</td>
+</tr>
+<tr>
+<td><a href="#terms--h5">移动网页</a></td>
+<td style="text-align: right;">30</td>
+<td>拿起手机，留意手指、屏幕边缘、键盘和浏览器工具栏。H5 在这里指能在移动浏览器或应用内打开的网页。</td>
+</tr>
+<tr>
+<td><a href="#terms--motion">动效与视觉</a></td>
+<td style="text-align: right;">35</td>
+<td>先指出哪个对象动了、怎样停下，再比较排版、材质和层级。阅读时可以只改一个条件来观察差别。</td>
+</tr>
+<tr>
+<td><a href="#terms--mp">微信小程序</a></td>
+<td style="text-align: right;">10</td>
+<td>本页讨论微信小程序的页面、分享、通知和云服务。准备制作时，平台接口、配额与审核条件应查对应功能的当前文档。</td>
+</tr>
+<tr>
+<td><a href="#terms--base">网页基础</a></td>
+<td style="text-align: right;">10</td>
+<td>从看得见的现象入手，理解浏览器如何排版、加载资源和保留状态，方便你把一个问题讲给开发者或 AI。</td>
+</tr>
+</tbody>
+</table>
+<p>五类共 <strong>142 条</strong>。每条保留了上游词库的中英文名、常见说法、别名和关联词。需求举例与操作检查按本教材的阅读场景编写。词条中的交互词典链接可在本地浏览器打开；从 GitHub 阅读 Markdown 时，HTML 链接可能先进入源码页。</p>
+<p>词库改编自西瓜同学的 finesse-term。详见<a href="#sources">来源与许可</a>。</p>
+<h2 id="terms--readme--section-2">听起来像哪一种</h2>
+<p>每行列出这个词条收录的日常说法；如果搜不到整句，可以换成较短的关键词，例如“滑”“键盘”“筛选”。</p>
+<h3 id="terms--readme--section-3">通用网页</h3>
+<table>
+<thead>
+<tr>
+<th>我可能会这样说</th>
+<th>看这个词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鼠标放上去、鼠标移上去、指上去、经过的时候变、悬浮变色、滑过变</td>
+<td><a href="#terms--web--term-hover-state">悬停态</a></td>
+</tr>
+<tr>
+<td>点下去有反馈、按下去、点一下有反应、按着的时候、点了没反应</td>
+<td><a href="#terms--web--term-active-state">按下态</a></td>
+</tr>
+<tr>
+<td>那个蓝框好丑、点完有个框、去掉描边、Tab 键、键盘操作</td>
+<td><a href="#terms--web--term-focus-visible">焦点态</a></td>
+</tr>
+<tr>
+<td>变灰、点不了、不能点、先不让点、灰色的按钮</td>
+<td><a href="#terms--web--term-disabled-state">禁用态</a></td>
+</tr>
+<tr>
+<td>没有数据的时候、一条都没有、新用户打开、空空的、什么都没有时</td>
+<td><a href="#terms--web--term-empty-state">空状态</a></td>
+</tr>
+<tr>
+<td>转圈、加载中、等数据的时候、loading、在读取</td>
+<td><a href="#terms--web--term-loading-state">加载态</a></td>
+</tr>
+<tr>
+<td>先显示灰块、占位、假的框先撑着、别让页面跳</td>
+<td><a href="#terms--web--term-skeleton">骨架屏</a></td>
+</tr>
+<tr>
+<td>加载失败、报错的时候、网断了、接口挂了怎么显示</td>
+<td><a href="#terms--web--term-error-state">错误态</a></td>
+</tr>
+<tr>
+<td>加个小提示、放上去出现说明、鼠标停住显示文字、解释一下这个图标</td>
+<td><a href="#terms--web--term-tooltip">文字提示</a></td>
+</tr>
+<tr>
+<td>点一下弹个小框、旁边弹出来、冒出一个面板</td>
+<td><a href="#terms--web--term-popover">气泡卡片</a></td>
+</tr>
+<tr>
+<td>弹个窗、中间弹出来、盖住整页、弹出对话框</td>
+<td><a href="#terms--web--term-modal">模态框</a></td>
+</tr>
+<tr>
+<td>从旁边推出来、右边滑出、侧边弹出面板、别跳走看详情</td>
+<td><a href="#terms--web--term-drawer">抽屉</a></td>
+</tr>
+<tr>
+<td>提示一下就消失、飘个提示、弹个成功、一闪而过</td>
+<td><a href="#terms--web--term-toast">轻提示</a></td>
+</tr>
+<tr>
+<td>删除前问一下、再确认一次、怕误删、你确定吗</td>
+<td><a href="#terms--web--term-confirm-dialog">二次确认</a></td>
+</tr>
+<tr>
+<td>能反悔吗、撤回、删错了怎么办、恢复一下</td>
+<td><a href="#terms--web--term-undo">撤销</a></td>
+</tr>
+<tr>
+<td>点开一列、下拉选、收进菜单里、三个点那个</td>
+<td><a href="#terms--web--term-dropdown">下拉菜单</a></td>
+</tr>
+<tr>
+<td>并排切换、几个选项挨着、点一个亮一个</td>
+<td><a href="#terms--web--term-segmented">分段控件</a></td>
+</tr>
+<tr>
+<td>分几个页签、上面切换、分类看、几栏切换</td>
+<td><a href="#terms--web--term-tabs">标签页</a></td>
+</tr>
+<tr>
+<td>分几步、一步一步来、第一步第二步、填完再下一步</td>
+<td><a href="#terms--web--term-stepper">步骤条</a></td>
+</tr>
+<tr>
+<td>知道自己在哪、上面显示路径、怎么退回去</td>
+<td><a href="#terms--web--term-breadcrumb">面包屑</a></td>
+</tr>
+<tr>
+<td>翻页、分页显示、太多了分开、页码</td>
+<td><a href="#terms--web--term-pagination">分页</a></td>
+</tr>
+<tr>
+<td>滚到底自动加载、一直往下滑、不用点加载更多</td>
+<td><a href="#terms--web--term-infinite-scroll">无限滚动</a></td>
+</tr>
+<tr>
+<td>几万条卡、列表太长卡顿、数据量大滚不动</td>
+<td><a href="#terms--web--term-virtual-list">虚拟列表</a></td>
+</tr>
+<tr>
+<td>太长了省略、显示不下、只显示两行、加个点点点</td>
+<td><a href="#terms--web--term-truncate">文本省略</a></td>
+</tr>
+<tr>
+<td>滚动时固定、吸顶、表头别滚走、一直在上面、一滚下去提醒就没了、往下滚它别动</td>
+<td><a href="#terms--web--term-sticky">粘性定位</a></td>
+</tr>
+<tr>
+<td>手机上也要能看、屏幕小的时候、自适应、缩小窗口</td>
+<td><a href="#terms--web--term-responsive-breakpoint">断点</a></td>
+</tr>
+<tr>
+<td>排整齐、分成几列、对不齐、看着乱</td>
+<td><a href="#terms--web--term-grid-layout">栅格</a></td>
+</tr>
+<tr>
+<td>图片加载完页面跳、先占住位置、图比例不一样</td>
+<td><a href="#terms--web--term-aspect-ratio">宽高比容器</a></td>
+</tr>
+<tr>
+<td>被盖住了、显示不出来、在底下、被挡住</td>
+<td><a href="#terms--web--term-z-index-layer">层级</a></td>
+</tr>
+<tr>
+<td>点了马上变、别等接口、秒响应、不要转圈</td>
+<td><a href="#terms--web--term-optimistic-update">乐观更新</a></td>
+</tr>
+<tr>
+<td>打一个字请求一次、别请求那么频繁、输入完再搜、太卡了</td>
+<td><a href="#terms--web--term-debounce-throttle">防抖 / 节流</a></td>
+</tr>
+<tr>
+<td>图片太多加载慢、滚到了再加载、打开好慢</td>
+<td><a href="#terms--web--term-lazy-load">懒加载</a></td>
+</tr>
+<tr>
+<td>页面往下跳、内容往下窜、点歪了、刚要点就跑了、加载完位置变了</td>
+<td><a href="#terms--web--term-cls">布局偏移</a></td>
+</tr>
+<tr>
+<td>字太浅、看不清、灰得看不见、颜色淡一点</td>
+<td><a href="#terms--web--term-contrast-ratio">对比度</a></td>
+</tr>
+<tr>
+<td>填错了提示、必填项、格式检查、没填完不让提交</td>
+<td><a href="#terms--web--term-form-validation">表单校验</a></td>
+</tr>
+<tr>
+<td>提示放旁边、哪错了看不出来、输入框下面提示</td>
+<td><a href="#terms--web--term-inline-message">内联提示</a></td>
+</tr>
+<tr>
+<td>加个搜索、能筛选吗、找不到东西、按条件过滤</td>
+<td><a href="#terms--web--term-search">搜索与筛选</a></td>
+</tr>
+<tr>
+<td>加标签、小方块显示分类、选中的显示出来</td>
+<td><a href="#terms--web--term-chip">标签块</a></td>
+</tr>
+<tr>
+<td>加个红点、显示未读数、有新消息提醒、右上角数字</td>
+<td><a href="#terms--web--term-badge">角标</a></td>
+</tr>
+<tr>
+<td>显示进度、进度条、还要多久、百分之多少</td>
+<td><a href="#terms--web--term-progress">进度指示</a></td>
+</tr>
+<tr>
+<td>左边列表右边详情、点一条右边显示、两栏</td>
+<td><a href="#terms--web--term-master-detail">主从布局</a></td>
+</tr>
+<tr>
+<td>页面没有重点、每块都一样大、不知道先看哪、最重要的那张图放大、后台满屏都是格子</td>
+<td><a href="#terms--web--term-hero-module">主次布局</a></td>
+</tr>
+<tr>
+<td>模块东一块西一块、从上到下分几层、每一行都铺满、上面数字下面图表、后台排得很散</td>
+<td><a href="#terms--web--term-stacked-bands">通栏横带</a></td>
+</tr>
+<tr>
+<td>图和数字各占一半、地图铺满整个页面、面板浮在图上面、大图当背景、图被挤得很小</td>
+<td><a href="#terms--web--term-full-bleed-canvas">全幅画布</a></td>
+</tr>
+<tr>
+<td>不知道进行到哪一步、按状态分成几列、待办进行中已完成、一列一列并排、拖到下一列</td>
+<td><a href="#terms--web--term-kanban-columns">看板分列</a></td>
+</tr>
+<tr>
+<td>看不出谁和谁撞了、谁在忙谁空着、按时间排成横条、排期一眼看不清、什么时候开始什么时候结束</td>
+<td><a href="#terms--web--term-timeline-swimlanes">时间轴泳道</a></td>
+</tr>
+<tr>
+<td>顶部菜单去掉底色、菜单融进背景里、顶上那条分隔线不要、首屏被顶栏切了一刀、菜单直接压在大图上</td>
+<td><a href="#terms--web--term-transparent-nav">透明顶栏</a></td>
+</tr>
+<tr>
+<td>菜单挪到右边、导航放最右边竖着一条、左边整块留给内容、菜单不想放左边、右边一条窄窄的图标、菜单放到页面右边竖着排</td>
+<td><a href="#terms--web--term-right-rail">右侧竖轨菜单</a></td>
+</tr>
+<tr>
+<td>选中的那个才显示文字、选中哪个哪个变长、其余只留图标、顶栏写不下那么多字、入口太多一排放不下</td>
+<td><a href="#terms--web--term-expanding-tab">当前项展开文字</a></td>
+</tr>
+<tr>
+<td>菜单全是图标不知道点到哪了、菜单不写字分不清当前页、页面名放大放左上角、点图标上面的名字跟着换、当前页的名字太小</td>
+<td><a href="#terms--web--term-page-title">页面大标题</a></td>
+</tr>
+<tr>
+<td>侧边栏只留图标、侧边栏太占地方、菜单收成一列小图标、图标看不懂是干嘛的、屏幕窄菜单放不下、图标菜单鼠标停上去弹出文字</td>
+<td><a href="#terms--web--term-icon-rail">图标轨</a></td>
+</tr>
+<tr>
+<td>常用的按钮放在菜单旁边、每次都要点进去找按钮、新建导出天天要点、菜单边上一列圆形按钮、最常用的动作放外面</td>
+<td><a href="#terms--web--term-quick-actions">快捷操作</a></td>
+</tr>
+<tr>
+<td>键盘能用吗、Tab 键乱跳、无障碍</td>
+<td><a href="#terms--web--term-tab-order">键盘顺序</a></td>
+</tr>
+<tr>
+<td>读屏、无障碍、盲人能用吗、图标没文字</td>
+<td><a href="#terms--web--term-a11y-label">无障碍标注</a></td>
+</tr>
+<tr>
+<td>失败了能重试吗、再试一次、自动重连</td>
+<td><a href="#terms--web--term-retry">重试</a></td>
+</tr>
+<tr>
+<td>卡片像便当盒一样大小错落、大卡片旁边放几张小卡片、主卡跨两行、不要每个格子都一样大</td>
+<td><a href="#terms--web--term-bento-grid">便当盒布局</a></td>
+</tr>
+<tr>
+<td>横向图库可以拖动也可以点按钮、图片横着浏览、关掉大图回到刚才那张、照片左右滑着看</td>
+<td><a href="#terms--web--term-horizontal-gallery">横向图库</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="terms--readme--section-4">移动网页</h3>
+<table>
+<thead>
+<tr>
+<th>我可能会这样说</th>
+<th>看这个词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按钮被挡住、下面那条黑杠、iPhone 上盖住了、底部按钮太靠下、刘海挡住了</td>
+<td><a href="#terms--h5--term-safe-area">安全区</a></td>
+</tr>
+<tr>
+<td>页面缩得很小、手机上显示不正常、字特别小、能捏合缩放</td>
+<td><a href="#terms--h5--term-viewport-meta">视口设置</a></td>
+</tr>
+<tr>
+<td>不同手机大小不一样、小屏幕错位、按设计稿等比、iPhone SE 上乱了</td>
+<td><a href="#terms--h5--term-rem-vw-adapt">尺寸适配</a></td>
+</tr>
+<tr>
+<td>线太粗、分割线难看、边框发虚、1px</td>
+<td><a href="#terms--h5--term-hairline">细边框</a></td>
+</tr>
+<tr>
+<td>图片糊、图标模糊、不清晰、二倍图</td>
+<td><a href="#terms--h5--term-dpr">像素比</a></td>
+</tr>
+<tr>
+<td>头部会跟着滚、固定不住、滚动的时候抖、底部栏乱跑</td>
+<td><a href="#terms--h5--term-scroll-container">滚动容器</a></td>
+</tr>
+<tr>
+<td>弹窗底下还能滑、背景跟着动、关掉弹窗回到顶部、穿透</td>
+<td><a href="#terms--h5--term-scroll-lock">滚动穿透</a></td>
+</tr>
+<tr>
+<td>拉到底还能拽、回弹、露出白边、橡皮筋</td>
+<td><a href="#terms--h5--term-rubber-band">橡皮筋滚动</a></td>
+</tr>
+<tr>
+<td>键盘挡住输入框、打字时看不见、输入法弹出来乱了、底部按钮被键盘遮住</td>
+<td><a href="#terms--h5--term-keyboard-push">键盘顶起</a></td>
+</tr>
+<tr>
+<td>关掉弹窗底下也点了、点一次跳两下、莫名其妙跳转</td>
+<td><a href="#terms--h5--term-click-penetration">点击穿透</a></td>
+</tr>
+<tr>
+<td>点了一片灰、有个蓝框闪、点击变色难看</td>
+<td><a href="#terms--h5--term-tap-highlight">点击高亮</a></td>
+</tr>
+<tr>
+<td>点不准、太小了、老点错、手指点不到</td>
+<td><a href="#terms--h5--term-touch-target">点击热区</a></td>
+</tr>
+<tr>
+<td>够不到、单手不好点、按钮太靠上、手机太大</td>
+<td><a href="#terms--h5--term-thumb-zone">拇指区</a></td>
+</tr>
+<tr>
+<td>底部固定按钮、一直在下面、最后一条看不见、按钮盖住内容</td>
+<td><a href="#terms--h5--term-sticky-footer">吸底操作栏</a></td>
+</tr>
+<tr>
+<td>底部导航、下面那排、几个大入口、切换板块</td>
+<td><a href="#terms--h5--term-tab-bar">底部标签栏</a></td>
+</tr>
+<tr>
+<td>从下面弹出来、半个屏幕的弹窗、上拉面板、底部选择</td>
+<td><a href="#terms--h5--term-bottom-sheet">底部弹层</a></td>
+</tr>
+<tr>
+<td>点更多弹一列、底部选项、分享菜单、长按弹菜单</td>
+<td><a href="#terms--h5--term-action-sheet">动作面板</a></td>
+</tr>
+<tr>
+<td>往下拉刷新、下拉更新、拉一下加载</td>
+<td><a href="#terms--h5--term-pull-to-refresh">下拉刷新</a></td>
+</tr>
+<tr>
+<td>滑到底加载更多、自动加载下一页、一直往下刷</td>
+<td><a href="#terms--h5--term-load-more">上拉加载</a></td>
+</tr>
+<tr>
+<td>左滑删除、滑动出按钮、横着划、滑一下操作</td>
+<td><a href="#terms--h5--term-swipe-gesture">滑动手势</a></td>
+</tr>
+<tr>
+<td>按住不放、按久一点弹出、按住选择、按着不松手</td>
+<td><a href="#terms--h5--term-long-press">长按</a></td>
+</tr>
+<tr>
+<td>点击有延迟、反应慢半拍、点两下放大了、误缩放</td>
+<td><a href="#terms--h5--term-double-tap-zoom">双击缩放</a></td>
+</tr>
+<tr>
+<td>微信里打不开、App 里显示不对、内嵌浏览器、在微信打开</td>
+<td><a href="#terms--h5--term-webview">WebView 容器</a></td>
+</tr>
+<tr>
+<td>顶部两条、时间挡住了、有两个返回按钮、顶上那条</td>
+<td><a href="#terms--h5--term-status-bar">状态栏与导航栏</a></td>
+</tr>
+<tr>
+<td>顶到最上面、全屏铺满、通栏背景、不要留白边</td>
+<td><a href="#terms--h5--term-immersive">沉浸式</a></td>
+</tr>
+<tr>
+<td>震一下、有点手感、震动反馈</td>
+<td><a href="#terms--h5--term-haptic">触感反馈</a></td>
+</tr>
+<tr>
+<td>横过来乱了、转屏、横屏怎么办</td>
+<td><a href="#terms--h5--term-orientation">横竖屏</a></td>
+</tr>
+<tr>
+<td>电脑上打开很怪、宽屏拉满了、PC 上看很丑</td>
+<td><a href="#terms--h5--term-desktop-frame">桌面手机画框</a></td>
+</tr>
+<tr>
+<td>转发出去没图、分享的样子、发给朋友显示</td>
+<td><a href="#terms--h5--term-share-preview">分享卡片</a></td>
+</tr>
+<tr>
+<td>没网的时候、地铁里打不开、弱网、断网提示</td>
+<td><a href="#terms--h5--term-offline-state">断网态</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="terms--readme--section-5">动效与视觉</h3>
+<table>
+<thead>
+<tr>
+<th>我可能会这样说</th>
+<th>看这个词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>变化太生硬、别一下子跳、平滑一点、加个渐变</td>
+<td><a href="#terms--motion--term-transition">过渡</a></td>
+</tr>
+<tr>
+<td>太慢了、太快看不清、动画时间、有点拖</td>
+<td><a href="#terms--motion--term-duration">动效时长</a></td>
+</tr>
+<tr>
+<td>看着有点土、很机械、不自然、像 PPT</td>
+<td><a href="#terms--motion--term-easing">缓动曲线</a></td>
+</tr>
+<tr>
+<td>弹一下、Q 弹、有弹性、回弹效果</td>
+<td><a href="#terms--motion--term-spring">弹簧动效</a></td>
+</tr>
+<tr>
+<td>点了有反应、加点小动效、细节生动一点、太死板</td>
+<td><a href="#terms--motion--term-micro-interaction">微交互</a></td>
+</tr>
+<tr>
+<td>按下去缩小、有按压感、点了变小一点</td>
+<td><a href="#terms--motion--term-scale-feedback">缩放反馈</a></td>
+</tr>
+<tr>
+<td>切换页面生硬、跳转动画、页面切换、换页效果</td>
+<td><a href="#terms--motion--term-page-transition">转场</a></td>
+</tr>
+<tr>
+<td>图片飞过去、点开放大、连贯一点、从列表展开</td>
+<td><a href="#terms--motion--term-shared-element">元素接续</a></td>
+</tr>
+<tr>
+<td>一个一个出来、依次显示、错开出现、有节奏地出现</td>
+<td><a href="#terms--motion--term-stagger">错峰入场</a></td>
+</tr>
+<tr>
+<td>滚到出现、往下滑淡入、滚动的时候动一下</td>
+<td><a href="#terms--motion--term-scroll-reveal">滚动揭示</a></td>
+</tr>
+<tr>
+<td>背景滚得慢、有层次感、纵深、视差效果</td>
+<td><a href="#terms--motion--term-parallax">视差</a></td>
+</tr>
+<tr>
+<td>灰块闪一下、有个光扫过、骨架屏动一下</td>
+<td><a href="#terms--motion--term-shimmer">微光</a></td>
+</tr>
+<tr>
+<td>有人会晕、关掉动画、动效太多、无障碍动效</td>
+<td><a href="#terms--motion--term-reduced-motion">减弱动效</a></td>
+</tr>
+<tr>
+<td>标题不突出、看着一团、分不清主次、字号乱</td>
+<td><a href="#terms--motion--term-type-scale">字阶</a></td>
+</tr>
+<tr>
+<td>加粗一点、不够醒目、太粗了、重点不明显</td>
+<td><a href="#terms--motion--term-font-weight">字重张力</a></td>
+</tr>
+<tr>
+<td>太挤了、空一点、不透气、松一点、间距不舒服、横向紧一点纵向松一点、卡片之间和里面的空隙分开调</td>
+<td><a href="#terms--motion--term-whitespace">留白</a></td>
+</tr>
+<tr>
+<td>加个阴影、浮起来、立体一点、阴影难看</td>
+<td><a href="#terms--motion--term-elevation">高度层级</a></td>
+</tr>
+<tr>
+<td>磨砂效果、半透明模糊、透出下面、能看见底下但看不清</td>
+<td><a href="#terms--motion--term-glassmorphism">毛玻璃</a></td>
+</tr>
+<tr>
+<td>太平了、颗粒感、有点假、太干净了没质感</td>
+<td><a href="#terms--motion--term-grain">噪点</a></td>
+</tr>
+<tr>
+<td>四周暗一点、聚焦中间、边缘压暗</td>
+<td><a href="#terms--motion--term-vignette">暗角</a></td>
+</tr>
+<tr>
+<td>太花了、颜色太多、五颜六色、主色用哪、看着乱</td>
+<td><a href="#terms--motion--term-accent-ratio">强调色占比</a></td>
+</tr>
+<tr>
+<td>圆角不统一、有的圆有的方、边角怪怪的、倒角、卡片里面和外面的圆角要协调、图片和卡片的边角不顺</td>
+<td><a href="#terms--motion--term-radius-consistency">圆角一致性</a></td>
+</tr>
+<tr>
+<td>按下去没有分量、点了没质感、回弹一下更带劲、按钮按着没手感</td>
+<td><a href="#terms--motion--term-press-rebound">按压回弹</a></td>
+</tr>
+<tr>
+<td>开关切换太生硬、滑块要有弹性感、切换没有质感、开关按钮死板</td>
+<td><a href="#terms--motion--term-elastic-toggle">弹性开关</a></td>
+</tr>
+<tr>
+<td>点哪波从哪散、按钮要有水波纹、点击涟漪效果、按下去有扩散反馈</td>
+<td><a href="#terms--motion--term-tap-ripple">水波按钮</a></td>
+</tr>
+<tr>
+<td>点赞要有爆炸感、点了要飞出小点、双击点赞动效、点击要有惊喜感</td>
+<td><a href="#terms--motion--term-like-burst">点击爆散</a></td>
+</tr>
+<tr>
+<td>打勾要画出来、成功状态要有过程、对勾动画、提交成功的动效</td>
+<td><a href="#terms--motion--term-checkmark-draw">成功勾选</a></td>
+</tr>
+<tr>
+<td>滑块数值要跟着走、拖动滑块要联动显示、滑块和气泡不同步、进度条数字对不上</td>
+<td><a href="#terms--motion--term-synced-slider">液态滑块</a></td>
+</tr>
+<tr>
+<td>数字要滚动增长、数据要跳着涨、统计数字动画、计数器效果</td>
+<td><a href="#terms--motion--term-number-roll">数字滚动</a></td>
+</tr>
+<tr>
+<td>加载完内容跳一下、骨架屏切真实内容会抖、数据来了页面跳动、加载完成瞬间布局变了</td>
+<td><a href="#terms--motion--term-skeleton-handoff">骨架落位</a></td>
+</tr>
+<tr>
+<td>卡片要翻面、点了翻到背面、3D 翻转卡片、卡片正反面切换</td>
+<td><a href="#terms--motion--term-card-flip-3d">卡片翻面</a></td>
+</tr>
+<tr>
+<td>汉堡菜单变叉、图标切换要过渡、菜单按钮点了变个样、图标之间要有动画</td>
+<td><a href="#terms--motion--term-icon-morph">图标变形</a></td>
+</tr>
+<tr>
+<td>卡片划走要看到后面的、堆叠卡片抽走一张、滑走展示下一张、卡片堆叠效果</td>
+<td><a href="#terms--motion--term-card-stack-swipe">卡片抽走</a></td>
+</tr>
+<tr>
+<td>弹出的抽屉一晃就收回去了、底部面板停留时间、弹出来太快看不清、面板一闪而过</td>
+<td><a href="#terms--motion--term-sheet-hold">底部抽屉停留</a></td>
+</tr>
+<tr>
+<td>白底灰卡，黑底深卡、不用阴影也能分层、卡片和背景混在一起、用深浅灰区分层次</td>
+<td><a href="#terms--motion--term-surface-hierarchy">表面明度层级</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="terms--readme--section-6">微信小程序</h3>
+<table>
+<thead>
+<tr>
+<th>我可能会这样说</th>
+<th>看这个词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小程序太大了、首页打开慢、包体积超限、分包</td>
+<td><a href="#terms--mp--term-mp-subpackage">分包加载</a></td>
+</tr>
+<tr>
+<td>跳转失败、页面栈溢出、返回要点好多次、navigateTo 报错</td>
+<td><a href="#terms--mp--term-mp-page-stack">页面栈</a></td>
+</tr>
+<tr>
+<td>切回来又请求了一次、页面数据没刷新、定时器没清掉、onLoad 和 onShow 区别</td>
+<td><a href="#terms--mp--term-mp-lifecycle">小程序生命周期</a></td>
+</tr>
+<tr>
+<td>每个页面复制一样的代码、改样式要改好几个地方、怎么封装组件</td>
+<td><a href="#terms--mp--term-mp-custom-component">自定义组件</a></td>
+</tr>
+<tr>
+<td>标题被右上角按钮挡住、自定义导航栏怎么对齐、胶囊按钮</td>
+<td><a href="#terms--mp--term-mp-capsule">胶囊按钮 / 自定义导航栏</a></td>
+</tr>
+<tr>
+<td>转发出去的卡片不对、分享标题是默认的、怎么自定义转发内容</td>
+<td><a href="#terms--mp--term-mp-share">转发分享</a></td>
+</tr>
+<tr>
+<td>一进来就要求授权、登录卡住了、openid 和 unionid 区别</td>
+<td><a href="#terms--mp--term-mp-login">授权登录</a></td>
+</tr>
+<tr>
+<td>生成小程序码、扫码进指定页面、scene 参数太长</td>
+<td><a href="#terms--mp--term-mp-code">小程序码</a></td>
+</tr>
+<tr>
+<td>消息发不出去、怎么提醒用户、小程序能推送吗</td>
+<td><a href="#terms--mp--term-mp-subscribe-msg">订阅消息</a></td>
+</tr>
+<tr>
+<td>不想自己搭后端、云函数、小程序怎么存数据</td>
+<td><a href="#terms--mp--term-mp-cloud">云开发</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="terms--readme--section-7">网页基础</h3>
+<table>
+<thead>
+<tr>
+<th>我可能会这样说</th>
+<th>看这个词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宽度对不上、加了内边距就撑破了、设了 100% 还是超出去、border-box 是什么</td>
+<td><a href="#terms--base--term-box-model">盒模型</a></td>
+</tr>
+<tr>
+<td>横向排列不齐、垂直居中怎么弄、float 布局乱了、flex 居中</td>
+<td><a href="#terms--base--term-flexbox">Flex 布局</a></td>
+</tr>
+<tr>
+<td>absolute 定位跑偏了、元素飞到别的地方去了、relative 和 absolute 区别</td>
+<td><a href="#terms--base--term-position-types">定位方式</a></td>
+</tr>
+<tr>
+<td>点了子元素外层也触发了、点哪都关闭弹窗、点一下触发了两次、stopPropagation</td>
+<td><a href="#terms--base--term-event-bubbling">事件冒泡</a></td>
+</tr>
+<tr>
+<td>接口报跨域错误、CORS 报错、No Access-Control-Allow-Origin</td>
+<td><a href="#terms--base--term-cors">跨域</a></td>
+</tr>
+<tr>
+<td>更新了但用户看到的还是旧版本、接口每次都重新请求、怎么用缓存</td>
+<td><a href="#terms--base--term-http-cache">强缓存与协商缓存</a></td>
+</tr>
+<tr>
+<td>打开是一片白、首屏加载慢、白屏时间太长</td>
+<td><a href="#terms--base--term-first-screen">首屏时间 / 白屏</a></td>
+</tr>
+<tr>
+<td>H5 怎么调用拍照、网页里唤起 App 功能、JSBridge</td>
+<td><a href="#terms--base--term-jsbridge">H5 与 Native 通信</a></td>
+</tr>
+<tr>
+<td>读屏软件读不出结构、SEO 抓取不到重点、div 太多了怎么办</td>
+<td><a href="#terms--base--term-semantic-html">语义化标签</a></td>
+</tr>
+<tr>
+<td>记住用户的设置、刷新页面数据没了、localStorage 和 Cookie 区别</td>
+<td><a href="#terms--base--term-storage">本地存储</a></td>
+</tr>
+</tbody>
+</table>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="terms--base">
+<h1 id="terms--base--section">网页基础术语（10 条）</h1>
+<p><a href="#terms--readme">返回术语索引</a></p>
+<p>从看得见的现象入手，理解浏览器如何排版、加载资源和保留状态，方便你把一个问题讲给开发者或 AI。</p>
+<p>词库来自西瓜同学的 finesse-term。中文解释经过选编，下文的需求和检查是本教材为练习编写的示例。<a href="https://github.com/mouse-lin/finesse-term/blob/e5abc56382ab0c393aa11f9d877c6db91d9956c0/skills/finesse-term/data/base.json">本类上游数据</a> · <a href="#sources">来源与许可</a></p>
+<h2 id="terms--base--section-1">本页词条</h2>
+<ul>
+<li><strong>布局</strong>　<a href="#terms--base--term-box-model">盒模型</a>、<a href="#terms--base--term-flexbox">Flex 布局</a>、<a href="#terms--base--term-position-types">定位方式</a></li>
+<li><strong>操作与反馈</strong>　<a href="#terms--base--term-event-bubbling">事件冒泡</a></li>
+<li><strong>运行环境</strong>　<a href="#terms--base--term-cors">跨域</a>、<a href="#terms--base--term-jsbridge">H5 与 Native 通信</a></li>
+<li><strong>性能与加载</strong>　<a href="#terms--base--term-http-cache">强缓存与协商缓存</a>、<a href="#terms--base--term-first-screen">首屏时间 / 白屏</a></li>
+<li><strong>无障碍</strong>　<a href="#terms--base--term-semantic-html">语义化标签</a></li>
+<li><strong>页面状态</strong>　<a href="#terms--base--term-storage">本地存储</a></li>
+</ul>
+<p><a name="terms--base--term-box-model"></a></p>
+<h2 id="terms--base--box-model">盒模型（Box Model）</h2>
+<p>元素占用的空间可以分成内容、内边距、边框和外边距。写了同一个宽度，内边距是否包含在内取决于盒模型设置。</p>
+<p><strong>你可能会说</strong>　“宽度对不上”、“加了内边距就撑破了”、“设了 100% 还是超出去”、“border-box 是什么”</p>
+<p><strong>相关叫法与检索词</strong>　content-box、border-box、padding、margin</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>三张报价卡片宽度一致，卡片内部文字离边框远一点，加大内边距后仍排得进原来那一行。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　比较加内边距前后卡片外沿的位置，留意左右两端是否仍对齐。</p>
+<p><strong>一起看</strong>　<a href="#terms--base--term-flexbox">Flex 布局</a>、<a href="#terms--web--term-aspect-ratio">宽高比容器</a></p>
+<p><a href="content/examples/terms.html#box-model">打开交互词典中的这一条</a></p>
+<p><a name="terms--base--term-flexbox"></a></p>
+<h2 id="terms--base--flex-flexbox">Flex 布局（Flexbox）</h2>
+<p>把几个元素放进同一个容器，沿着一个方向排列，再决定对齐、分配空隙和换行的方式。</p>
+<p><strong>你可能会说</strong>　“横向排列不齐”、“垂直居中怎么弄”、“float 布局乱了”、“flex 居中”</p>
+<p><strong>相关叫法与检索词</strong>　display:flex、justify-content、align-items</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把三个筛选按钮横着排，图标和文字上下居中。窗口窄到放不下时，把完整的按钮移到下一行。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　逐渐收窄窗口，看按钮有没有互相覆盖或挤断文字。</p>
+<p><strong>一起看</strong>　<a href="#terms--base--term-box-model">盒模型</a>、<a href="#terms--web--term-grid-layout">栅格</a></p>
+<p><a href="content/examples/terms.html#flexbox">打开交互词典中的这一条</a></p>
+<p><a name="terms--base--term-position-types"></a></p>
+<h2 id="terms--base--css-position">定位方式（CSS Position）</h2>
+<p>页面能按正常顺序排内容，也能让角标相对商品图片定位，或让工具栏相对可见窗口定位。描述时先交代它跟着谁走。</p>
+<p><strong>你可能会说</strong>　“absolute 定位跑偏了”、“元素飞到别的地方去了”、“relative 和 absolute 区别”</p>
+<p><strong>相关叫法与检索词</strong>　relative、absolute、fixed、position</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把“新品”角标固定在每张商品图片的右上角，翻页时随图片一起移动。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　给第一张图片上方插入一行介绍。角标应该仍贴着那张图。</p>
+<p><strong>容易混淆的地方</strong>　说“固定在右上角”时先说清是谁的右上角。随着产品图一起移动与一直停在屏幕角落，是两个不同需求。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-z-index-layer">层级</a>、<a href="#terms--web--term-sticky">粘性定位</a></p>
+<p><a href="content/examples/terms.html#position-types">打开交互词典中的这一条</a></p>
+<p><a name="terms--base--term-event-bubbling"></a></p>
+<h2 id="terms--base--event-bubbling">事件冒泡（Event Bubbling）</h2>
+<p>点一个元素，这个点击事件不会只停在它身上，会一层层往外层父元素传，直到最外层，这个过程就是冒泡。</p>
+<p><strong>你可能会说</strong>　“点了子元素外层也触发了”、“点哪都关闭弹窗”、“点一下触发了两次”、“stopPropagation”</p>
+<p><strong>相关叫法与检索词</strong>　stopPropagation、事件委托、捕获与冒泡</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点订单行可以进详情，点行内的“收藏”只改变收藏状态，仍然留在列表。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　分别点行里的一段文字和收藏按钮，比较有没有发生两次动作。</p>
+<p><strong>容易混淆的地方</strong>　父元素统一接收内部点击也可用来处理列表操作。只在不希望外层响应的动作上改变传播方式。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-click-penetration">点击穿透</a>、<a href="#terms--web--term-modal">模态框</a></p>
+<p><a href="content/examples/terms.html#event-bubbling">打开交互词典中的这一条</a></p>
+<p><a name="terms--base--term-cors"></a></p>
+<h2 id="terms--base--cors">跨域（CORS）</h2>
+<p>浏览器用“源”区分页面和服务。协议、主机或端口任一项不同，页面脚本读取对方的接口响应时，就涉及跨源资源共享（CORS）。</p>
+<p><strong>你可能会说</strong>　“接口报跨域错误”、“CORS 报错”、“No Access-Control-Allow-Origin”</p>
+<p><strong>相关叫法与检索词</strong>　Access-Control-Allow-Origin、同源策略、预检请求</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>官网需要读取另一个已授权服务的公开产品目录。请让服务端只允许约定的网站来源访问，并在无法读取时显示重试入口。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从正式官网地址打开页面，确认能看到目录；单独打开接口地址能看到数据，不能代替这一步。</p>
+<p><strong>容易混淆的地方</strong>　能在浏览器地址栏访问一个网址，与另一个网站的脚本能读取它的响应，是两个独立检查项。</p>
+<p><strong>一起看</strong>　<a href="#terms--base--term-http-cache">强缓存与协商缓存</a>、<a href="#terms--mp--term-mp-cloud">云开发</a></p>
+<p><a href="content/examples/terms.html#cors">打开交互词典中的这一条</a></p>
+<p><a name="terms--base--term-http-cache"></a></p>
+<h2 id="terms--base--http-cache">强缓存与协商缓存（HTTP Cache）</h2>
+<p>强缓存命中时浏览器直接用本地文件，连请求都不发；协商缓存会发个请求问服务器「变了吗」，没变就回 304，还是不用重新下载。</p>
+<p><strong>你可能会说</strong>　“更新了但用户看到的还是旧版本”、“接口每次都重新请求”、“怎么用缓存”</p>
+<p><strong>相关叫法与检索词</strong>　Cache-Control、ETag、304、强缓存</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>带版本号的产品图可以重复使用，价格表更新后访客刷新就应该读到新价格。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　保持浏览器缓存开启，从旧版页面刷新，确认价格已更新；再看没有变化的图片是否被重复下载。</p>
+<p><strong>一起看</strong>　<a href="#terms--base--term-cors">跨域</a>、<a href="#terms--base--term-first-screen">首屏时间 / 白屏</a></p>
+<p><a href="content/examples/terms.html#http-cache">打开交互词典中的这一条</a></p>
+<p><a name="terms--base--term-first-screen"></a></p>
+<h2 id="terms--base--first-screen-white-screen">首屏时间 / 白屏（First Screen / White Screen）</h2>
+<p>从打开页面，到可见区域出现关键内容，需要等待一段时间。白屏通常指其中仍看不到正文或界面的阶段。</p>
+<p><strong>你可能会说</strong>　“打开是一片白”、“首屏加载慢”、“白屏时间太长”</p>
+<p><strong>相关叫法与检索词</strong>　FCP、白屏时间、首屏加载</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>首页打开时先显示产品名称与“查看型号”，页面底部的新闻稍后再来。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在慢网络下重新打开页面，观察最早能读到的产品信息，以及第一次可操作的时间。</p>
+<p><strong>容易混淆的地方</strong>　“首屏”描述范围，“何时看见第一段内容”描述时间，“首次绘制内容”还可能只是标志。选指标前先说客户最急着看到什么。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-skeleton">骨架屏</a>、<a href="#terms--base--term-http-cache">强缓存与协商缓存</a></p>
+<p><a href="content/examples/terms.html#first-screen">打开交互词典中的这一条</a></p>
+<p><a name="terms--base--term-jsbridge"></a></p>
+<h2 id="terms--base--h5-native-jsbridge">H5 与 Native 通信（JSBridge）</h2>
+<p>H5 页面跑在 App 内嵌的容器里，想调用拍照、支付、扫码这些手机原生能力，得通过一座「桥」把 JS 调用转成原生代码去执行，再把结果传回来。</p>
+<p><strong>你可能会说</strong>　“H5 怎么调用拍照”、“网页里唤起 App 功能”、“JSBridge”</p>
+<p><strong>相关叫法与检索词</strong>　JSBridge、H5 调 App、原生桥接</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>在我们的 App 里点“扫一扫”调起扫码，在普通浏览器里打开同一页则提供手动输入编号。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　同一链接分别从 App 和浏览器打开，两种情况下都应能完成查编号。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-webview">WebView 容器</a>、<a href="#terms--mp--term-mp-cloud">云开发</a></p>
+<p><a href="content/examples/terms.html#jsbridge">打开交互词典中的这一条</a></p>
+<p><a name="terms--base--term-semantic-html"></a></p>
+<h2 id="terms--base--semantic-html">语义化标签（Semantic HTML）</h2>
+<p>用能表明用途的网页元素组织内容。例如导航是一组入口，正文有自己的区域，提交表单用按钮。</p>
+<p><strong>你可能会说</strong>　“读屏软件读不出结构”、“SEO 抓取不到重点”、“div 太多了怎么办”</p>
+<p><strong>相关叫法与检索词</strong>　header、nav、main、article、div 滥用</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让使用读屏软件的客户能直接找到主导航、正文、产品列表和“下载手册”按钮。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　用读屏软件按区域浏览，再按控件浏览，听到的用途应与看到的一致。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-a11y-label">无障碍标注</a>、<a href="#terms--web--term-tab-order">键盘顺序</a></p>
+<p><a href="content/examples/terms.html#semantic-html">打开交互词典中的这一条</a></p>
+<p><a name="terms--base--term-storage"></a></p>
+<h2 id="terms--base--cookie-localstorage">本地存储（Cookie / LocalStorage）</h2>
+<p>浏览器可以按站点保存少量数据。Cookie 在满足条件的请求中会发给服务器；本地存储可在同一浏览器下保留偏好，会话存储适合当前标签页内的临时内容。</p>
+<p><strong>你可能会说</strong>　“记住用户的设置”、“刷新页面数据没了”、“localStorage 和 Cookie 区别”</p>
+<p><strong>相关叫法与检索词</strong>　localStorage、sessionStorage、Cookie</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>在本机记住访客选择的列表密度，下次打开还用这个样式，并提供恢复默认的入口。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　关闭浏览器再打开页面，检查密度；恢复默认并刷新，再检查一次。</p>
+<p><strong>容易混淆的地方</strong>　浏览器可能清理本地数据。偏好、草稿、账户登录、需要跨设备同步的正式记录，应分别约定存放位置和保留时间。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-offline-state">断网态</a>、<a href="#terms--base--term-http-cache">强缓存与协商缓存</a></p>
+<p><a href="content/examples/terms.html#storage">打开交互词典中的这一条</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="terms--h5">
+<h1 id="terms--h5--section">移动网页术语（30 条）</h1>
+<p><a href="#terms--readme">返回术语索引</a></p>
+<p>拿起手机，留意手指、屏幕边缘、键盘和浏览器工具栏。H5 在这里指能在移动浏览器或应用内打开的网页。</p>
+<p>词库来自西瓜同学的 finesse-term。中文解释经过选编，下文的需求和检查是本教材为练习编写的示例。<a href="https://github.com/mouse-lin/finesse-term/blob/e5abc56382ab0c393aa11f9d877c6db91d9956c0/skills/finesse-term/data/h5.json">本类上游数据</a> · <a href="#sources">来源与许可</a></p>
+<h2 id="terms--h5--section-1">本页词条</h2>
+<ul>
+<li><strong>布局</strong>　<a href="#terms--h5--term-safe-area">安全区</a>、<a href="#terms--h5--term-viewport-meta">视口设置</a>、<a href="#terms--h5--term-rem-vw-adapt">尺寸适配</a>、<a href="#terms--h5--term-scroll-container">滚动容器</a>、<a href="#terms--h5--term-thumb-zone">拇指区</a>、<a href="#terms--h5--term-sticky-footer">吸底操作栏</a>、<a href="#terms--h5--term-immersive">沉浸式</a>、<a href="#terms--h5--term-orientation">横竖屏</a>、<a href="#terms--h5--term-desktop-frame">桌面手机画框</a></li>
+<li><strong>视觉样式</strong>　<a href="#terms--h5--term-hairline">细边框</a>、<a href="#terms--h5--term-dpr">像素比</a></li>
+<li><strong>操作与反馈</strong>　<a href="#terms--h5--term-scroll-lock">滚动穿透</a>、<a href="#terms--h5--term-rubber-band">橡皮筋滚动</a>、<a href="#terms--h5--term-keyboard-push">键盘顶起</a>、<a href="#terms--h5--term-click-penetration">点击穿透</a>、<a href="#terms--h5--term-tap-highlight">点击高亮</a>、<a href="#terms--h5--term-touch-target">点击热区</a>、<a href="#terms--h5--term-pull-to-refresh">下拉刷新</a>、<a href="#terms--h5--term-load-more">上拉加载</a>、<a href="#terms--h5--term-swipe-gesture">滑动手势</a>、<a href="#terms--h5--term-long-press">长按</a>、<a href="#terms--h5--term-double-tap-zoom">双击缩放</a>、<a href="#terms--h5--term-haptic">触感反馈</a></li>
+<li><strong>组件</strong>　<a href="#terms--h5--term-tab-bar">底部标签栏</a>、<a href="#terms--h5--term-bottom-sheet">底部弹层</a>、<a href="#terms--h5--term-action-sheet">动作面板</a></li>
+<li><strong>运行环境</strong>　<a href="#terms--h5--term-webview">WebView 容器</a>、<a href="#terms--h5--term-status-bar">状态栏与导航栏</a>、<a href="#terms--h5--term-share-preview">分享卡片</a></li>
+<li><strong>页面状态</strong>　<a href="#terms--h5--term-offline-state">断网态</a></li>
+</ul>
+<p><a name="terms--h5--term-safe-area"></a></p>
+<h2 id="terms--h5--safe-area">安全区（Safe Area）</h2>
+<p>为了避开屏幕缺口、圆角和底部手势区域，重要文字和按钮需要与屏幕边缘保持合适距离。中间适合放重要内容的区域叫安全区。</p>
+<p><strong>你可能会说</strong>　“按钮被挡住”、“下面那条黑杠”、“iPhone 上盖住了”、“底部按钮太靠下”、“刘海挡住了”</p>
+<p><strong>相关叫法与检索词</strong>　刘海屏、Home 条、底部横条、safe-area-inset、灵动岛、挖孔屏</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>手机底部的“咨询”按钮留出手势条的位置，横屏时文字也避开摄像头区域。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在带屏幕缺口或手势条的手机上转动设备，检查四个角和底部按钮。</p>
+<p><strong>容易混淆的地方</strong>　浏览器的边缘留白随设备和显示模式而异。一个模拟窗口能说明形状，目标手机上的实际可点位置还需单独核对。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-viewport-meta">视口设置</a>、<a href="#terms--h5--term-sticky-footer">吸底操作栏</a>、<a href="#terms--h5--term-tab-bar">底部标签栏</a></p>
+<p><a href="content/examples/terms.html#safe-area">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-viewport-meta"></a></p>
+<h2 id="terms--h5--viewport-meta">视口设置（Viewport Meta）</h2>
+<p>视口是浏览器用于排版或显示网页的区域。移动网页可以声明按设备宽度排版，并给出初始缩放比例。</p>
+<p><strong>你可能会说</strong>　“页面缩得很小”、“手机上显示不正常”、“字特别小”、“能捏合缩放”</p>
+<p><strong>相关叫法与检索词</strong>　viewport、meta 标签、页面缩放设置、viewport-fit</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让手机按自身的屏幕宽度排版，同时保留双指放大阅读的能力。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在手机上打开页面，先看是否出现整张桌面页被缩小的效果，再试着放大。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-safe-area">安全区</a>、<a href="#terms--h5--term-rem-vw-adapt">尺寸适配</a>、<a href="#terms--h5--term-double-tap-zoom">双击缩放</a></p>
+<p><a href="content/examples/terms.html#viewport-meta">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-rem-vw-adapt"></a></p>
+<h2 id="terms--h5--responsive-sizing-rem-vw">尺寸适配（Responsive Sizing (rem / vw)）</h2>
+<p>网页可以参考根字号或窗口宽度，为间距、图形等选择合适尺寸，使布局适应不同设备。</p>
+<p><strong>你可能会说</strong>　“不同手机大小不一样”、“小屏幕错位”、“按设计稿等比”、“iPhone SE 上乱了”</p>
+<p><strong>相关叫法与检索词</strong>　等比缩放、rem 适配、vw 适配、750 设计稿</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>横幅随可用宽度缩放，正文保持舒适字号，允许使用者进一步调大。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　分别在窄屏、宽屏和较大系统字号下阅读同一句长标题。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-viewport-meta">视口设置</a>、<a href="#terms--h5--term-dpr">像素比</a>、<a href="#terms--h5--term-hairline">细边框</a></p>
+<p><a href="content/examples/terms.html#rem-vw-adapt">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-hairline"></a></p>
+<h2 id="terms--h5--hairline-1px-border">细边框（Hairline / 1px Border）</h2>
+<p>比普通边框更轻的细线，常用来分隔列表。不同屏幕把网页中的一个像素映射到不同数量的物理像素，视觉粗细会有差异。</p>
+<p><strong>你可能会说</strong>　“线太粗”、“分割线难看”、“边框发虚”、“1px”</p>
+<p><strong>相关叫法与检索词</strong>　1px 问题、边框太粗、分割线</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>规格表的分隔线要轻，仍能分清相邻两行数据；请在不同像素密度的屏幕上比较线条。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在两种手机上检查细线是否断续、消失，或比正文更抢眼。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-dpr">像素比</a>、<a href="#terms--h5--term-rem-vw-adapt">尺寸适配</a>、<a href="#terms--motion--term-whitespace">留白</a></p>
+<p><a href="content/examples/terms.html#hairline">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-dpr"></a></p>
+<h2 id="terms--h5--device-pixel-ratio">像素比（Device Pixel Ratio）</h2>
+<p>设备像素比描述一个 CSS 像素在屏幕上对应多少物理像素。显示区域一样大时，高清屏通常需要更多图像细节。</p>
+<p><strong>你可能会说</strong>　“图片糊”、“图标模糊”、“不清晰”、“二倍图”</p>
+<p><strong>相关叫法与检索词</strong>　DPR、二倍图、三倍图、retina、高清屏</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>同一尺寸的产品缩略图在高像素密度屏幕上也要清晰，低密度屏幕可加载较小资源。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在高低密度的设备上查看同一标签细节，比较清晰度和实际下载的图片尺寸。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-hairline">细边框</a>、<a href="#terms--web--term-lazy-load">懒加载</a>、<a href="#terms--h5--term-rem-vw-adapt">尺寸适配</a></p>
+<p><a href="content/examples/terms.html#dpr">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-scroll-container"></a></p>
+<h2 id="terms--h5--scroll-container">滚动容器（Scroll Container）</h2>
+<p>滚动容器是内容超出可见范围时，能独立向上或向下浏览的区域。可以是整页，也可以是页面中间的一栏。</p>
+<p><strong>你可能会说</strong>　“头部会跟着滚”、“固定不住”、“滚动的时候抖”、“底部栏乱跑”</p>
+<p><strong>相关叫法与检索词</strong>　body 锁死、内部滚动、谁在滚</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让资料目录保持可见，中间的文档区独立滚动，并让键盘也能读到文档末尾。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在文档上滚动、再把焦点移到目录上滚动，分清是哪一层在动。</p>
+<p><strong>容易混淆的地方</strong>　整页滚动和局部滚动都有用途。出现多个滚动区时，检查手指、滚轮和键盘分别在控制哪一块。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-scroll-lock">滚动穿透</a>、<a href="#terms--h5--term-rubber-band">橡皮筋滚动</a>、<a href="#terms--h5--term-keyboard-push">键盘顶起</a>、<a href="#terms--h5--term-safe-area">安全区</a></p>
+<p><a href="content/examples/terms.html#scroll-container">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-scroll-lock"></a></p>
+<h2 id="terms--h5--scroll-chaining-scroll-lock">滚动穿透（Scroll Chaining / Scroll Lock）</h2>
+<p>弹层里的内容滑到头后，如果底下的页面也被带着滚，就出现了滚动穿透。锁定背景滚动可以保持阅读位置。</p>
+<p><strong>你可能会说</strong>　“弹窗底下还能滑”、“背景跟着动”、“关掉弹窗回到顶部”、“穿透”</p>
+<p><strong>相关叫法与检索词</strong>　弹窗底下还能滚、背景跟着动、穿透</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>从第五个型号打开参数面板，只让面板中的长说明滚动；关掉后仍看到第五个型号。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　把面板滑到尽头再继续滑，关闭时检查底下的列表位置。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-scroll-container">滚动容器</a>、<a href="#terms--web--term-modal">模态框</a>、<a href="#terms--h5--term-bottom-sheet">底部弹层</a>、<a href="#terms--h5--term-rubber-band">橡皮筋滚动</a></p>
+<p><a href="content/examples/terms.html#scroll-lock">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-rubber-band"></a></p>
+<h2 id="terms--h5--rubber-band-overscroll">橡皮筋滚动（Rubber Band / Overscroll）</h2>
+<p>iOS 上滚到顶还能往下拽一截然后弹回去的那个效果。</p>
+<p><strong>你可能会说</strong>　“拉到底还能拽”、“回弹”、“露出白边”、“橡皮筋”</p>
+<p><strong>相关叫法与检索词</strong>　回弹、拉到底还能拽、过度滚动</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>滚动详情面板到顶或到底后，继续滑动不要带着底下的产品列表一起走。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先滑到末行，再滑一次，观察是边缘反馈在动，还是背景跟着跑。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-scroll-container">滚动容器</a>、<a href="#terms--h5--term-scroll-lock">滚动穿透</a>、<a href="#terms--h5--term-pull-to-refresh">下拉刷新</a></p>
+<p><a href="content/examples/terms.html#rubber-band">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-keyboard-push"></a></p>
+<h2 id="terms--h5--virtual-keyboard-push">键盘顶起（Virtual Keyboard Push）</h2>
+<p>点输入框时虚拟键盘弹出来，占掉半个屏幕，页面被顶或被压。</p>
+<p><strong>你可能会说</strong>　“键盘挡住输入框”、“打字时看不见”、“输入法弹出来乱了”、“底部按钮被键盘遮住”</p>
+<p><strong>相关叫法与检索词</strong>　软键盘、输入法弹出、键盘挡住输入框</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>输入询价邮箱时，让当前输入行和发送入口处于看得见、够得到的位置。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在靠近页面底部的输入框里打字，展开和收起软键盘各检查一次。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-scroll-container">滚动容器</a>、<a href="#terms--h5--term-safe-area">安全区</a>、<a href="#terms--h5--term-sticky-footer">吸底操作栏</a></p>
+<p><a href="content/examples/terms.html#keyboard-push">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-click-penetration"></a></p>
+<h2 id="terms--h5--click-penetration-ghost-click">点击穿透（Click Penetration / Ghost Click）</h2>
+<p>在弹层上点关闭，弹层消失后同一个位置下面的元素也被点了一次。</p>
+<p><strong>你可能会说</strong>　“关掉弹窗底下也点了”、“点一次跳两下”、“莫名其妙跳转”</p>
+<p><strong>相关叫法与检索词</strong>　点了两次、关掉弹窗底下也点了、幽灵点击</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点参数面板的关闭按钮，只收起这一层，不能顺便打开原先被它挡住的产品卡片。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　让关闭按钮与一张可点击卡片重叠，在目标手机浏览器里轻点一次。</p>
+<p><strong>容易混淆的地方</strong>　这是一次触摸意外触发两层动作产生的可观察现象。先记录触发设备和步骤，避免为整页随意添加延迟。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-tap-highlight">点击高亮</a>、<a href="#terms--h5--term-webview">WebView 容器</a>、<a href="#terms--h5--term-touch-target">点击热区</a></p>
+<p><a href="content/examples/terms.html#click-penetration">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-tap-highlight"></a></p>
+<h2 id="terms--h5--tap-highlight">点击高亮（Tap Highlight）</h2>
+<p>部分移动浏览器会在手指点下时短暂改变元素颜色，提示哪一块收到了触摸。</p>
+<p><strong>你可能会说</strong>　“点了一片灰”、“有个蓝框闪”、“点击变色难看”</p>
+<p><strong>相关叫法与检索词</strong>　点了一片灰、蓝色方块、点击闪一下</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>轻点收藏按钮时立即变深，松手后保持所选状态，能看出刚刚点的是哪一个。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在一排相似按钮上依次轻点，观察每次按下的即时反馈。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-active-state">按下态</a>、<a href="#terms--h5--term-touch-target">点击热区</a>、<a href="#terms--h5--term-haptic">触感反馈</a></p>
+<p><a href="content/examples/terms.html#tap-highlight">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-touch-target"></a></p>
+<h2 id="terms--h5--touch-target">点击热区（Touch Target）</h2>
+<p>手指能舒服点中的最小面积。视觉上的小图标可以配一个更大的隐形热区。</p>
+<p><strong>你可能会说</strong>　“点不准”、“太小了”、“老点错”、“手指点不到”</p>
+<p><strong>相关叫法与检索词</strong>　点不准、太小了点不到、热区、命中区域</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把关闭图标周围可点击的区域做大，与旁边的“更多”留开，图标本身可以保持小巧。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　单手分别点图标的边缘和两个图标的间隙，确认不会误按旁边的动作。</p>
+<p><strong>容易混淆的地方</strong>　网页用 CSS 像素衡量。WCAG 2.2 的 24×24 CSS 像素最低要求带有间距等例外情况，可点区域与图标的外观大小要分别测量。<a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">W3C 指针目标尺寸说明</a></p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-thumb-zone">拇指区</a>、<a href="#terms--h5--term-tap-highlight">点击高亮</a>、<a href="#terms--web--term-active-state">按下态</a></p>
+<p><a href="content/examples/terms.html#touch-target">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-thumb-zone"></a></p>
+<h2 id="terms--h5--thumb-zone">拇指区（Thumb Zone）</h2>
+<p>手持手机时，屏幕上有些位置更容易用拇指够到。这个范围会随手型、握姿和设备尺寸变化。</p>
+<p><strong>你可能会说</strong>　“够不到”、“单手不好点”、“按钮太靠上”、“手机太大”</p>
+<p><strong>相关叫法与检索词</strong>　单手够得着、下半屏、够不到</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把常用的“下一步”安排在手机上容易单手触到的位置，偶尔才用的帮助放次要位置。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　分别用左右手握持手机，实际点几次主要按钮，观察是否需要换握姿。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-tab-bar">底部标签栏</a>、<a href="#terms--h5--term-sticky-footer">吸底操作栏</a>、<a href="#terms--h5--term-touch-target">点击热区</a>、<a href="#terms--h5--term-safe-area">安全区</a></p>
+<p><a href="content/examples/terms.html#thumb-zone">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-sticky-footer"></a></p>
+<h2 id="terms--h5--sticky-footer-bar">吸底操作栏（Sticky Footer Bar）</h2>
+<p>常驻在屏幕底部的那条操作栏，无论页面滚到哪都在。</p>
+<p><strong>你可能会说</strong>　“底部固定按钮”、“一直在下面”、“最后一条看不见”、“按钮盖住内容”</p>
+<p><strong>相关叫法与检索词</strong>　底部固定按钮、吸底、常驻在下面</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>在详情页底部常驻“咨询此型号”，给最后一行参数留足显示空间。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　滚到表格最后一行，确认参数和按钮均可读、可点。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-safe-area">安全区</a>、<a href="#terms--h5--term-thumb-zone">拇指区</a>、<a href="#terms--h5--term-scroll-container">滚动容器</a>、<a href="#terms--h5--term-keyboard-push">键盘顶起</a></p>
+<p><a href="content/examples/terms.html#sticky-footer">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-tab-bar"></a></p>
+<h2 id="terms--h5--tab-bar">底部标签栏（Tab Bar）</h2>
+<p>屏幕最下方那排 3–5 个主入口，切换 App 的一级板块。</p>
+<p><strong>你可能会说</strong>　“底部导航”、“下面那排”、“几个大入口”、“切换板块”</p>
+<p><strong>相关叫法与检索词</strong>　底部导航、下面那排图标、五个入口</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>手机底部保留“产品、资料、我的”三个一级入口，当前项同时用文字或形状标出。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从“产品”切到“资料”再回来，确认能辨认当前栏目。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-safe-area">安全区</a>、<a href="#terms--h5--term-sticky-footer">吸底操作栏</a>、<a href="#terms--h5--term-thumb-zone">拇指区</a>、<a href="#terms--web--term-badge">角标</a></p>
+<p><a href="content/examples/terms.html#tab-bar">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-bottom-sheet"></a></p>
+<h2 id="terms--h5--bottom-sheet">底部弹层（Bottom Sheet）</h2>
+<p>从屏幕底边出现的面板，适合放临时选项或详情。它可以停在部分屏幕高度，也可以扩展。</p>
+<p><strong>你可能会说</strong>　“从下面弹出来”、“半个屏幕的弹窗”、“上拉面板”、“底部选择”</p>
+<p><strong>相关叫法与检索词</strong>　从下面弹出来、半屏弹窗、上拉面板</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>选择配送区域时从屏幕底部打开面板，提供明确的关闭按钮，选完回到订单表单。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　打开、选择、关闭各做一次，并试着只用键盘完成操作。</p>
+<p><strong>容易混淆的地方</strong>　底部弹层还可以只做说明或筛选。动作面板是其中一种用途，主要列出可以执行的操作。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-modal">模态框</a>、<a href="#terms--h5--term-action-sheet">动作面板</a>、<a href="#terms--h5--term-scroll-lock">滚动穿透</a>、<a href="#terms--h5--term-safe-area">安全区</a>、<a href="#terms--h5--term-thumb-zone">拇指区</a>、<a href="#terms--motion--term-sheet-hold">底部抽屉停留</a></p>
+<p><a href="content/examples/terms.html#bottom-sheet">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-action-sheet"></a></p>
+<h2 id="terms--h5--action-sheet">动作面板（Action Sheet）</h2>
+<p>从底部弹出的一列操作项，最下面通常单独放一个「取消」。</p>
+<p><strong>你可能会说</strong>　“点更多弹一列”、“底部选项”、“分享菜单”、“长按弹菜单”</p>
+<p><strong>相关叫法与检索词</strong>　底部选项列表、分享面板、更多操作</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点文件的“更多”后，从底部列出移动、重命名和删除，把取消放在容易找到的位置。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　打开后先取消，确认文件没有变化；再选重命名确认操作对象。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-bottom-sheet">底部弹层</a>、<a href="#terms--web--term-confirm-dialog">二次确认</a>、<a href="#terms--web--term-dropdown">下拉菜单</a></p>
+<p><a href="content/examples/terms.html#action-sheet">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-pull-to-refresh"></a></p>
+<h2 id="terms--h5--pull-to-refresh">下拉刷新（Pull to Refresh）</h2>
+<p>在列表顶部往下拽一段松手，重新拉取最新数据。</p>
+<p><strong>你可能会说</strong>　“往下拉刷新”、“下拉更新”、“拉一下加载”</p>
+<p><strong>相关叫法与检索词</strong>　往下拉刷新、下拉更新、拉一下</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>在工单列表顶部下拉到触发位置时给提示，松手后刷新，完成时说明结果。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　轻拉一小段松手，再拉过触发位置松手，比较是否真正发起刷新。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-rubber-band">橡皮筋滚动</a>、<a href="#terms--h5--term-scroll-container">滚动容器</a>、<a href="#terms--h5--term-load-more">上拉加载</a></p>
+<p><a href="content/examples/terms.html#pull-to-refresh">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-load-more"></a></p>
+<h2 id="terms--h5--load-more">上拉加载（Load More）</h2>
+<p>滚到列表底部时加载下一批，可以自动也可以点按钮。</p>
+<p><strong>你可能会说</strong>　“滑到底加载更多”、“自动加载下一页”、“一直往下刷”</p>
+<p><strong>相关叫法与检索词</strong>　加载更多、翻到底继续、上拉加载</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>靠近案例列表底部时接上下一批；网络失败给重试，全部看完给结束提示。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　快速来回滚过触发位置，核对是否出现重复记录。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-infinite-scroll">无限滚动</a>、<a href="#terms--h5--term-pull-to-refresh">下拉刷新</a>、<a href="#terms--web--term-virtual-list">虚拟列表</a>、<a href="#terms--h5--term-sticky-footer">吸底操作栏</a></p>
+<p><a href="content/examples/terms.html#load-more">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-swipe-gesture"></a></p>
+<h2 id="terms--h5--swipe-gesture">滑动手势（Swipe Gesture）</h2>
+<p>在元素上横向滑动触发操作，最常见的是列表项左滑露出删除。</p>
+<p><strong>你可能会说</strong>　“左滑删除”、“滑动出按钮”、“横着划”、“滑一下操作”</p>
+<p><strong>相关叫法与检索词</strong>　左滑删除、横滑、滑动操作</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>向左拖动工单能露出“归档”，稍微拖一下再松手就收回，同时在更多菜单保留归档入口。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　试短拖和长拖，再用单点菜单归档，三条路径应能区分。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-long-press">长按</a>、<a href="#terms--h5--term-action-sheet">动作面板</a>、<a href="#terms--h5--term-scroll-container">滚动容器</a></p>
+<p><a href="content/examples/terms.html#swipe-gesture">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-long-press"></a></p>
+<h2 id="terms--h5--long-press">长按（Long Press）</h2>
+<p>手指按住同一位置一段时间后触发另一项操作，例如出现菜单或开始多选。触发时间和容许移动距离由产品决定。</p>
+<p><strong>你可能会说</strong>　“按住不放”、“按久一点弹出”、“按住选择”、“按着不松手”</p>
+<p><strong>相关叫法与检索词</strong>　按住不放、长按菜单、按久一点</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>按住图片可以打开保存菜单，手指开始滑动浏览时取消长按判断。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　长按不动、短按、按住后向上滑三次，比较菜单会在哪种情况下打开。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-swipe-gesture">滑动手势</a>、<a href="#terms--h5--term-action-sheet">动作面板</a>、<a href="#terms--h5--term-haptic">触感反馈</a></p>
+<p><a href="content/examples/terms.html#long-press">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-double-tap-zoom"></a></p>
+<h2 id="terms--h5--double-tap-zoom">双击缩放（Double-Tap Zoom）</h2>
+<p>在同一位置连续轻点两次可能触发放大。支持这项手势的某些环境需要区分单击与双击，会影响点击响应。</p>
+<p><strong>你可能会说</strong>　“点击有延迟”、“反应慢半拍”、“点两下放大了”、“误缩放”</p>
+<p><strong>相关叫法与检索词</strong>　点两下放大、误放大、300ms 延迟</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>在按钮上连点两下时应能认出点击操作，阅读说明书时仍可双指放大图片和文字。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　对比按钮连续点击和资料图放大，检查两种任务是否互相干扰。</p>
+<p><strong>容易混淆的地方</strong>　双击识别和点击延迟会随设备及浏览器变化。禁止整页放大会影响需要放大阅读的用户。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-viewport-meta">视口设置</a>、<a href="#terms--h5--term-tap-highlight">点击高亮</a>、<a href="#terms--h5--term-touch-target">点击热区</a></p>
+<p><a href="content/examples/terms.html#double-tap-zoom">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-webview"></a></p>
+<h2 id="terms--h5--webview-webview">WebView 容器（WebView）</h2>
+<p>App 可以在自己的窗口内放入网页浏览区域。它叫 WebView，可用的原生功能和系统浏览器可能不同。</p>
+<p><strong>你可能会说</strong>　“微信里打不开”、“App 里显示不对”、“内嵌浏览器”、“在微信打开”</p>
+<p><strong>相关叫法与检索词</strong>　App 内打开、微信里打开、内嵌浏览器</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>这份说明书既要能从微信内置浏览器打开，也要能在系统浏览器里下载。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　把同一链接分别从聊天窗口与系统浏览器打开，走完下载流程。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-status-bar">状态栏与导航栏</a>、<a href="#terms--h5--term-immersive">沉浸式</a>、<a href="#terms--h5--term-click-penetration">点击穿透</a>、<a href="#terms--h5--term-keyboard-push">键盘顶起</a></p>
+<p><a href="content/examples/terms.html#webview">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-status-bar"></a></p>
+<h2 id="terms--h5--status-bar-navigation-bar">状态栏与导航栏（Status Bar / Navigation Bar）</h2>
+<p>状态栏承载系统时间、网络信号等信息，导航栏提供返回或页面入口。应用内网页常需要同时考虑这两块区域。</p>
+<p><strong>你可能会说</strong>　“顶部两条”、“时间挡住了”、“有两个返回按钮”、“顶上那条”</p>
+<p><strong>相关叫法与检索词</strong>　顶部时间那条、容器自带的标题栏、顶部导航</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>App 已有返回栏时，网页正文从它下面开始，避免产品名和屏幕顶端时间挤在一起。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从 App 和浏览器分别进入详情，比较有几个返回入口、标题是否清楚。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-safe-area">安全区</a>、<a href="#terms--h5--term-webview">WebView 容器</a>、<a href="#terms--h5--term-immersive">沉浸式</a></p>
+<p><a href="content/examples/terms.html#status-bar">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-immersive"></a></p>
+<h2 id="terms--h5--immersive-edge-to-edge">沉浸式（Immersive / Edge-to-Edge）</h2>
+<p>让背景图或视频延伸到状态栏底下，铺满整个屏幕，只把文字挡在安全区里。</p>
+<p><strong>你可能会说</strong>　“顶到最上面”、“全屏铺满”、“通栏背景”、“不要留白边”</p>
+<p><strong>相关叫法与检索词</strong>　全屏、内容顶到最上面、通栏</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让首屏封面延伸到屏幕边缘，标题与主要按钮留在安全可读的位置。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在横竖屏下分别检查背景是否铺满、正文有没有被状态栏遮住。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-safe-area">安全区</a>、<a href="#terms--h5--term-status-bar">状态栏与导航栏</a>、<a href="#terms--h5--term-viewport-meta">视口设置</a></p>
+<p><a href="content/examples/terms.html#immersive">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-haptic"></a></p>
+<h2 id="terms--h5--haptic-feedback">触感反馈（Haptic Feedback）</h2>
+<p>设备通过短暂振动等方式提供触觉反馈，例如拨动开关时的轻触感。能否生效取决于设备、系统和容器。</p>
+<p><strong>你可能会说</strong>　“震一下”、“有点手感”、“震动反馈”</p>
+<p><strong>相关叫法与检索词</strong>　震动、震一下、手感反馈</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>拖动卡片落入目标位置时，支持触感的手机轻振一次，同时显示完成标记。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　关闭振动或换一台不支持的设备，仍应能从屏幕上判断结果。</p>
+<p><strong>容易混淆的地方</strong>　部分设备或浏览器没有振动能力，访客也可能关闭振动。让视觉反馈能独立传达结果。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-long-press">长按</a>、<a href="#terms--web--term-active-state">按下态</a>、<a href="#terms--h5--term-tap-highlight">点击高亮</a></p>
+<p><a href="content/examples/terms.html#haptic">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-orientation"></a></p>
+<h2 id="terms--h5--orientation">横竖屏（Orientation）</h2>
+<p>手机转了个方向，宽高对调，布局要不要跟着变。</p>
+<p><strong>你可能会说</strong>　“横过来乱了”、“转屏”、“横屏怎么办”</p>
+<p><strong>相关叫法与检索词</strong>　转屏、横过来、竖屏锁定</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>手机转到横屏后继续显示当前型号和正在看的图片，操作栏允许重新排版。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在第三张图时旋转手机，再转回去，检查图片和选中项。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-responsive-breakpoint">断点</a>、<a href="#terms--h5--term-rem-vw-adapt">尺寸适配</a>、<a href="#terms--h5--term-desktop-frame">桌面手机画框</a></p>
+<p><a href="content/examples/terms.html#orientation">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-desktop-frame"></a></p>
+<h2 id="terms--h5--desktop-phone-frame">桌面手机画框（Desktop Phone Frame）</h2>
+<p>H5 在电脑浏览器里打开时，把内容限制在一个手机宽度的框里居中显示，而不是横向拉满。</p>
+<p><strong>你可能会说</strong>　“电脑上打开很怪”、“宽屏拉满了”、“PC 上看很丑”</p>
+<p><strong>相关叫法与检索词</strong>　电脑上打开 H5、宽屏怎么显示、居中手机框</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把用于扫码填写的短表单在宽屏电脑上居中，字段的阅读宽度保持适中。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在一台宽屏电脑和一台手机打开同一表单，检查标签、按钮和长字段。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-orientation">横竖屏</a>、<a href="#terms--h5--term-rem-vw-adapt">尺寸适配</a>、<a href="#terms--web--term-responsive-breakpoint">断点</a></p>
+<p><a href="content/examples/terms.html#desktop-frame">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-share-preview"></a></p>
+<h2 id="terms--h5--share-card-link-preview">分享卡片（Share Card / Link Preview）</h2>
+<p>页面被转发到聊天里时显示的那张带标题、描述和缩略图的卡片。</p>
+<p><strong>你可能会说</strong>　“转发出去没图”、“分享的样子”、“发给朋友显示”</p>
+<p><strong>相关叫法与检索词</strong>　转发出去的样子、分享标题、缩略图</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>从产品页分享链接时，预览里显示当前型号、用途和对应图片。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　分别分享两个型号，比较聊天卡片上的名字，并点进去检查落点。</p>
+<p><strong>容易混淆的地方</strong>　不同分享渠道读取标题、描述和缩略图的途径可能不同。发布前要用目标渠道的一次真实分享核对。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-webview">WebView 容器</a>、<a href="#terms--h5--term-immersive">沉浸式</a></p>
+<p><a href="content/examples/terms.html#share-preview">打开交互词典中的这一条</a></p>
+<p><a name="terms--h5--term-offline-state"></a></p>
+<h2 id="terms--h5--offline-state">断网态（Offline State）</h2>
+<p>设备断网或暂时无法连到服务时，页面给出的状态反馈。例如保留草稿并解释何时可以继续提交。</p>
+<p><strong>你可能会说</strong>　“没网的时候”、“地铁里打不开”、“弱网”、“断网提示”</p>
+<p><strong>相关叫法与检索词</strong>　没网、弱网、网络差</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>断网时保留填写中的询价草稿，恢复网络后允许用户继续发送，避免重复提交。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　填写一半时关闭网络，输入剩余内容，再恢复网络并提交一次。</p>
+<p><strong>容易混淆的地方</strong>　网络恢复并不代表刚才的服务器操作一定失败过。涉及付款、预约或订单时，先核对状态再重试。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-error-state">错误态</a>、<a href="#terms--web--term-retry">重试</a>、<a href="#terms--web--term-optimistic-update">乐观更新</a></p>
+<p><a href="content/examples/terms.html#offline-state">打开交互词典中的这一条</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="terms--motion">
+<h1 id="terms--motion--section">动效与视觉术语（35 条）</h1>
+<p><a href="#terms--readme">返回术语索引</a></p>
+<p>先指出哪个对象动了、怎样停下，再比较排版、材质和层级。阅读时可以只改一个条件来观察差别。</p>
+<p>词库来自西瓜同学的 finesse-term。中文解释经过选编，下文的需求和检查是本教材为练习编写的示例。<a href="https://github.com/mouse-lin/finesse-term/blob/e5abc56382ab0c393aa11f9d877c6db91d9956c0/skills/finesse-term/data/motion.json">本类上游数据</a> · <a href="#sources">来源与许可</a></p>
+<h2 id="terms--motion--section-1">本页词条</h2>
+<ul>
+<li><strong>运动</strong>　<a href="#terms--motion--term-transition">过渡</a>、<a href="#terms--motion--term-duration">动效时长</a>、<a href="#terms--motion--term-easing">缓动曲线</a>、<a href="#terms--motion--term-spring">弹簧动效</a>、<a href="#terms--motion--term-micro-interaction">微交互</a>、<a href="#terms--motion--term-scale-feedback">缩放反馈</a>、<a href="#terms--motion--term-page-transition">转场</a>、<a href="#terms--motion--term-shared-element">元素接续</a>、<a href="#terms--motion--term-stagger">错峰入场</a>、<a href="#terms--motion--term-scroll-reveal">滚动揭示</a>、<a href="#terms--motion--term-parallax">视差</a>、<a href="#terms--motion--term-shimmer">微光</a>、<a href="#terms--motion--term-press-rebound">按压回弹</a>、<a href="#terms--motion--term-elastic-toggle">弹性开关</a>、<a href="#terms--motion--term-tap-ripple">水波按钮</a>、<a href="#terms--motion--term-like-burst">点击爆散</a>、<a href="#terms--motion--term-checkmark-draw">成功勾选</a>、<a href="#terms--motion--term-synced-slider">液态滑块</a>、<a href="#terms--motion--term-number-roll">数字滚动</a>、<a href="#terms--motion--term-skeleton-handoff">骨架落位</a>、<a href="#terms--motion--term-card-flip-3d">卡片翻面</a>、<a href="#terms--motion--term-icon-morph">图标变形</a>、<a href="#terms--motion--term-card-stack-swipe">卡片抽走</a>、<a href="#terms--motion--term-sheet-hold">底部抽屉停留</a></li>
+<li><strong>无障碍</strong>　<a href="#terms--motion--term-reduced-motion">减弱动效</a></li>
+<li><strong>视觉样式</strong>　<a href="#terms--motion--term-type-scale">字阶</a>、<a href="#terms--motion--term-font-weight">字重张力</a>、<a href="#terms--motion--term-whitespace">留白</a>、<a href="#terms--motion--term-elevation">高度层级</a>、<a href="#terms--motion--term-glassmorphism">毛玻璃</a>、<a href="#terms--motion--term-grain">噪点</a>、<a href="#terms--motion--term-vignette">暗角</a>、<a href="#terms--motion--term-accent-ratio">强调色占比</a>、<a href="#terms--motion--term-radius-consistency">圆角一致性</a>、<a href="#terms--motion--term-surface-hierarchy">表面明度层级</a></li>
+</ul>
+<p><a name="terms--motion--term-transition"></a></p>
+<h2 id="terms--motion--transition">过渡（Transition）</h2>
+<p>状态变化时不是瞬间跳到新样子，而是用一小段时间平滑过去。</p>
+<p><strong>你可能会说</strong>　“变化太生硬”、“别一下子跳”、“平滑一点”、“加个渐变”</p>
+<p><strong>相关叫法与检索词</strong>　渐变过去、别硬切、平滑变化</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让“收藏”按钮从浅色平滑变为选中色，状态变化立即开始，文字仍然清楚。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　连续切换几次，比较起点、终点及快速反向操作时的表现。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-easing">缓动曲线</a>、<a href="#terms--motion--term-duration">动效时长</a>、<a href="#terms--web--term-hover-state">悬停态</a></p>
+<p><a href="content/examples/terms.html#transition">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-duration"></a></p>
+<h2 id="terms--motion--duration">动效时长（Duration）</h2>
+<p>动画从起点走到终点花的时间。距离和用途不同，同样的时长可能让人感觉太慢或来不及看清。</p>
+<p><strong>你可能会说</strong>　“太慢了”、“太快看不清”、“动画时间”、“有点拖”</p>
+<p><strong>相关叫法与检索词</strong>　快慢、多久、太慢了</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>按钮反馈快速完成，较大面板的移入给人看清来源的时间，两种动作都能及时继续操作。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先开关一次，再连续操作几次，留意有没有等待动画播完才能做下一步。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-transition">过渡</a>、<a href="#terms--motion--term-easing">缓动曲线</a>、<a href="#terms--motion--term-reduced-motion">减弱动效</a></p>
+<p><a href="content/examples/terms.html#duration">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-easing"></a></p>
+<h2 id="terms--motion--easing">缓动曲线（Easing）</h2>
+<p>同样的起点、终点与时长，途中仍可能匀速、加速、减速或先快后慢。这种速度随时间的变化叫缓动。</p>
+<p><strong>你可能会说</strong>　“看着有点土”、“很机械”、“不自然”、“像 PPT”</p>
+<p><strong>相关叫法与检索词</strong>　先快后慢、ease、曲线、机械感</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把参数面板做成刚开始移动较快、接近停止时逐渐减速，最后停在固定位置。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在同样的距离和时长下比较匀速版和减速版，指出哪一段快慢不同。</p>
+<p><strong>容易混淆的地方</strong>　匀速适合表达恒定速度，例如传送带的运动示意。界面的面板停稳时使用减速，能帮助人辨认终点。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-transition">过渡</a>、<a href="#terms--motion--term-duration">动效时长</a>、<a href="#terms--motion--term-spring">弹簧动效</a></p>
+<p><a href="content/examples/terms.html#easing">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-spring"></a></p>
+<h2 id="terms--motion--spring-animation">弹簧动效（Spring Animation）</h2>
+<p>用类似弹簧的运动表现拉伸和回落。有些设置会越过终点再弹回，也可以调到平稳停下。</p>
+<p><strong>你可能会说</strong>　“弹一下”、“Q 弹”、“有弹性”、“回弹效果”</p>
+<p><strong>相关叫法与检索词</strong>　回弹、弹一下、Q 弹</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让选中的卡片略微越过目标位置，再回到原位，不要让文字一直晃动。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　连续切换多张卡片，检查每次最后都落在同一位置。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-easing">缓动曲线</a>、<a href="#terms--motion--term-scale-feedback">缩放反馈</a>、<a href="#terms--h5--term-bottom-sheet">底部弹层</a>、<a href="#terms--motion--term-press-rebound">按压回弹</a></p>
+<p><a href="content/examples/terms.html#spring">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-micro-interaction"></a></p>
+<h2 id="terms--motion--micro-interaction">微交互（Micro-interaction）</h2>
+<p>一个操作对应的一点点即时反应：勾选打勾、点赞跳一下、切换滑过去。</p>
+<p><strong>你可能会说</strong>　“点了有反应”、“加点小动效”、“细节生动一点”、“太死板”</p>
+<p><strong>相关叫法与检索词</strong>　小动效、细节动画、点了有反应</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>勾选一个筛选条件时立即显示勾选标记，旁边的已选数也随之更新。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　只改一个选项，观察控件反馈和列表变化各是什么。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-transition">过渡</a>、<a href="#terms--motion--term-scale-feedback">缩放反馈</a>、<a href="#terms--h5--term-haptic">触感反馈</a>、<a href="#terms--web--term-active-state">按下态</a></p>
+<p><a href="content/examples/terms.html#micro-interaction">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-scale-feedback"></a></p>
+<h2 id="terms--motion--scale-feedback">缩放反馈（Scale Feedback）</h2>
+<p>按下时元素轻微缩小，松手弹回原尺寸，模拟被按下去的手感。</p>
+<p><strong>你可能会说</strong>　“按下去缩小”、“有按压感”、“点了变小一点”</p>
+<p><strong>相关叫法与检索词</strong>　按下去缩小、点了变小、按压感</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>按住“保存”时让按钮略缩小，松手恢复原大小，不挤动旁边的按钮。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在按钮边缘按住、松手，看视觉尺寸与可点击区域是否仍好用。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-active-state">按下态</a>、<a href="#terms--motion--term-micro-interaction">微交互</a>、<a href="#terms--h5--term-haptic">触感反馈</a>、<a href="#terms--motion--term-spring">弹簧动效</a>、<a href="#terms--motion--term-press-rebound">按压回弹</a>、<a href="#terms--motion--term-tap-ripple">水波按钮</a>、<a href="#terms--motion--term-like-burst">点击爆散</a></p>
+<p><a href="content/examples/terms.html#scale-feedback">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-page-transition"></a></p>
+<h2 id="terms--motion--page-transition">转场（Page Transition）</h2>
+<p>从一个页面到另一个页面时的动作，用方向告诉用户「进去了」还是「退回来了」。</p>
+<p><strong>你可能会说</strong>　“切换页面生硬”、“跳转动画”、“页面切换”、“换页效果”</p>
+<p><strong>相关叫法与检索词</strong>　页面切换动画、跳转动效、换页</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>从产品列表进入详情时向前展开，返回时给出相反方向的提示，并找回原来那行。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　点进第三款再返回，注意方向和列表位置是否帮助你认路。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-shared-element">元素接续</a>、<a href="#terms--motion--term-duration">动效时长</a>、<a href="#terms--motion--term-easing">缓动曲线</a></p>
+<p><a href="content/examples/terms.html#page-transition">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-shared-element"></a></p>
+<h2 id="terms--motion--shared-element-transition">元素接续（Shared Element Transition）</h2>
+<p>点列表里的图，那张图直接「飞」到详情页的位置放大，而不是整页切换。</p>
+<p><strong>你可能会说</strong>　“图片飞过去”、“点开放大”、“连贯一点”、“从列表展开”</p>
+<p><strong>相关叫法与检索词</strong>　图片飞过去、接续动画、从列表放大到详情</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点案例封面时，让这张图从卡片的位置移动到详情页主图的位置，便于认出是同一案例。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　记住小图上的一个明显细节，观察过渡中是否还能追踪到它。</p>
+<p><strong>容易混淆的地方</strong>　两端的宽高比不同也能做接续，但需要决定如何缩放或裁切，避免中途把图像拉扁。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-page-transition">转场</a>、<a href="#terms--web--term-aspect-ratio">宽高比容器</a>、<a href="#terms--motion--term-duration">动效时长</a></p>
+<p><a href="content/examples/terms.html#shared-element">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-stagger"></a></p>
+<h2 id="terms--motion--stagger">错峰入场（Stagger）</h2>
+<p>一组元素不是同时出现，而是每个晚一点点，形成一道流。</p>
+<p><strong>你可能会说</strong>　“一个一个出来”、“依次显示”、“错开出现”、“有节奏地出现”</p>
+<p><strong>相关叫法与检索词</strong>　一个一个出现、依次出现、错开</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>案例首次出现时，前几张卡片轻微错开入场；快速浏览的人仍能立即选中案例。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　打开一次列表，再快速向下滑，看看后排内容是否被无谓地推迟。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-scroll-reveal">滚动揭示</a>、<a href="#terms--motion--term-duration">动效时长</a>、<a href="#terms--web--term-skeleton">骨架屏</a></p>
+<p><a href="content/examples/terms.html#stagger">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-scroll-reveal"></a></p>
+<h2 id="terms--motion--scroll-reveal">滚动揭示（Scroll Reveal）</h2>
+<p>元素滚进视口时淡入并轻微上移，落地页常用。</p>
+<p><strong>你可能会说</strong>　“滚到出现”、“往下滑淡入”、“滚动的时候动一下”</p>
+<p><strong>相关叫法与检索词</strong>　滚到才出现、淡入、滚动动画</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>向下滚到应用场景时，让标题和图片出现一次；返回这一段时直接读已经出现的内容。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先滚过该区块再向上返回，看标题是否重复隐藏。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-stagger">错峰入场</a>、<a href="#terms--motion--term-parallax">视差</a>、<a href="#terms--motion--term-reduced-motion">减弱动效</a></p>
+<p><a href="content/examples/terms.html#scroll-reveal">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-parallax"></a></p>
+<h2 id="terms--motion--parallax">视差（Parallax）</h2>
+<p>滚动时背景比前景走得慢，制造纵深。</p>
+<p><strong>你可能会说</strong>　“背景滚得慢”、“有层次感”、“纵深”、“视差效果”</p>
+<p><strong>相关叫法与检索词</strong>　背景滚得慢、分层滚动、纵深感</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>给展览封面加轻微纵深，滚动时近处标题与远处背景移动速度不同。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　跟踪背景和文字相对位置，减弱动态效果时仍应能读全标题。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-scroll-reveal">滚动揭示</a>、<a href="#terms--motion--term-reduced-motion">减弱动效</a>、<a href="#terms--h5--term-immersive">沉浸式</a></p>
+<p><a href="content/examples/terms.html#parallax">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-shimmer"></a></p>
+<h2 id="terms--motion--shimmer">微光（Shimmer）</h2>
+<p>骨架屏上那道缓慢扫过的高光，表示「还在动，没死」。</p>
+<p><strong>你可能会说</strong>　“灰块闪一下”、“有个光扫过”、“骨架屏动一下”</p>
+<p><strong>相关叫法与检索词</strong>　骨架屏流光、灰块闪一下、扫光</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>加载案例时，在占位卡片上显示缓慢且克制的亮带，数据到达后立刻停止。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在慢网络下等待，再等到真实内容出现，观察高光是否及时消失。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-skeleton">骨架屏</a>、<a href="#terms--web--term-loading-state">加载态</a>、<a href="#terms--motion--term-duration">动效时长</a>、<a href="#terms--motion--term-skeleton-handoff">骨架落位</a></p>
+<p><a href="content/examples/terms.html#shimmer">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-reduced-motion"></a></p>
+<h2 id="terms--motion--reduced-motion">减弱动效（Reduced Motion）</h2>
+<p>系统里开了「减少动态效果」的用户，页面要自动收敛动效。</p>
+<p><strong>你可能会说</strong>　“有人会晕”、“关掉动画”、“动效太多”、“无障碍动效”</p>
+<p><strong>相关叫法与检索词</strong>　关掉动画、晕动症、prefers-reduced-motion</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>当设备开启“减少动态效果”时，直接显示目标状态，继续保留完成标记和文字说明。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　切换系统偏好，各做一次收藏并打开详情，确认两种条件下都能读懂结果。</p>
+<p><strong>容易混淆的地方</strong>　减少运动仍可用文字、形状和选中状态传达结果。也要留意自动播放和滚动时触发的位移。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-parallax">视差</a>、<a href="#terms--motion--term-scroll-reveal">滚动揭示</a>、<a href="#terms--motion--term-duration">动效时长</a></p>
+<p><a href="content/examples/terms.html#reduced-motion">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-type-scale"></a></p>
+<h2 id="terms--motion--type-scale">字阶（Type Scale）</h2>
+<p>用一组有规律的字号区分标题、正文和辅助信息，让阅读顺序清楚。</p>
+<p><strong>你可能会说</strong>　“标题不突出”、“看着一团”、“分不清主次”、“字号乱”</p>
+<p><strong>相关叫法与检索词</strong>　字号层级、标题大小、字体大小的规律</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>用可辨认的字号区别产品名称、段落标题、说明和图注，手机上也能分清层级。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　换成长型号并把系统字体调大，检查标题换行后与正文的关系。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-whitespace">留白</a>、<a href="#terms--motion--term-font-weight">字重张力</a>、<a href="#terms--web--term-contrast-ratio">对比度</a></p>
+<p><a href="content/examples/terms.html#type-scale">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-font-weight"></a></p>
+<h2 id="terms--motion--weight-contrast">字重张力（Weight Contrast）</h2>
+<p>字体笔画的粗细可以用来区别重点、正文和辅助信息。实际效果要结合字号、字体和背景判断。</p>
+<p><strong>你可能会说</strong>　“加粗一点”、“不够醒目”、“太粗了”、“重点不明显”</p>
+<p><strong>相关叫法与检索词</strong>　加粗、字太粗、粗细对比</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把标题与结论加重，正文保持适合长时间阅读的粗细；相同含义的文字采用一致字重。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　快速扫一遍参数页，观察最先看到的词是否真是最重要的信息。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-type-scale">字阶</a>、<a href="#terms--web--term-contrast-ratio">对比度</a>、<a href="#terms--motion--term-whitespace">留白</a></p>
+<p><a href="content/examples/terms.html#font-weight">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-whitespace"></a></p>
+<h2 id="terms--motion--whitespace">留白（Whitespace）</h2>
+<p>元素之间的空。分组靠的是「组内近、组间远」，不是靠画线。</p>
+<p><strong>你可能会说</strong>　“太挤了”、“空一点”、“不透气”、“松一点”、“间距不舒服”、“横向紧一点纵向松一点”、“卡片之间和里面的空隙分开调”</p>
+<p><strong>相关叫法与检索词</strong>　空一点、太挤了、间距、透气</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把“型号”和对应参数放近一点，在不同参数组之间留出较大空白。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先遮住小标题，看能否仅凭距离判断哪些数据属于一组。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-grid-layout">栅格</a>、<a href="#terms--h5--term-hairline">细边框</a>、<a href="#terms--motion--term-type-scale">字阶</a></p>
+<p><a href="content/examples/terms.html#whitespace">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-elevation"></a></p>
+<h2 id="terms--motion--elevation-shadow">高度层级（Elevation / Shadow）</h2>
+<p>用阴影表示元素离页面有多高。越高的东西阴影越大越散。</p>
+<p><strong>你可能会说</strong>　“加个阴影”、“浮起来”、“立体一点”、“阴影难看”</p>
+<p><strong>相关叫法与检索词</strong>　投影、阴影、浮起来、立体感</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>下拉菜单展开时用边缘和投影把它与下面的参数分开，普通卡片保持安静。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在浅色和深色背景上分别打开菜单，观察它的边界是否清楚。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-z-index-layer">层级</a>、<a href="#terms--motion--term-glassmorphism">毛玻璃</a>、<a href="#terms--motion--term-grain">噪点</a>、<a href="#terms--motion--term-card-stack-swipe">卡片抽走</a></p>
+<p><a href="content/examples/terms.html#elevation">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-glassmorphism"></a></p>
+<h2 id="terms--motion--glassmorphism-backdrop-blur">毛玻璃（Glassmorphism / Backdrop Blur）</h2>
+<p>用半透明表面和背景模糊表现类似磨砂玻璃的效果，常出现在浮层或顶栏。</p>
+<p><strong>你可能会说</strong>　“磨砂效果”、“半透明模糊”、“透出下面”、“能看见底下但看不清”</p>
+<p><strong>相关叫法与检索词</strong>　磨砂、半透明模糊、背景虚化</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>滚动图片经过顶栏时，顶栏能略透出背景颜色，同时保证栏目名清晰；模糊不可用时给它底色。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　用明暗差别很大的两张图经过顶栏，比较菜单文字的可读性。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-elevation">高度层级</a>、<a href="#terms--web--term-sticky">粘性定位</a>、<a href="#terms--motion--term-grain">噪点</a></p>
+<p><a href="content/examples/terms.html#glassmorphism">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-grain"></a></p>
+<h2 id="terms--motion--grain-noise">噪点（Grain / Noise）</h2>
+<p>在大面积纯色或渐变上叠一层极淡的颗粒，消除数字化的死板感。</p>
+<p><strong>你可能会说</strong>　“太平了”、“颗粒感”、“有点假”、“太干净了没质感”</p>
+<p><strong>相关叫法与检索词</strong>　颗粒感、磨砂质感、纹理</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>给海报背景加很淡的颗粒，保留标题和产品轮廓的清晰度。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　查看有、无颗粒的同一张背景，并在手机上读小字号文字。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-vignette">暗角</a>、<a href="#terms--motion--term-elevation">高度层级</a>、<a href="#terms--motion--term-glassmorphism">毛玻璃</a></p>
+<p><a href="content/examples/terms.html#grain">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-vignette"></a></p>
+<h2 id="terms--motion--vignette">暗角（Vignette）</h2>
+<p>画面四周轻微压暗，把视线收拢到中间。</p>
+<p><strong>你可能会说</strong>　“四周暗一点”、“聚焦中间”、“边缘压暗”</p>
+<p><strong>相关叫法与检索词</strong>　四周压暗、边缘变暗、聚焦中间</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>稍微压暗案例封面边缘，把注意力留给中央工件，同时保留边缘上的信息。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　把效果开关各看一次，检查角落的型号文字是否还能读清。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-grain">噪点</a>、<a href="#terms--h5--term-immersive">沉浸式</a>、<a href="#terms--motion--term-elevation">高度层级</a></p>
+<p><a href="content/examples/terms.html#vignette">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-accent-ratio"></a></p>
+<h2 id="terms--motion--accent-ratio">强调色占比（Accent Ratio）</h2>
+<p>强调色在页面中的覆盖范围和出现位置，影响访客会先注意哪个入口或状态。</p>
+<p><strong>你可能会说</strong>　“太花了”、“颜色太多”、“五颜六色”、“主色用哪”、“看着乱”</p>
+<p><strong>相关叫法与检索词</strong>　主色用多少、太花了、强调色</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让“提交询价”成为这页最容易找到的动作，把其他入口保留为次要样式。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　让第一次来的人指出下一步入口，再换成灰度检查按钮仍否好找。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-contrast-ratio">对比度</a>、<a href="#terms--motion--term-elevation">高度层级</a>、<a href="#terms--motion--term-whitespace">留白</a></p>
+<p><a href="content/examples/terms.html#accent-ratio">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-radius-consistency"></a></p>
+<h2 id="terms--motion--radius-consistency">圆角一致性（Radius Consistency）</h2>
+<p>让用途相近的组件使用协调的圆角。外框包住内图时，还需要考虑边框厚度和两者之间的距离。</p>
+<p><strong>你可能会说</strong>　“圆角不统一”、“有的圆有的方”、“边角怪怪的”、“倒角”、“卡片里面和外面的圆角要协调”、“图片和卡片的边角不顺”</p>
+<p><strong>相关叫法与检索词</strong>　圆角大小、有的圆有的方、倒角</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让同一类按钮采用一致圆角，嵌在卡片内的图片圆角要顺着外框。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　逐张检查有无内层图片在外框转角处露出突兀的尖角。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-elevation">高度层级</a>、<a href="#terms--motion--term-whitespace">留白</a>、<a href="#terms--web--term-aspect-ratio">宽高比容器</a></p>
+<p><a href="content/examples/terms.html#radius-consistency">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-press-rebound"></a></p>
+<h2 id="terms--motion--overshoot-press">按压回弹（Overshoot Press）</h2>
+<p>控件按下时缩小或下沉，松手时越过静止尺寸，再回到原位，像按键释放后的回弹。</p>
+<p><strong>你可能会说</strong>　“按下去没有分量”、“点了没质感”、“回弹一下更带劲”、“按钮按着没手感”</p>
+<p><strong>相关叫法与检索词</strong>　压过头再弹回来、回弹按压、按压反馈</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>按钮按下时压缩，松手略微回弹再停稳，文字和旁边的控件保持原位置。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　重复按压两次，看回弹是否结束、按钮是否仍能及时响应。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-spring">弹簧动效</a>、<a href="#terms--motion--term-scale-feedback">缩放反馈</a>、<a href="#terms--motion--term-duration">动效时长</a></p>
+<p><a href="content/examples/terms.html#press-rebound">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-elastic-toggle"></a></p>
+<h2 id="terms--motion--squash-toggle">弹性开关（Squash Toggle）</h2>
+<p>开关切换时滑钮先横向变长再压回原宽，用尺寸变化而不是缩放表达弹性。</p>
+<p><strong>你可能会说</strong>　“开关切换太生硬”、“滑块要有弹性感”、“切换没有质感”、“开关按钮死板”</p>
+<p><strong>相关叫法与检索词</strong>　滑钮拉伸、开关有弹性、squash &amp; stretch</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>开关滑钮从左滑到右时短暂拉长，停稳后恢复圆形，并同步更新“已开启”。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　快速开关几次，观察滑钮位置、文字和最终设置是否一致。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-transition">过渡</a>、<a href="#terms--motion--term-duration">动效时长</a></p>
+<p><a href="content/examples/terms.html#elastic-toggle">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-tap-ripple"></a></p>
+<h2 id="terms--motion--tap-ripple">水波按钮（Tap Ripple）</h2>
+<p>点击反馈不是从控件中心散开，而是从手指实际按下的那一点散开，被控件形状「关住」。</p>
+<p><strong>你可能会说</strong>　“点哪波从哪散”、“按钮要有水波纹”、“点击涟漪效果”、“按下去有扩散反馈”</p>
+<p><strong>相关叫法与检索词</strong>　点击涟漪、水波纹效果、触点扩散</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>在按钮的实际触点产生向外扩展的波纹，并让波纹止于按钮边界。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　分别点按钮左端和右端，查看两次波纹的起点。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-micro-interaction">微交互</a>、<a href="#terms--motion--term-scale-feedback">缩放反馈</a></p>
+<p><a href="content/examples/terms.html#tap-ripple">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-like-burst"></a></p>
+<h2 id="terms--motion--like-burst">点击爆散（Like Burst）</h2>
+<p>点赞一类的关键操作，图标先弹大再回落，同时几颗粒子晚一点起步向外飞散。</p>
+<p><strong>你可能会说</strong>　“点赞要有爆炸感”、“点了要飞出小点”、“双击点赞动效”、“点击要有惊喜感”</p>
+<p><strong>相关叫法与检索词</strong>　点赞动效、爆炸反馈、粒子飞散</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>收藏时先点亮星标，再出现少量装饰粒子；动画结束后星标继续表示已收藏。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　关掉动态效果重新收藏，确认仍能判断当前状态。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-scale-feedback">缩放反馈</a>、<a href="#terms--motion--term-micro-interaction">微交互</a></p>
+<p><a href="content/examples/terms.html#like-burst">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-checkmark-draw"></a></p>
+<h2 id="terms--motion--checkmark-draw">成功勾选（Checkmark Draw）</h2>
+<p>成功状态不是啪地出现，而是圆先描边画完，勾再接着画出来，靠先后顺序表达「过程」。</p>
+<p><strong>你可能会说</strong>　“打勾要画出来”、“成功状态要有过程”、“对勾动画”、“提交成功的动效”</p>
+<p><strong>相关叫法与检索词</strong>　描边画出来、对勾动画、打勾动效</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>上传完成后先画圆环再画勾，同时显示“文件已上传”；失败时给独立的错误提示。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　比较成功和失败两种结果，动作结束后依然能读出状态。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-transition">过渡</a>、<a href="#terms--motion--term-duration">动效时长</a></p>
+<p><a href="content/examples/terms.html#checkmark-draw">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-synced-slider"></a></p>
+<h2 id="terms--motion--synced-slider">液态滑块（Synced Slider）</h2>
+<p>滑块的轨道填充、滑钮位置、数值气泡是三条动画，必须共用同一时长和缓动才像同一个东西在动。</p>
+<p><strong>你可能会说</strong>　“滑块数值要跟着走”、“拖动滑块要联动显示”、“滑块和气泡不同步”、“进度条数字对不上”</p>
+<p><strong>相关叫法与检索词</strong>　滑块联动、轨道滑钮同步、拖动数值气泡</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>拖温度滑块时，滑钮、轨道颜色和上方数值跟随同一位置更新。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　把手指停在刻度 50 再反向拖回，观察数字和滑钮有无落后。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-transition">过渡</a>、<a href="#terms--motion--term-duration">动效时长</a>、<a href="#terms--motion--term-easing">缓动曲线</a></p>
+<p><a href="content/examples/terms.html#synced-slider">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-number-roll"></a></p>
+<h2 id="terms--motion--number-roll-up">数字滚动（Number Roll-up）</h2>
+<p>数字从 0 滚到目标值时逐渐减速，越接近最终值滚得越慢，不是匀速滚完突然刹住。</p>
+<p><strong>你可能会说</strong>　“数字要滚动增长”、“数据要跳着涨”、“统计数字动画”、“计数器效果”</p>
+<p><strong>相关叫法与检索词</strong>　计数器动画、数字跳动、统计数字滚动</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>统计数更新时可以平滑滚到新值，停稳后完整显示真实数值。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先让数值增加，再让它变小，核对最终数字和单位。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-easing">缓动曲线</a>、<a href="#terms--motion--term-duration">动效时长</a></p>
+<p><a href="content/examples/terms.html#number-roll">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-skeleton-handoff"></a></p>
+<h2 id="terms--motion--skeleton-handoff">骨架落位（Skeleton Handoff）</h2>
+<p>骨架屏的每一块高度和形状必须提前对齐真实内容，内容到达那一刻才不会让页面跳一下。</p>
+<p><strong>你可能会说</strong>　“加载完内容跳一下”、“骨架屏切真实内容会抖”、“数据来了页面跳动”、“加载完成瞬间布局变了”</p>
+<p><strong>相关叫法与检索词</strong>　骨架屏切换不跳、内容到达不抖动、占位块对齐</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让案例卡片的占位图与真实封面比例一致，文字到达后也尽量在原处替换。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　慢速加载带长标题的案例，盯着下一张卡片是否被推开。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-shimmer">微光</a>、<a href="#terms--web--term-skeleton">骨架屏</a>、<a href="#terms--web--term-loading-state">加载态</a></p>
+<p><a href="content/examples/terms.html#skeleton-handoff">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-card-flip-3d"></a></p>
+<h2 id="terms--motion--d-card-flip">卡片翻面（3D Card Flip）</h2>
+<p>卡片绕竖轴翻转到背面，正反两面各自把背对镜头的那一刻藏起来，翻转途中不会看见对面穿帮。</p>
+<p><strong>你可能会说</strong>　“卡片要翻面”、“点了翻到背面”、“3D 翻转卡片”、“卡片正反面切换”</p>
+<p><strong>相关叫法与检索词</strong>　翻转卡片、正反面切换、3D 翻面</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点学习卡片显示背面的答案，再点可回到题面；只显示当前这一面的文字。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在翻到一半时留意背面的字有无透出，再用键盘翻回。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-transition">过渡</a>、<a href="#terms--motion--term-duration">动效时长</a></p>
+<p><a href="content/examples/terms.html#card-flip-3d">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-icon-morph"></a></p>
+<h2 id="terms--motion--icon-morph">图标变形（Icon Morph）</h2>
+<p>一个图标变成另一个图标时，用同一组线条连续形变过去，不是切换成另一张图。</p>
+<p><strong>你可能会说</strong>　“汉堡菜单变叉”、“图标切换要过渡”、“菜单按钮点了变个样”、“图标之间要有动画”</p>
+<p><strong>相关叫法与检索词</strong>　汉堡变叉、图标形变、菜单图标动画</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点菜单后让三条线逐渐变成关闭符号，同时把按钮名称更新为“关闭菜单”。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在过渡前后分别检查图标和可读名称，再次点击应收起菜单。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-transition">过渡</a>、<a href="#terms--motion--term-duration">动效时长</a></p>
+<p><a href="content/examples/terms.html#icon-morph">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-card-stack-swipe"></a></p>
+<h2 id="terms--motion--card-stack-swipe">卡片抽走（Card Stack Swipe）</h2>
+<p>顶层卡片划走或点掉时，后面压着的卡片必须提前露出一点边、深一点投影，堆叠关系才成立。</p>
+<p><strong>你可能会说</strong>　“卡片划走要看到后面的”、“堆叠卡片抽走一张”、“滑走展示下一张”、“卡片堆叠效果”</p>
+<p><strong>相关叫法与检索词</strong>　卡片堆叠划走、堆叠卡片切换、划走露出下一张</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>拖走上层的案例卡片时，下层卡片逐步抬到前面；轻轻拖后松手能放回原卡片。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先短拖松手，再完整拖走，核对前后顺序和下一张的身份。</p>
+<p><strong>一起看</strong>　<a href="#terms--motion--term-elevation">高度层级</a>、<a href="#terms--motion--term-transition">过渡</a></p>
+<p><a href="content/examples/terms.html#card-stack-swipe">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-sheet-hold"></a></p>
+<h2 id="terms--motion--sheet-hold">底部抽屉停留（Sheet Hold）</h2>
+<p>在演示底部面板时，将出现、停留、退出分成可辨认的阶段。真实表单或详情应给人足够时间，并提供主动关闭的方式。</p>
+<p><strong>你可能会说</strong>　“弹出的抽屉一晃就收回去了”、“底部面板停留时间”、“弹出来太快看不清”、“面板一闪而过”</p>
+<p><strong>相关叫法与检索词</strong>　面板停顿、弹出后停住、底部面板节奏</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>教程动图中的底部说明面板先滑入、停住供阅读、再退出；正式页面由读者自己关闭。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　暂停在停留阶段，逐字读完说明，再比较可操作页面的关闭方式。</p>
+<p><strong>容易混淆的地方</strong>　短视频可以设计固定停留时长。需读完内容或填写数据的交互面板，应由使用者决定何时退出。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-bottom-sheet">底部弹层</a>、<a href="#terms--motion--term-duration">动效时长</a></p>
+<p><a href="content/examples/terms.html#sheet-hold">打开交互词典中的这一条</a></p>
+<p><a name="terms--motion--term-surface-hierarchy"></a></p>
+<h2 id="terms--motion--surface-hierarchy">表面明度层级（Surface Hierarchy）</h2>
+<p>通过背景和卡片的明暗差分出层次，不必每一层都加阴影。</p>
+<p><strong>你可能会说</strong>　“白底灰卡，黑底深卡”、“不用阴影也能分层”、“卡片和背景混在一起”、“用深浅灰区分层次”</p>
+<p><strong>相关叫法与检索词</strong>　白底灰卡、黑底深卡、中性表面层级</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让背景、卡片和浮层在明暗上有清楚区分，并让上面的文字始终容易读。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　打开浮层后指出哪一层当前可操作，再切换主题重新检查。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-contrast-ratio">对比度</a></p>
+<p><a href="content/examples/terms.html#surface-hierarchy">打开交互词典中的这一条</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="terms--mp">
+<h1 id="terms--mp--section">微信小程序术语（10 条）</h1>
+<p><a href="#terms--readme">返回术语索引</a></p>
+<p>本页讨论微信小程序的页面、分享、通知和云服务。准备制作时，平台接口、配额与审核条件应查对应功能的当前文档。</p>
+<p>词库来自西瓜同学的 finesse-term。中文解释经过选编，下文的需求和检查是本教材为练习编写的示例。<a href="https://github.com/mouse-lin/finesse-term/blob/e5abc56382ab0c393aa11f9d877c6db91d9956c0/skills/finesse-term/data/mp.json">本类上游数据</a> · <a href="#sources">来源与许可</a></p>
+<h2 id="terms--mp--section-1">本页词条</h2>
+<ul>
+<li><strong>性能与加载</strong>　<a href="#terms--mp--term-mp-subpackage">分包加载</a></li>
+<li><strong>布局</strong>　<a href="#terms--mp--term-mp-page-stack">页面栈</a>、<a href="#terms--mp--term-mp-capsule">胶囊按钮 / 自定义导航栏</a></li>
+<li><strong>页面状态</strong>　<a href="#terms--mp--term-mp-lifecycle">小程序生命周期</a></li>
+<li><strong>组件</strong>　<a href="#terms--mp--term-mp-custom-component">自定义组件</a>、<a href="#terms--mp--term-mp-code">小程序码</a></li>
+<li><strong>操作与反馈</strong>　<a href="#terms--mp--term-mp-share">转发分享</a>、<a href="#terms--mp--term-mp-login">授权登录</a>、<a href="#terms--mp--term-mp-subscribe-msg">订阅消息</a></li>
+<li><strong>运行环境</strong>　<a href="#terms--mp--term-mp-cloud">云开发</a></li>
+</ul>
+<p><a name="terms--mp--term-mp-subpackage"></a></p>
+<h2 id="terms--mp--subpackage-loading">分包加载（Subpackage Loading）</h2>
+<p>把小程序拆成一个主包加多个分包，用户先下载小包的主包能进首页，进到哪个模块才下载对应分包。</p>
+<p><strong>你可能会说</strong>　“小程序太大了”、“首页打开慢”、“包体积超限”、“分包”</p>
+<p><strong>相关叫法与检索词</strong>　分包、主包、subpackages</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>微信小程序先打开首页，点进安装指南时才加载指南所需资源。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从首次打开开始，分别记录主页和指南何时可用。</p>
+<p><strong>容易混淆的地方</strong>　主包、独立分包与普通分包的依赖规则不同。体积限制会随平台规则变化，发布时按官方文档核对。<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/subpackages/basic.html">微信小程序分包说明</a></p>
+<p><strong>一起看</strong>　<a href="#terms--mp--term-mp-page-stack">页面栈</a>、<a href="#terms--base--term-first-screen">首屏时间 / 白屏</a></p>
+<p><a href="content/examples/terms.html#mp-subpackage">打开交互词典中的这一条</a></p>
+<p><a name="terms--mp--term-mp-page-stack"></a></p>
+<h2 id="terms--mp--page-stack">页面栈（Page Stack）</h2>
+<p>小程序会记录进入页面的先后顺序。新页面可以入栈，返回时前一页重新出现；也可以替换当前页或重设返回路径。</p>
+<p><strong>你可能会说</strong>　“跳转失败”、“页面栈溢出”、“返回要点好多次”、“navigateTo 报错”</p>
+<p><strong>相关叫法与检索词</strong>　navigateTo、redirectTo、页面层级</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>从产品列表点开详情后允许返回原行，预约完成则回到订单页，避免返回后重复确认。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　走完预约后连续返回，看看回退路径是否和用户的任务一致。</p>
+<p><strong>一起看</strong>　<a href="#terms--mp--term-mp-subpackage">分包加载</a>、<a href="#terms--motion--term-page-transition">转场</a></p>
+<p><a href="content/examples/terms.html#mp-page-stack">打开交互词典中的这一条</a></p>
+<p><a name="terms--mp--term-mp-lifecycle"></a></p>
+<h2 id="terms--mp--mini-program-lifecycle">小程序生命周期（Mini Program Lifecycle）</h2>
+<p>小程序和页面各自有一套生命周期钩子：App 级的 onLaunch/onShow/onHide，页面级的 onLoad/onShow/onHide/onUnload。</p>
+<p><strong>你可能会说</strong>　“切回来又请求了一次”、“页面数据没刷新”、“定时器没清掉”、“onLoad 和 onShow 区别”</p>
+<p><strong>相关叫法与检索词</strong>　onLoad、onShow、onHide、onUnload</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>打开咨询列表时取数据，从详情回来只更新可能改变的记录，并保留浏览位置。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　滚到第三条进入详情、修改再返回，检查数据和滚动位置。</p>
+<p><strong>一起看</strong>　<a href="#terms--mp--term-mp-page-stack">页面栈</a>、<a href="#terms--mp--term-mp-custom-component">自定义组件</a></p>
+<p><a href="content/examples/terms.html#mp-lifecycle">打开交互词典中的这一条</a></p>
+<p><a name="terms--mp--term-mp-custom-component"></a></p>
+<h2 id="terms--mp--custom-component">自定义组件（Custom Component）</h2>
+<p>小程序可以把图片、标题和操作组合成一个可复用的组件，通过约定的输入输出，在不同页面呈现不同内容。</p>
+<p><strong>你可能会说</strong>　“每个页面复制一样的代码”、“改样式要改好几个地方”、“怎么封装组件”</p>
+<p><strong>相关叫法与检索词</strong>　Component()、wxml、wxss</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让首页和收藏页共用同一种产品卡片，两处的规格字段和收藏动作表现一致。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在首页收藏一个型号，再从收藏页取消，核对两处按钮及数据。</p>
+<p><strong>一起看</strong>　<a href="#terms--mp--term-mp-lifecycle">小程序生命周期</a>、<a href="#terms--web--term-form-validation">表单校验</a></p>
+<p><a href="content/examples/terms.html#mp-custom-component">打开交互词典中的这一条</a></p>
+<p><a name="terms--mp--term-mp-capsule"></a></p>
+<h2 id="terms--mp--capsule-button-custom-nav-bar">胶囊按钮 / 自定义导航栏（Capsule Button / Custom Nav Bar）</h2>
+<p>微信小程序右上角的系统胶囊按钮承载菜单和关闭等操作。使用自定义导航栏时要预留它占用的区域。</p>
+<p><strong>你可能会说</strong>　“标题被右上角按钮挡住”、“自定义导航栏怎么对齐”、“胶囊按钮”</p>
+<p><strong>相关叫法与检索词</strong>　胶囊、navigationStyle:custom</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>自定义页眉留开微信右上角胶囊的位置，让型号标题、返回入口和系统菜单都能点到。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　换一台屏幕尺寸不同的手机，检查右上角与长标题有没有重叠。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-status-bar">状态栏与导航栏</a>、<a href="#terms--h5--term-safe-area">安全区</a></p>
+<p><a href="content/examples/terms.html#mp-capsule">打开交互词典中的这一条</a></p>
+<p><a name="terms--mp--term-mp-share"></a></p>
+<h2 id="terms--mp--share-forward">转发分享（Share / Forward）</h2>
+<p>微信小程序可配置分享时的标题、配图和打开后的内容，好友聊天和朋友圈各有自己的接口和可用字段。</p>
+<p><strong>你可能会说</strong>　“转发出去的卡片不对”、“分享标题是默认的”、“怎么自定义转发内容”</p>
+<p><strong>相关叫法与检索词</strong>　onShareAppMessage、分享朋友圈、转发卡片</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>从不同产品页分享给好友时使用各自的标题和封面；分享到朋友圈也应能落到对应内容。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　分别分享两个型号，用分享入口打开，确认访问的是对应型号。</p>
+<p><strong>容易混淆的地方</strong>　好友转发和朋友圈分享支持的字段不同。落地路径、查询参数、配图需要分别核实。<a href="https://developers.weixin.qq.com/miniprogram/dev/reference/api/Page.html">微信页面配置</a></p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-share-preview">分享卡片</a>、<a href="#terms--mp--term-mp-code">小程序码</a></p>
+<p><a href="content/examples/terms.html#mp-share">打开交互词典中的这一条</a></p>
+<p><a name="terms--mp--term-mp-login"></a></p>
+<h2 id="terms--mp--wechat-login-authorization">授权登录（WeChat Login / Authorization）</h2>
+<p>小程序拿不到微信账号密码，只能靠 wx.login 换一个临时 code，后端拿这个 code 换 openid 来识别是哪个用户，跟用户主动授权头像昵称是两回事。</p>
+<p><strong>你可能会说</strong>　“一进来就要求授权”、“登录卡住了”、“openid 和 unionid 区别”</p>
+<p><strong>相关叫法与检索词</strong>　wx.login、openid、静默登录</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>允许访客先看目录；需要保存“我的询价”时再识别身份，需要显示昵称时另行说明用途。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　分别试访客浏览、进入询价以及不填写昵称，检查各步骤能否继续。</p>
+<p><strong>容易混淆的地方</strong>　识别用户、允许读取某类资料、设置公开头像与昵称各解决不同问题。只有实际用到时才需要相关交互。</p>
+<p><strong>一起看</strong>　<a href="#terms--mp--term-mp-share">转发分享</a>、<a href="#terms--mp--term-mp-subscribe-msg">订阅消息</a></p>
+<p><a href="content/examples/terms.html#mp-login">打开交互词典中的这一条</a></p>
+<p><a name="terms--mp--term-mp-code"></a></p>
+<h2 id="terms--mp--mini-program-code">小程序码（Mini Program Code）</h2>
+<p>微信小程序码是可用微信识别并进入小程序的图形标记。用不同场景参数，可以让不同展品对应到不同落地内容。</p>
+<p><strong>你可能会说</strong>　“生成小程序码”、“扫码进指定页面”、“scene 参数太长”</p>
+<p><strong>相关叫法与检索词</strong>　小程序二维码、太阳码、scene 参数</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让展台上每个产品的小程序码直接进入对应详情页；过期展品给出可理解的说明。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　扫两个不同展品的码，核对落地的型号，再检查已下架展品的反馈。</p>
+<p><strong>一起看</strong>　<a href="#terms--mp--term-mp-share">转发分享</a>、<a href="#terms--mp--term-mp-page-stack">页面栈</a></p>
+<p><a href="content/examples/terms.html#mp-code">打开交互词典中的这一条</a></p>
+<p><a name="terms--mp--term-mp-subscribe-msg"></a></p>
+<h2 id="terms--mp--subscribe-message">订阅消息（Subscribe Message）</h2>
+<p>用户在相关操作中选择接收某类服务提醒后，小程序可以按平台允许的类型和次数发送，例如预约结果或到货通知。</p>
+<p><strong>你可能会说</strong>　“消息发不出去”、“怎么提醒用户”、“小程序能推送吗”</p>
+<p><strong>相关叫法与检索词</strong>　模板消息、一次性订阅</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>访客主动点“到货时提醒我”之后再发起微信订阅；拒绝订阅也能继续看产品。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　分别同意和拒绝一次，检查页面准确显示当前请求的结果。</p>
+<p><strong>一起看</strong>　<a href="#terms--mp--term-mp-login">授权登录</a>、<a href="#terms--h5--term-offline-state">断网态</a></p>
+<p><a href="content/examples/terms.html#mp-subscribe-msg">打开交互词典中的这一条</a></p>
+<p><a name="terms--mp--term-mp-cloud"></a></p>
+<h2 id="terms--mp--cloudbase-serverless">云开发（CloudBase / Serverless）</h2>
+<p>小程序可以使用托管的云函数、数据库和文件存储来提供后端功能，仍需要为数据设计访问权限。</p>
+<p><strong>你可能会说</strong>　“不想自己搭后端”、“云函数”、“小程序怎么存数据”</p>
+<p><strong>相关叫法与检索词</strong>　云函数、云数据库、云存储</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>用小程序的云服务保存预约，并只向预约人显示自己的记录。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　使用两个测试账号分别发起预约，各自能查看自己的预约状态。</p>
+<p><strong>一起看</strong>　<a href="#terms--mp--term-mp-login">授权登录</a>、<a href="#terms--base--term-cors">跨域</a></p>
+<p><a href="content/examples/terms.html#mp-cloud">打开交互词典中的这一条</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="terms--web">
+<h1 id="terms--web--section">通用网页术语（57 条）</h1>
+<p><a href="#terms--readme">返回术语索引</a></p>
+<p>从网页上能点到、看到的东西学起。先找出按钮或面板，再观察它在输入、等待、成功和失败时怎么变。</p>
+<p>词库来自西瓜同学的 finesse-term。中文解释经过选编，下文的需求和检查是本教材为练习编写的示例。<a href="https://github.com/mouse-lin/finesse-term/blob/e5abc56382ab0c393aa11f9d877c6db91d9956c0/skills/finesse-term/data/web.json">本类上游数据</a> · <a href="#sources">来源与许可</a></p>
+<h2 id="terms--web--section-1">本页词条</h2>
+<ul>
+<li><strong>操作与反馈</strong>　<a href="#terms--web--term-hover-state">悬停态</a>、<a href="#terms--web--term-active-state">按下态</a>、<a href="#terms--web--term-undo">撤销</a>、<a href="#terms--web--term-infinite-scroll">无限滚动</a>、<a href="#terms--web--term-optimistic-update">乐观更新</a>、<a href="#terms--web--term-search">搜索与筛选</a></li>
+<li><strong>无障碍</strong>　<a href="#terms--web--term-focus-visible">焦点态</a>、<a href="#terms--web--term-contrast-ratio">对比度</a>、<a href="#terms--web--term-tab-order">键盘顺序</a>、<a href="#terms--web--term-a11y-label">无障碍标注</a></li>
+<li><strong>页面状态</strong>　<a href="#terms--web--term-disabled-state">禁用态</a>、<a href="#terms--web--term-empty-state">空状态</a>、<a href="#terms--web--term-loading-state">加载态</a>、<a href="#terms--web--term-skeleton">骨架屏</a>、<a href="#terms--web--term-error-state">错误态</a>、<a href="#terms--web--term-retry">重试</a></li>
+<li><strong>组件</strong>　<a href="#terms--web--term-tooltip">文字提示</a>、<a href="#terms--web--term-popover">气泡卡片</a>、<a href="#terms--web--term-modal">模态框</a>、<a href="#terms--web--term-drawer">抽屉</a>、<a href="#terms--web--term-toast">轻提示</a>、<a href="#terms--web--term-confirm-dialog">二次确认</a>、<a href="#terms--web--term-dropdown">下拉菜单</a>、<a href="#terms--web--term-segmented">分段控件</a>、<a href="#terms--web--term-tabs">标签页</a>、<a href="#terms--web--term-stepper">步骤条</a>、<a href="#terms--web--term-breadcrumb">面包屑</a>、<a href="#terms--web--term-pagination">分页</a>、<a href="#terms--web--term-chip">标签块</a>、<a href="#terms--web--term-badge">角标</a>、<a href="#terms--web--term-progress">进度指示</a>、<a href="#terms--web--term-transparent-nav">透明顶栏</a>、<a href="#terms--web--term-expanding-tab">当前项展开文字</a>、<a href="#terms--web--term-icon-rail">图标轨</a>、<a href="#terms--web--term-quick-actions">快捷操作</a>、<a href="#terms--web--term-horizontal-gallery">横向图库</a></li>
+<li><strong>性能与加载</strong>　<a href="#terms--web--term-virtual-list">虚拟列表</a>、<a href="#terms--web--term-debounce-throttle">防抖 / 节流</a>、<a href="#terms--web--term-lazy-load">懒加载</a>、<a href="#terms--web--term-cls">布局偏移</a></li>
+<li><strong>布局</strong>　<a href="#terms--web--term-truncate">文本省略</a>、<a href="#terms--web--term-sticky">粘性定位</a>、<a href="#terms--web--term-responsive-breakpoint">断点</a>、<a href="#terms--web--term-grid-layout">栅格</a>、<a href="#terms--web--term-aspect-ratio">宽高比容器</a>、<a href="#terms--web--term-z-index-layer">层级</a>、<a href="#terms--web--term-master-detail">主从布局</a>、<a href="#terms--web--term-hero-module">主次布局</a>、<a href="#terms--web--term-stacked-bands">通栏横带</a>、<a href="#terms--web--term-full-bleed-canvas">全幅画布</a>、<a href="#terms--web--term-kanban-columns">看板分列</a>、<a href="#terms--web--term-timeline-swimlanes">时间轴泳道</a>、<a href="#terms--web--term-right-rail">右侧竖轨菜单</a>、<a href="#terms--web--term-page-title">页面大标题</a>、<a href="#terms--web--term-bento-grid">便当盒布局</a></li>
+<li><strong>表单</strong>　<a href="#terms--web--term-form-validation">表单校验</a>、<a href="#terms--web--term-inline-message">内联提示</a></li>
+</ul>
+<p><a name="terms--web--term-hover-state"></a></p>
+<h2 id="terms--web--hover-state">悬停态（Hover State）</h2>
+<p>指针停在一个元素上方时出现的外观变化。仅靠指尖操作时通常没有悬停这一步。</p>
+<p><strong>你可能会说</strong>　“鼠标放上去”、“鼠标移上去”、“指上去”、“经过的时候变”、“悬浮变色”、“滑过变”</p>
+<p><strong>相关叫法与检索词</strong>　hover、鼠标经过、移上去的样子</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>鼠标移到“下载目录”时让按钮底色加深，移走后恢复。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　只移动鼠标不点击，按钮要有变化，下载尚未开始。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-active-state">按下态</a>、<a href="#terms--web--term-focus-visible">焦点态</a>、<a href="#terms--motion--term-transition">过渡</a></p>
+<p><a href="content/examples/terms.html#hover-state">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-active-state"></a></p>
+<h2 id="terms--web--active-pressed-state">按下态（Active / Pressed State）</h2>
+<p>鼠标或手指按住控件时出现的短时反馈，可以提示本次按压已被识别。</p>
+<p><strong>你可能会说</strong>　“点下去有反馈”、“按下去”、“点一下有反应”、“按着的时候”、“点了没反应”</p>
+<p><strong>相关叫法与检索词</strong>　active、pressed、点下去的反馈、按压态</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>按住“查看详情”时按钮稍微压低，松手后恢复，再进入详情。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　分别用鼠标按住和手指按住，看按下与松开是否有可辨认的反馈。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-hover-state">悬停态</a>、<a href="#terms--h5--term-touch-target">点击热区</a>、<a href="#terms--motion--term-scale-feedback">缩放反馈</a></p>
+<p><a href="content/examples/terms.html#active-state">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-focus-visible"></a></p>
+<h2 id="terms--web--focus-ring-focus-visible">焦点态（Focus Ring / :focus-visible）</h2>
+<p>键盘等输入方式把焦点移到一个控件时，页面用可见标记告诉用户下一步将操作哪里。常见做法是描边。</p>
+<p><strong>你可能会说</strong>　“那个蓝框好丑”、“点完有个框”、“去掉描边”、“Tab 键”、“键盘操作”</p>
+<p><strong>相关叫法与检索词</strong>　focus、焦点环、键盘选中的框、蓝框</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>用键盘走到“申请样机”时，按钮外圈显示清晰的边线。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　连续按 Tab，在无须移动鼠标的情况下指出下一次按回车会激活哪个控件。</p>
+<p><strong>容易混淆的地方</strong>　浏览器会结合输入方式和控件类型判断是否应显示焦点。文本输入框即使由鼠标点击也可能需要可见标记。<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible">MDN 对焦点标记的说明</a></p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-hover-state">悬停态</a>、<a href="#terms--web--term-contrast-ratio">对比度</a>、<a href="#terms--web--term-tab-order">键盘顺序</a></p>
+<p><a href="content/examples/terms.html#focus-visible">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-disabled-state"></a></p>
+<h2 id="terms--web--disabled-state">禁用态（Disabled State）</h2>
+<p>控件当前暂时不可操作，可以用外观和文字说明还差什么条件。</p>
+<p><strong>你可能会说</strong>　“变灰”、“点不了”、“不能点”、“先不让点”、“灰色的按钮”</p>
+<p><strong>相关叫法与检索词</strong>　disabled、灰掉、不能点、置灰</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>预约需要先选日期。还没有选时，把原因写在预约按钮旁边；选好以后可以提交。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从空白表单开始填，确认哪个动作让按钮变为可用。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-form-validation">表单校验</a>、<a href="#terms--web--term-empty-state">空状态</a>、<a href="#terms--web--term-contrast-ratio">对比度</a></p>
+<p><a href="content/examples/terms.html#disabled-state">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-empty-state"></a></p>
+<h2 id="terms--web--empty-state">空状态（Empty State）</h2>
+<p>列表还没有任何内容、筛选没有匹配项或收藏被清空时，需要说明当前原因及可以做什么。</p>
+<p><strong>你可能会说</strong>　“没有数据的时候”、“一条都没有”、“新用户打开”、“空空的”、“什么都没有时”</p>
+<p><strong>相关叫法与检索词</strong>　缺省页、没有数据的样子、零数据、冷启动页</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>首次打开“我的收藏”时，说明收藏的产品会出现在这里，再给一个“去看产品”入口。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　清空收藏，沿入口收藏一款产品，回来检查提示是否被该产品替换。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-skeleton">骨架屏</a>、<a href="#terms--web--term-error-state">错误态</a>、<a href="#terms--web--term-loading-state">加载态</a></p>
+<p><a href="content/examples/terms.html#empty-state">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-loading-state"></a></p>
+<h2 id="terms--web--loading-state">加载态（Loading State）</h2>
+<p>界面正在等待数据或操作完成时的表现，帮助访客判断刚才的动作是否已开始处理。</p>
+<p><strong>你可能会说</strong>　“转圈”、“加载中”、“等数据的时候”、“loading”、“在读取”</p>
+<p><strong>相关叫法与检索词</strong>　转圈、loading、正在加载</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>提交询价后把按钮改成“正在发送”，这时保留已填内容，收到结果后再显示回执。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　连续点两次提交，观察等待提示和最终回执是否对应同一次提交。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-skeleton">骨架屏</a>、<a href="#terms--web--term-optimistic-update">乐观更新</a>、<a href="#terms--web--term-empty-state">空状态</a></p>
+<p><a href="content/examples/terms.html#loading-state">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-skeleton"></a></p>
+<h2 id="terms--web--skeleton-screen">骨架屏（Skeleton Screen）</h2>
+<p>加载时先摆一堆和真实内容同样形状的灰块，等数据到了原地替换。</p>
+<p><strong>你可能会说</strong>　“先显示灰块”、“占位”、“假的框先撑着”、“别让页面跳”</p>
+<p><strong>相关叫法与检索词</strong>　占位块、灰条、内容占位</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>产品列表加载时，用与真实图片、型号和说明大致等大的占位块。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在慢速网络下观察占位块换成产品卡片时，标题有没有突然往下跳。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-loading-state">加载态</a>、<a href="#terms--web--term-cls">布局偏移</a>、<a href="#terms--motion--term-shimmer">微光</a></p>
+<p><a href="content/examples/terms.html#skeleton">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-error-state"></a></p>
+<h2 id="terms--web--error-state">错误态（Error State）</h2>
+<p>请求挂了、网断了、权限不够时这块地方的样子。</p>
+<p><strong>你可能会说</strong>　“加载失败”、“报错的时候”、“网断了”、“接口挂了怎么显示”</p>
+<p><strong>相关叫法与检索词</strong>　报错页、失败提示、加载失败</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>目录暂时读不到时，在原先的列表位置说明问题、提供重试，保留客户刚选的条件。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　让请求失败，再恢复网络重试，检查筛选条件和结果。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-empty-state">空状态</a>、<a href="#terms--web--term-toast">轻提示</a>、<a href="#terms--web--term-retry">重试</a></p>
+<p><a href="content/examples/terms.html#error-state">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-tooltip"></a></p>
+<h2 id="terms--web--tooltip">文字提示（Tooltip）</h2>
+<p>鼠标停住或键盘聚焦时冒出来的一小行说明，纯文字，不能点。</p>
+<p><strong>你可能会说</strong>　“加个小提示”、“放上去出现说明”、“鼠标停住显示文字”、“解释一下这个图标”</p>
+<p><strong>相关叫法与检索词</strong>　提示气泡、小黑条、hover 提示</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>鼠标悬停或键盘焦点到达星形按钮时显示“收藏产品”，让人能认出这枚图标。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　依次用鼠标和键盘找到图标，两次都应能读到解释。</p>
+<p><strong>容易混淆的地方</strong>　触摸设备上的用户可能看不到悬停提示。会影响操作决定的信息，宜同时给出可直接看到的说明。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-popover">气泡卡片</a>、<a href="#terms--web--term-hover-state">悬停态</a>、<a href="#terms--web--term-focus-visible">焦点态</a>、<a href="#terms--web--term-icon-rail">图标轨</a></p>
+<p><a href="content/examples/terms.html#tooltip">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-popover"></a></p>
+<h2 id="terms--web--popover">气泡卡片（Popover）</h2>
+<p>点击后从某个元素旁边弹出的小面板，里面可以放按钮、链接、表单。</p>
+<p><strong>你可能会说</strong>　“点一下弹个小框”、“旁边弹出来”、“冒出一个面板”</p>
+<p><strong>相关叫法与检索词</strong>　浮层卡片、点开的小面板、弹出气泡</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点型号旁的“适用条件”就在按钮下方打开小面板，里面可以点选条件，按 Esc 收起。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　打开后选一项，再收起面板，确认按钮附近能看见选择结果。</p>
+<p><strong>容易混淆的地方</strong>　区分“告诉我这个图标叫什么”和“让我在附近选择几个条件”。后者要求面板内的选项可以被点击或用键盘操作。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-tooltip">文字提示</a>、<a href="#terms--web--term-dropdown">下拉菜单</a>、<a href="#terms--web--term-modal">模态框</a></p>
+<p><a href="content/examples/terms.html#popover">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-modal"></a></p>
+<h2 id="terms--web--modal-dialog">模态框（Modal / Dialog）</h2>
+<p>模态对话框出现后，访客需先处理或关闭它，才能继续操作背后的页面。常用遮罩提示这一层关系。</p>
+<p><strong>你可能会说</strong>　“弹个窗”、“中间弹出来”、“盖住整页”、“弹出对话框”</p>
+<p><strong>相关叫法与检索词</strong>　弹窗、对话框、中间弹出来的框、dialog</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点“清空选型清单”时先说明影响。用户在对话框里确认或取消后，才能继续操作列表。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　用键盘打开对话框，按 Tab 不应跳到背后的列表；取消后回到清空按钮。</p>
+<p><strong>容易混淆的地方</strong>　有暗色遮罩只能说明视觉层次。还要用键盘和鼠标检查，打开时焦点进入了哪里、背景能否继续操作，关闭后回到哪里。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-drawer">抽屉</a>、<a href="#terms--web--term-confirm-dialog">二次确认</a>、<a href="#terms--h5--term-scroll-lock">滚动穿透</a>、<a href="#terms--h5--term-bottom-sheet">底部弹层</a></p>
+<p><a href="content/examples/terms.html#modal">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-drawer"></a></p>
+<h2 id="terms--web--drawer-side-panel">抽屉（Drawer / Side Panel）</h2>
+<p>从屏幕某一边推出来的面板，常用来放详情或筛选，不打断主列表。</p>
+<p><strong>你可能会说</strong>　“从旁边推出来”、“右边滑出”、“侧边弹出面板”、“别跳走看详情”</p>
+<p><strong>相关叫法与检索词</strong>　侧边栏弹出、侧滑面板、右侧划出来</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>产品列表每行放“看参数”，点后从右边滑出这个型号的参数，关闭后继续看刚才那一行。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先滚到第三款再查看、关闭，确认型号正确、第三款仍在原位置。</p>
+<p><strong>容易混淆的地方</strong>　抽屉说明面板从边缘出现；“模态”说明焦点和操作被限制在面板中。一个抽屉也可以是模态的，是否允许操作背景需要另说清。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-modal">模态框</a>、<a href="#terms--h5--term-bottom-sheet">底部弹层</a>、<a href="#terms--web--term-master-detail">主从布局</a></p>
+<p><a href="content/examples/terms.html#drawer">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-toast"></a></p>
+<h2 id="terms--web--toast-snackbar">轻提示（Toast / Snackbar）</h2>
+<p>操作成功或失败后飘一下就自己消失的一条提示，不挡路、不用点。</p>
+<p><strong>你可能会说</strong>　“提示一下就消失”、“飘个提示”、“弹个成功”、“一闪而过”</p>
+<p><strong>相关叫法与检索词</strong>　snackbar、小提示条、一闪而过的提示、浮动提示</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点“复制型号”成功后短暂显示“已复制”，访客可以继续比较其他型号。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　复制型号后立即操作下一行，提示应自己消失，输入焦点不应被抢走。</p>
+<p><strong>容易混淆的地方</strong>　错误原因、待完成的下一步或关键回执需要能再次找到，短暂消失的提示只承担提醒作用。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-confirm-dialog">二次确认</a>、<a href="#terms--web--term-error-state">错误态</a>、<a href="#terms--web--term-inline-message">内联提示</a></p>
+<p><a href="content/examples/terms.html#toast">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-confirm-dialog"></a></p>
+<h2 id="terms--web--confirmation-dialog">二次确认（Confirmation Dialog）</h2>
+<p>做不可撤销的事之前拦一道，让用户再点一次。</p>
+<p><strong>你可能会说</strong>　“删除前问一下”、“再确认一次”、“怕误删”、“你确定吗”</p>
+<p><strong>相关叫法与检索词</strong>　确认弹窗、再问一遍、你确定吗</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>移除共享文件前，把文件名和影响写进确认框，按钮分别写“保留文件”和“移除”。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先取消，核对文件还在；再确认，核对移除的是刚才那份文件。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-modal">模态框</a>、<a href="#terms--web--term-undo">撤销</a>、<a href="#terms--web--term-toast">轻提示</a></p>
+<p><a href="content/examples/terms.html#confirm-dialog">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-undo"></a></p>
+<h2 id="terms--web--undo">撤销（Undo）</h2>
+<p>先把事做了，同时给一条「点这里撤销」的提示，几秒内可反悔。</p>
+<p><strong>你可能会说</strong>　“能反悔吗”、“撤回”、“删错了怎么办”、“恢复一下”</p>
+<p><strong>相关叫法与检索词</strong>　反悔、撤回、恢复刚才的操作</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把型号从对比清单移走后提供“撤销”，点击后恢复原来的型号与排序。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　记住第二行的型号，移除后撤销，查看它是否回到第二行。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-confirm-dialog">二次确认</a>、<a href="#terms--web--term-toast">轻提示</a>、<a href="#terms--web--term-optimistic-update">乐观更新</a></p>
+<p><a href="content/examples/terms.html#undo">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-dropdown"></a></p>
+<h2 id="terms--web--dropdown-menu">下拉菜单（Dropdown Menu）</h2>
+<p>点一下展开一列可选项，选完收起。</p>
+<p><strong>你可能会说</strong>　“点开一列”、“下拉选”、“收进菜单里”、“三个点那个”</p>
+<p><strong>相关叫法与检索词</strong>　下拉框、菜单、点开一列选项</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>在文件行尾放“更多”，展开后显示重命名、移动和归档，选中操作后收起菜单。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　打开第二行的菜单并重命名，核对只有第二个文件受到影响。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-popover">气泡卡片</a>、<a href="#terms--web--term-segmented">分段控件</a>、<a href="#terms--h5--term-action-sheet">动作面板</a></p>
+<p><a href="content/examples/terms.html#dropdown">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-segmented"></a></p>
+<h2 id="terms--web--segmented-control">分段控件（Segmented Control）</h2>
+<p>把几个互斥选项并排展示，一个选中项对应一种显示状态，例如列表与网格。</p>
+<p><strong>你可能会说</strong>　“并排切换”、“几个选项挨着”、“点一个亮一个”</p>
+<p><strong>相关叫法与检索词</strong>　切换按钮组、并排的几个选项、tab 式切换</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把“全部、待处理、已完成”三个状态并排显示，一次只选一个，列表跟着切换。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从“全部”切换到“已完成”，比较选中标记和列表中的记录。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-tabs">标签页</a>、<a href="#terms--web--term-dropdown">下拉菜单</a>、<a href="#terms--web--term-chip">标签块</a></p>
+<p><a href="content/examples/terms.html#segmented">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-tabs"></a></p>
+<h2 id="terms--web--tabs">标签页（Tabs）</h2>
+<p>把同一层级的几块内容并列，一次显示一块。</p>
+<p><strong>你可能会说</strong>　“分几个页签”、“上面切换”、“分类看”、“几栏切换”</p>
+<p><strong>相关叫法与检索词</strong>　选项卡、标签切换、上面那排</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>产品详情用“概览、参数、资料”三个标签。点资料只替换正文，产品名仍在原处。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　依次切换三个标签，核对每次高亮的标签和当前内容是否一致。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-segmented">分段控件</a>、<a href="#terms--h5--term-tab-bar">底部标签栏</a>、<a href="#terms--web--term-stepper">步骤条</a></p>
+<p><a href="content/examples/terms.html#tabs">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-stepper"></a></p>
+<h2 id="terms--web--stepper-wizard">步骤条（Stepper / Wizard）</h2>
+<p>把一件长任务切成有顺序的几步，显示现在在第几步、还剩几步。</p>
+<p><strong>你可能会说</strong>　“分几步”、“一步一步来”、“第一步第二步”、“填完再下一步”</p>
+<p><strong>相关叫法与检索词</strong>　流程条、分步骤、第几步</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>安装预约分为“选产品、选时间、确认”三步，显示当前位置，返回上一步时保留填写内容。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从确认页退回选时间，核对原日期，再继续到确认页。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-tabs">标签页</a>、<a href="#terms--web--term-progress">进度指示</a>、<a href="#terms--web--term-form-validation">表单校验</a></p>
+<p><a href="content/examples/terms.html#stepper">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-breadcrumb"></a></p>
+<h2 id="terms--web--breadcrumb">面包屑（Breadcrumb）</h2>
+<p>按层级列出当前位置，例如“首页 › 客户 › 某位客户”。通常可以点击祖先栏目，去浏览与当前页相关的内容。</p>
+<p><strong>你可能会说</strong>　“知道自己在哪”、“上面显示路径”、“怎么退回去”</p>
+<p><strong>相关叫法与检索词</strong>　路径导航、上面那行小字、层级路径</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>型号详情上方显示“产品中心 › 位移测量 › L20”，点“位移测量”回到该分类。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从站外直接打开详情，试着只靠面包屑找到同类的其他型号。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-tabs">标签页</a>、<a href="#terms--web--term-master-detail">主从布局</a>、<a href="#terms--motion--term-page-transition">转场</a></p>
+<p><a href="content/examples/terms.html#breadcrumb">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-pagination"></a></p>
+<h2 id="terms--web--pagination">分页（Pagination）</h2>
+<p>把长列表切成一页页，底部给页码。</p>
+<p><strong>你可能会说</strong>　“翻页”、“分页显示”、“太多了分开”、“页码”</p>
+<p><strong>相关叫法与检索词</strong>　翻页、页码、第几页</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>每页显示二十个型号，列出总量和当前页；回到产品列表时记住刚浏览的页码。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　到第三页点进一个型号，再返回，检查能否继续读第三页。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-infinite-scroll">无限滚动</a>、<a href="#terms--web--term-virtual-list">虚拟列表</a>、<a href="#terms--h5--term-load-more">上拉加载</a></p>
+<p><a href="content/examples/terms.html#pagination">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-infinite-scroll"></a></p>
+<h2 id="terms--web--infinite-scroll">无限滚动（Infinite Scroll）</h2>
+<p>滚到接近底部时自动请求下一批，不用点。</p>
+<p><strong>你可能会说</strong>　“滚到底自动加载”、“一直往下滑”、“不用点加载更多”</p>
+<p><strong>相关叫法与检索词</strong>　滚到底自动加载、一直往下刷、自动加载更多</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>案例列表接近底部时补下一批，最后一批之后显示“全部案例已显示”。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　滚动经过两批的交界处，确认没有重复案例，再一直滚到最后。</p>
+<p><strong>一起看</strong>　<a href="#terms--h5--term-load-more">上拉加载</a>、<a href="#terms--web--term-pagination">分页</a>、<a href="#terms--web--term-virtual-list">虚拟列表</a></p>
+<p><a href="content/examples/terms.html#infinite-scroll">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-virtual-list"></a></p>
+<h2 id="terms--web--virtualized-list">虚拟列表（Virtualized List）</h2>
+<p>当列表很长时，只在页面里实际绘制当前可见和附近的行，滑动时替换这些行，以减少渲染工作。</p>
+<p><strong>你可能会说</strong>　“几万条卡”、“列表太长卡顿”、“数据量大滚不动”</p>
+<p><strong>相关叫法与检索词</strong>　长列表优化、只渲染可见的、虚拟滚动</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>型号库很长，希望滑到很后面仍然流畅；屏幕外的行可以暂时不画，当前选择要保留。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在很长的清单中选中一行，滚远再回来，检查行内容和选中状态。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-infinite-scroll">无限滚动</a>、<a href="#terms--web--term-lazy-load">懒加载</a>、<a href="#terms--web--term-cls">布局偏移</a></p>
+<p><a href="content/examples/terms.html#virtual-list">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-truncate"></a></p>
+<h2 id="terms--web--truncation-line-clamp">文本省略（Truncation / Line Clamp）</h2>
+<p>文字太长时截断并显示「…」，限定只占一行或几行。</p>
+<p><strong>你可能会说</strong>　“太长了省略”、“显示不下”、“只显示两行”、“加个点点点”</p>
+<p><strong>相关叫法与检索词</strong>　省略号、超出隐藏、显示两行、line-clamp</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>卡片里的长型号描述最多占两行，客户可以点“查看完整说明”读到余下内容。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　找一个结尾不同的长型号，沿入口读完整名字，避免认错型号。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-tooltip">文字提示</a>、<a href="#terms--web--term-aspect-ratio">宽高比容器</a>、<a href="#terms--web--term-grid-layout">栅格</a></p>
+<p><a href="content/examples/terms.html#truncate">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-sticky"></a></p>
+<h2 id="terms--web--sticky-positioning">粘性定位（Sticky Positioning）</h2>
+<p>元素跟着页面滚，滚到某个位置就贴住不动了。表头、筛选栏常用。</p>
+<p><strong>你可能会说</strong>　“滚动时固定”、“吸顶”、“表头别滚走”、“一直在上面”、“一滚下去提醒就没了”、“往下滚它别动”</p>
+<p><strong>相关叫法与检索词</strong>　吸顶、滚动时固定住、跟着滚到顶就停、侧栏固定</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>规格表向上滚时，把列名留在表格上沿；离开这张表后让列名一起离开。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从表格开头滚到下一段正文，分别检查列名何时吸住、何时离开。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-z-index-layer">层级</a>、<a href="#terms--h5--term-safe-area">安全区</a>、<a href="#terms--h5--term-tab-bar">底部标签栏</a></p>
+<p><a href="content/examples/terms.html#sticky">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-responsive-breakpoint"></a></p>
+<h2 id="terms--web--breakpoint">断点（Breakpoint）</h2>
+<p>屏幕宽度到某个数值时，布局换一套规则（三列变一列）。</p>
+<p><strong>你可能会说</strong>　“手机上也要能看”、“屏幕小的时候”、“自适应”、“缩小窗口”</p>
+<p><strong>相关叫法与检索词</strong>　响应式、自适应、屏幕变小怎么办</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>产品卡片在宽屏并排；当一张卡片窄到型号难读时减少列数，窄屏改为一列。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　逐步缩窄窗口，在发生换列的前后各检查一次最长的型号。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-grid-layout">栅格</a>、<a href="#terms--h5--term-viewport-meta">视口设置</a>、<a href="#terms--h5--term-rem-vw-adapt">尺寸适配</a></p>
+<p><a href="content/examples/terms.html#responsive-breakpoint">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-grid-layout"></a></p>
+<h2 id="terms--web--grid">栅格（Grid）</h2>
+<p>把页面横向切成若干等宽列，所有元素按列对齐，看起来才齐整。</p>
+<p><strong>你可能会说</strong>　“排整齐”、“分成几列”、“对不齐”、“看着乱”</p>
+<p><strong>相关叫法与检索词</strong>　网格布局、分几列、对齐用的格子</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让案例标题、产品图片和下方参数表共用左右对齐线。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在页面上下移动视线，看看几个区块的左边缘是否落在同一条线上。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-responsive-breakpoint">断点</a>、<a href="#terms--motion--term-whitespace">留白</a>、<a href="#terms--web--term-aspect-ratio">宽高比容器</a></p>
+<p><a href="content/examples/terms.html#grid-layout">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-aspect-ratio"></a></p>
+<h2 id="terms--web--aspect-ratio-box">宽高比容器（Aspect Ratio Box）</h2>
+<p>先给图片留一个固定比例的坑，图还没加载完位置就已经占住了。</p>
+<p><strong>你可能会说</strong>　“图片加载完页面跳”、“先占住位置”、“图比例不一样”</p>
+<p><strong>相关叫法与检索词</strong>　图片占位、固定比例、16:9 的框</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>案例封面统一按横图比例预留位置，图片到达前标题就放在最终位置。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在图片尚未显示时记住标题高度，图片出来后比较一次。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-cls">布局偏移</a>、<a href="#terms--web--term-lazy-load">懒加载</a>、<a href="#terms--web--term-skeleton">骨架屏</a></p>
+<p><a href="content/examples/terms.html#aspect-ratio">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-z-index-layer"></a></p>
+<h2 id="terms--web--stacking-order-z-index">层级（Stacking Order / z-index）</h2>
+<p>哪个元素盖在哪个上面。弹窗盖内容，Toast 盖弹窗。</p>
+<p><strong>你可能会说</strong>　“被盖住了”、“显示不出来”、“在底下”、“被挡住”</p>
+<p><strong>相关叫法与检索词</strong>　盖住、谁在上面、遮挡关系</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>打开筛选面板时让它覆盖吸顶表头，面板自己的选项菜单显示在面板上方。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先滚动出现吸顶表头，再打开面板和菜单，核对文字和按钮都能点到。</p>
+<p><strong>容易混淆的地方</strong>　在不同堆叠上下文中，单个元素的层级数值不能简单跨组比较。描述需求时可以直接说出谁盖住谁、谁能接收点击。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-sticky">粘性定位</a>、<a href="#terms--web--term-modal">模态框</a>、<a href="#terms--web--term-toast">轻提示</a></p>
+<p><a href="content/examples/terms.html#z-index-layer">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-optimistic-update"></a></p>
+<h2 id="terms--web--optimistic-update">乐观更新（Optimistic Update）</h2>
+<p>点了赞界面立刻变红，请求在后台悄悄发；万一失败再变回去并提示。</p>
+<p><strong>你可能会说</strong>　“点了马上变”、“别等接口”、“秒响应”、“不要转圈”</p>
+<p><strong>相关叫法与检索词</strong>　先改界面再请求、秒响应、不等接口</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>点收藏立即点亮星标；如果服务器保存失败，恢复原来的星标并说明原因。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在网络请求失败的情况下点星标，确认界面的最终状态与实际保存结果一致。</p>
+<p><strong>容易混淆的地方</strong>　服务端拒绝操作时，需要恢复或标记未保存；等待期间又点了一次时，也要约定哪一次代表用户的最终选择。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-undo">撤销</a>、<a href="#terms--web--term-error-state">错误态</a>、<a href="#terms--web--term-loading-state">加载态</a></p>
+<p><a href="content/examples/terms.html#optimistic-update">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-debounce-throttle"></a></p>
+<h2 id="terms--web--debounce-throttle">防抖 / 节流（Debounce / Throttle）</h2>
+<p>防抖 = 手停下来再执行（搜索框）；节流 = 固定间隔最多执行一次（滚动监听）。</p>
+<p><strong>你可能会说</strong>　“打一个字请求一次”、“别请求那么频繁”、“输入完再搜”、“太卡了”</p>
+<p><strong>相关叫法与检索词</strong>　别一直请求、输入停了再搜、限制频率</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>输入型号时等用户停一下再搜索；拖滚动条时适度更新当前位置提示。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　连打完整型号只应在停顿后开始搜索，连续滚动时位置提示仍会更新。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-loading-state">加载态</a>、<a href="#terms--web--term-virtual-list">虚拟列表</a>、<a href="#terms--web--term-search">搜索与筛选</a></p>
+<p><a href="content/examples/terms.html#debounce-throttle">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-lazy-load"></a></p>
+<h2 id="terms--web--lazy-loading">懒加载（Lazy Loading）</h2>
+<p>屏幕外的图片和模块先不加载，快滚到了再去拿。</p>
+<p><strong>你可能会说</strong>　“图片太多加载慢”、“滚到了再加载”、“打开好慢”</p>
+<p><strong>相关叫法与检索词</strong>　延迟加载、滚到了再加载、按需加载</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>首屏的产品主图先加载，下方安装案例图等接近可见范围再加载。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在较慢的网络下打开详情，先看主图，再往下滚看案例图何时出现。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-aspect-ratio">宽高比容器</a>、<a href="#terms--web--term-cls">布局偏移</a>、<a href="#terms--web--term-virtual-list">虚拟列表</a></p>
+<p><a href="content/examples/terms.html#lazy-load">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-cls"></a></p>
+<h2 id="terms--web--layout-shift-cls">布局偏移（Layout Shift (CLS)）</h2>
+<p>图片、字体或迟到的模块可能意外挤动已经显示的内容。「累积布局偏移」（CLS）是衡量这类视觉稳定性的指标。</p>
+<p><strong>你可能会说</strong>　“页面往下跳”、“内容往下窜”、“点歪了”、“刚要点就跑了”、“加载完位置变了”</p>
+<p><strong>相关叫法与检索词</strong>　页面跳动、内容乱跳、点歪了</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>给异步出现的图片和通知预留空间，让客户即将点下的按钮留在原位。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在图片加载期间盯着一个按钮，检查它会不会被新内容推走。</p>
+<p><strong>容易混淆的地方</strong>　不要把每次移动都记为问题。重点观察页面在用户没有要求它移动时，是否突然把已显示内容挤开。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-aspect-ratio">宽高比容器</a>、<a href="#terms--web--term-skeleton">骨架屏</a>、<a href="#terms--web--term-lazy-load">懒加载</a></p>
+<p><a href="content/examples/terms.html#cls">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-contrast-ratio"></a></p>
+<h2 id="terms--web--contrast-ratio">对比度（Contrast Ratio）</h2>
+<p>对比度描述两种颜色的相对明暗差。相同字号的字换个背景，阅读难度也可能变化。</p>
+<p><strong>你可能会说</strong>　“字太浅”、“看不清”、“灰得看不见”、“颜色淡一点”</p>
+<p><strong>相关叫法与检索词</strong>　看不清、颜色太浅、灰字</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让产品参数和图标在各自背景上清楚可辨，浅色和深色主题都要检查。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　测量最浅的一段关键文字与背景的对比度，再换主题检查同一位置。</p>
+<p><strong>容易混淆的地方</strong>　WCAG 对普通文字与大字有不同要求。了解对比阈值时，还要区分文字、界面控件、标志和装饰图案。<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C 文字对比度说明</a></p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-focus-visible">焦点态</a>、<a href="#terms--motion--term-type-scale">字阶</a>、<a href="#terms--web--term-disabled-state">禁用态</a></p>
+<p><a href="content/examples/terms.html#contrast-ratio">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-form-validation"></a></p>
+<h2 id="terms--web--form-validation">表单校验（Form Validation）</h2>
+<p>判断用户填的对不对，以及什么时候告诉他。</p>
+<p><strong>你可能会说</strong>　“填错了提示”、“必填项”、“格式检查”、“没填完不让提交”</p>
+<p><strong>相关叫法与检索词</strong>　填错提示、必填、格式不对</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>邮箱填错时在输入框附近提醒；提交时把客户带到第一个需要修改的地方，保留其他内容。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先填错邮箱并提交，再修正，核对提示是否更新且已填信息仍然保留。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-disabled-state">禁用态</a>、<a href="#terms--web--term-inline-message">内联提示</a>、<a href="#terms--web--term-focus-visible">焦点态</a></p>
+<p><a href="content/examples/terms.html#form-validation">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-inline-message"></a></p>
+<h2 id="terms--web--inline-message">内联提示（Inline Message）</h2>
+<p>把提示放在出问题的那个字段旁边，而不是页面顶部或弹窗里。</p>
+<p><strong>你可能会说</strong>　“提示放旁边”、“哪错了看不出来”、“输入框下面提示”</p>
+<p><strong>相关叫法与检索词</strong>　就地提示、输入框下面那行红字、字段级提示</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>在“产品型号”输入框下面说明应填完整型号，填写出错时也在这里指出缺项。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　提交一个缺型号的表单，看看能否一眼找到问题和要改的输入框。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-form-validation">表单校验</a>、<a href="#terms--web--term-toast">轻提示</a>、<a href="#terms--web--term-error-state">错误态</a></p>
+<p><a href="content/examples/terms.html#inline-message">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-search"></a></p>
+<h2 id="terms--web--search-filter">搜索与筛选（Search &amp; Filter）</h2>
+<p>搜索是打字找，筛选是按条件收窄。两者常同时存在。</p>
+<p><strong>你可能会说</strong>　“加个搜索”、“能筛选吗”、“找不到东西”、“按条件过滤”</p>
+<p><strong>相关叫法与检索词</strong>　搜索框、筛选器、过滤、找东西</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>用关键词找型号，再用“接口”缩小范围，显示所有生效条件并允许单独移除。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　输入关键词、选接口，再只清除接口，检查关键词是否仍然生效。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-chip">标签块</a>、<a href="#terms--web--term-empty-state">空状态</a>、<a href="#terms--web--term-debounce-throttle">防抖 / 节流</a></p>
+<p><a href="content/examples/terms.html#search">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-chip"></a></p>
+<h2 id="terms--web--chip-tag">标签块（Chip / Tag）</h2>
+<p>一小块圆角的文字块，用来表示一个已选条件、一个分类或一个属性。</p>
+<p><strong>你可能会说</strong>　“加标签”、“小方块显示分类”、“选中的显示出来”</p>
+<p><strong>相关叫法与检索词</strong>　标签、小圆角块、可删除的标签</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把已选的“室外使用”和“模拟输出”各显示成一个小标签，能单独点叉移除。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　只移除“模拟输出”，核对另一个条件还在，列表也重新计算。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-badge">角标</a>、<a href="#terms--web--term-search">搜索与筛选</a>、<a href="#terms--web--term-segmented">分段控件</a></p>
+<p><a href="content/examples/terms.html#chip">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-badge"></a></p>
+<h2 id="terms--web--badge">角标（Badge）</h2>
+<p>挂在图标或按钮角上的小圆点或数字，表示有新东西。</p>
+<p><strong>你可能会说</strong>　“加个红点”、“显示未读数”、“有新消息提醒”、“右上角数字”</p>
+<p><strong>相关叫法与检索词</strong>　红点、小圆点、数字提醒、未读数</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>“资料更新”图标右上角显示未读数，读完所有更新后角标消失。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　新增两条更新、读掉一条、再读完，确认数字和消失时机。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-chip">标签块</a>、<a href="#terms--h5--term-tab-bar">底部标签栏</a>、<a href="#terms--web--term-empty-state">空状态</a></p>
+<p><a href="content/examples/terms.html#badge">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-progress"></a></p>
+<h2 id="terms--web--progress-indicator">进度指示（Progress Indicator）</h2>
+<p>知道总量时用进度条（确定型），不知道时用转圈（不确定型）。</p>
+<p><strong>你可能会说</strong>　“显示进度”、“进度条”、“还要多久”、“百分之多少”</p>
+<p><strong>相关叫法与检索词</strong>　进度条、百分比、还剩多久</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>上传尺寸图时显示已传百分比，上传结束后单独说明服务器正在处理。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　选一个大文件，区分上传完成和处理完成，需要等待的阶段都应有反馈。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-loading-state">加载态</a>、<a href="#terms--web--term-stepper">步骤条</a>、<a href="#terms--web--term-skeleton">骨架屏</a></p>
+<p><a href="content/examples/terms.html#progress">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-master-detail"></a></p>
+<h2 id="terms--web--master-detail">主从布局（Master-Detail）</h2>
+<p>左边一列列表，右边一块详情，点左边右边跟着换，列表不消失。</p>
+<p><strong>你可能会说</strong>　“左边列表右边详情”、“点一条右边显示”、“两栏”</p>
+<p><strong>相关叫法与检索词</strong>　左列表右详情、两栏、点左边右边变</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>在电脑上把工单列表放左边，选中后右侧更新详情，保留左侧刚才的滚动位置。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　先向下翻到一张工单，打开它再点下一张，核对是否需要重新找行。</p>
+<p><strong>容易混淆的地方</strong>　在窄屏上，可以先看完整列表，选中一项再进入详情。检查返回时是否保留搜索条件、选中行和滚动位置。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-drawer">抽屉</a>、<a href="#terms--web--term-responsive-breakpoint">断点</a>、<a href="#terms--web--term-tabs">标签页</a></p>
+<p><a href="content/examples/terms.html#master-detail">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-hero-module"></a></p>
+<h2 id="terms--web--hero-module">主次布局（Hero Module）</h2>
+<p>同一页里的某个内容模块承担主要任务，面积、位置或层级比其他模块更突出。这里也包括工作台里的核心模块。</p>
+<p><strong>你可能会说</strong>　“页面没有重点”、“每块都一样大”、“不知道先看哪”、“最重要的那张图放大”、“后台满屏都是格子”</p>
+<p><strong>相关叫法与检索词</strong>　一大带多小、主模块、首屏主卡、Bento 主格、Dashboard 主次</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>让本周待处理询价成为工作台上最醒目的模块，其他统计留在它旁边。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　给新同事看三秒，让他指出最该先处理的事，再看页面能否带他去做。</p>
+<p><strong>容易混淆的地方</strong>　首页开头介绍主打产品的大片区域常叫 Hero。工作台里最重要的指标模块也可能处于主导位置，二者承担的任务要分清。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-grid-layout">栅格</a>、<a href="#terms--motion--term-whitespace">留白</a>、<a href="#terms--web--term-responsive-breakpoint">断点</a></p>
+<p><a href="content/examples/terms.html#hero-module">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-stacked-bands"></a></p>
+<h2 id="terms--web--stacked-bands">通栏横带（Stacked Bands）</h2>
+<p>Dashboard 整页从上到下切成几条横着铺满的区域，一条只放一类内容。</p>
+<p><strong>你可能会说</strong>　“模块东一块西一块”、“从上到下分几层”、“每一行都铺满”、“上面数字下面图表”、“后台排得很散”</p>
+<p><strong>相关叫法与检索词</strong>　横带分层、横向分层、全宽分区、一条一条往下排、Dashboard 分层</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>经营页从上到下分成概览、趋势、近期订单三条横向区域，每段由一个标题带起。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　快速下滑后停在任一段，看看能否说出这一段回答的是什么问题。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-grid-layout">栅格</a>、<a href="#terms--motion--term-whitespace">留白</a>、<a href="#terms--web--term-sticky">粘性定位</a></p>
+<p><a href="content/examples/terms.html#stacked-bands">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-full-bleed-canvas"></a></p>
+<h2 id="terms--web--full-bleed-canvas">全幅画布（Full-bleed Canvas）</h2>
+<p>Dashboard 主区用一张大图或地图铺满当底，数字和列表做成小面板浮在它上面。</p>
+<p><strong>你可能会说</strong>　“图和数字各占一半”、“地图铺满整个页面”、“面板浮在图上面”、“大图当背景”、“图被挤得很小”</p>
+<p><strong>相关叫法与检索词</strong>　画布铺满、浮动面板、Floating Panels、地图铺底、大图做底</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把设备分布图铺满主区域，筛选和告警浮在边缘，保留中央区域用于查看设备。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　展开所有浮动面板后，检查地图中心的设备是否仍能辨认和选择。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-z-index-layer">层级</a>、<a href="#terms--web--term-contrast-ratio">对比度</a>、<a href="#terms--web--term-aspect-ratio">宽高比容器</a></p>
+<p><a href="content/examples/terms.html#full-bleed-canvas">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-kanban-columns"></a></p>
+<h2 id="terms--web--kanban-columns">看板分列（Kanban Columns）</h2>
+<p>Dashboard 里把事情按进行到哪一步分成几列并排，每件事是列里的一小块。</p>
+<p><strong>你可能会说</strong>　“不知道进行到哪一步”、“按状态分成几列”、“待办进行中已完成”、“一列一列并排”、“拖到下一列”</p>
+<p><strong>相关叫法与检索词</strong>　看板、Kanban、按状态分列、任务看板、Dashboard 看板</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>将工单按“待诊断、处理中、已完成”分列，移动一张工单后更新两列数量。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　记录两列原来的数量，移一张工单，再检查卡片位置和计数。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-empty-state">空状态</a>、<a href="#terms--web--term-truncate">文本省略</a>、<a href="#terms--web--term-virtual-list">虚拟列表</a></p>
+<p><a href="content/examples/terms.html#kanban-columns">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-timeline-swimlanes"></a></p>
+<h2 id="terms--web--timeline-swimlanes">时间轴泳道（Timeline Swimlanes）</h2>
+<p>Dashboard 顶上一条时间刻度，下面一行一个人或一类事，每件事按开始和结束时间画成一根横条。</p>
+<p><strong>你可能会说</strong>　“看不出谁和谁撞了”、“谁在忙谁空着”、“按时间排成横条”、“排期一眼看不清”、“什么时候开始什么时候结束”</p>
+<p><strong>相关叫法与检索词</strong>　泳道图、甘特图、Gantt、排期图、Dashboard 排期</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>给每间会议室一条时间横线，把预约铺在对应时段；撞期的预约分行显示。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　做两个部分重叠的预约，观察是否能看出时间重叠和涉及哪间房。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-sticky">粘性定位</a>、<a href="#terms--web--term-truncate">文本省略</a>、<a href="#terms--web--term-tooltip">文字提示</a></p>
+<p><a href="content/examples/terms.html#timeline-swimlanes">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-transparent-nav"></a></p>
+<h2 id="terms--web--transparent-nav">透明顶栏（Transparent Nav）</h2>
+<p>顶部那排菜单不要自己的底色和分隔线，字直接落在页面背景上，只给当前选中的那一项垫一小块半透明的底。</p>
+<p><strong>你可能会说</strong>　“顶部菜单去掉底色”、“菜单融进背景里”、“顶上那条分隔线不要”、“首屏被顶栏切了一刀”、“菜单直接压在大图上”</p>
+<p><strong>相关叫法与检索词</strong>　透明导航栏、Transparent Navbar、Transparent Header、顶栏无底色、Dashboard 顶部菜单</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>首屏封面允许透出顶栏背景；滑到白色正文时仍要看清导航文字。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　让深图、浅图和正文依次经过顶栏，逐处检查文字对比。</p>
+<p><strong>容易混淆的地方</strong>　透明效果会让底色随内容改变。导航在首屏清晰，还要向下滚过不同背景再看一遍。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-contrast-ratio">对比度</a>、<a href="#terms--web--term-sticky">粘性定位</a>、<a href="#terms--motion--term-glassmorphism">毛玻璃</a></p>
+<p><a href="content/examples/terms.html#transparent-nav">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-right-rail"></a></p>
+<h2 id="terms--web--right-rail">右侧竖轨菜单（Right Rail）</h2>
+<p>把主菜单从左边挪到页面最右边，收成一条从上到下的窄图标条，左边整块都留给内容。</p>
+<p><strong>你可能会说</strong>　“菜单挪到右边”、“导航放最右边竖着一条”、“左边整块留给内容”、“菜单不想放左边”、“右边一条窄窄的图标”、“菜单放到页面右边竖着排”</p>
+<p><strong>相关叫法与检索词</strong>　右侧导航轨、Right Navigation Rail、菜单放右边、右侧图标栏、Dashboard 右侧菜单</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把工作区常用入口放到右侧窄栏，打开详情时保留切换工作区的办法。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　在右侧选择一个模块，再打开详情，检查还能不能找到其他入口。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-icon-rail">图标轨</a>、<a href="#terms--web--term-drawer">抽屉</a>、<a href="#terms--web--term-tooltip">文字提示</a></p>
+<p><a href="content/examples/terms.html#right-rail">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-expanding-tab"></a></p>
+<h2 id="terms--web--expanding-tab">当前项展开文字（Expanding Tab）</h2>
+<p>一排菜单平时只有图标，选中哪一个，哪一个就拉长成带文字的长条，其余的保持紧凑。</p>
+<p><strong>你可能会说</strong>　“选中的那个才显示文字”、“选中哪个哪个变长”、“其余只留图标”、“顶栏写不下那么多字”、“入口太多一排放不下”</p>
+<p><strong>相关叫法与检索词</strong>　展开式标签、Expandable Tabs、选中项展开、图标组导航、Dashboard 顶部图标组</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>底部栏目平时只显示图标，选中项展开文字；未选中项仍有可读名称。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　轮流选每个栏目，再用读屏软件找到未选中的“资料”。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-tooltip">文字提示</a>、<a href="#terms--web--term-a11y-label">无障碍标注</a>、<a href="#terms--motion--term-spring">弹簧动效</a></p>
+<p><a href="content/examples/terms.html#expanding-tab">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-page-title"></a></p>
+<h2 id="terms--web--page-title">页面大标题（Page Title）</h2>
+<p>菜单只剩图标的时候，把当前这一页的名字放大写在内容区左上角，一眼知道自己在哪。</p>
+<p><strong>你可能会说</strong>　“菜单全是图标不知道点到哪了”、“菜单不写字分不清当前页”、“页面名放大放左上角”、“点图标上面的名字跟着换”、“当前页的名字太小”</p>
+<p><strong>相关叫法与检索词</strong>　大标题、Large Title、Page Heading、页面名放大、Dashboard 页面标题</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>每次进入一个栏目，主内容区顶部显示当前页面的名字，与导航中的名称一致。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从“订单”切到“退货”，同时核对菜单选中项和主标题。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-icon-rail">图标轨</a>、<a href="#terms--motion--term-type-scale">字阶</a>、<a href="#terms--web--term-truncate">文本省略</a></p>
+<p><a href="content/examples/terms.html#page-title">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-icon-rail"></a></p>
+<h2 id="terms--web--icon-rail">图标轨（Icon Rail）</h2>
+<p>侧边栏不写字，只竖着排一列图标，窄窄一条，把横向的地方让给内容。</p>
+<p><strong>你可能会说</strong>　“侧边栏只留图标”、“侧边栏太占地方”、“菜单收成一列小图标”、“图标看不懂是干嘛的”、“屏幕窄菜单放不下”、“图标菜单鼠标停上去弹出文字”</p>
+<p><strong>相关叫法与检索词</strong>　导航轨、Navigation Rail、Mini Sidebar、收起的侧边栏、Dashboard 图标菜单</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把桌面侧栏收成一列图标，鼠标停留或键盘焦点移入时都能读到栏目名。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　收起侧栏后放开鼠标，用 Tab 找到“资料库”。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-tooltip">文字提示</a>、<a href="#terms--web--term-a11y-label">无障碍标注</a>、<a href="#terms--web--term-focus-visible">焦点态</a></p>
+<p><a href="content/examples/terms.html#icon-rail">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-quick-actions"></a></p>
+<h2 id="terms--web--quick-actions">快捷操作（Quick Actions）</h2>
+<p>把每天都要点的那几个动作从页面里拿出来，单独排在菜单旁边，点一下直接做，不用先进某一页再找。</p>
+<p><strong>你可能会说</strong>　“常用的按钮放在菜单旁边”、“每次都要点进去找按钮”、“新建导出天天要点”、“菜单边上一列圆形按钮”、“最常用的动作放外面”</p>
+<p><strong>相关叫法与检索词</strong>　快捷按钮、常用操作、Action Rail、快捷入口、Dashboard 快捷操作</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>把“新建工单”放在常用位置，点击直接打开新建表单，保留当前工单列表。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从两个不同栏目尝试新建，检查动作是否容易找到、结果是否一致。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-tooltip">文字提示</a>、<a href="#terms--web--term-a11y-label">无障碍标注</a>、<a href="#terms--motion--term-accent-ratio">强调色占比</a></p>
+<p><a href="content/examples/terms.html#quick-actions">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-tab-order"></a></p>
+<h2 id="terms--web--tab-order">键盘顺序（Tab Order）</h2>
+<p>用 Tab 键逐个移动焦点时，交互控件的先后顺序。合理的顺序能让人沿着阅读和任务步骤前进。</p>
+<p><strong>你可能会说</strong>　“键盘能用吗”、“Tab 键乱跳”、“无障碍”</p>
+<p><strong>相关叫法与检索词</strong>　Tab 键顺序、键盘走位、焦点顺序</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>用 Tab 操作报价表单时，依次经过型号、数量、邮箱、提交。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　从第一个字段开始只用键盘完成表单，注意焦点有无突然跳到页尾。</p>
+<p><strong>容易混淆的地方</strong>　模态对话框内的 Tab 应在当前可用控件之间移动；非模态浮层则可能允许用户回到外部。这取决于该界面承诺的操作方式。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-focus-visible">焦点态</a>、<a href="#terms--web--term-modal">模态框</a>、<a href="#terms--web--term-a11y-label">无障碍标注</a></p>
+<p><a href="content/examples/terms.html#tab-order">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-a11y-label"></a></p>
+<h2 id="terms--web--accessible-label">无障碍标注（Accessible Label）</h2>
+<p>给纯图标按钮和图片补一段读屏软件能念出来的文字。</p>
+<p><strong>你可能会说</strong>　“读屏”、“无障碍”、“盲人能用吗”、“图标没文字”</p>
+<p><strong>相关叫法与检索词</strong>　读屏、alt、aria-label、语义标签</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>给只有打印机图案的按钮一个可读名称“打印参数表”，让读屏用户也知道用途。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　使用读屏软件移到按钮，核对读出的是具体动作和对象。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-tab-order">键盘顺序</a>、<a href="#terms--web--term-focus-visible">焦点态</a>、<a href="#terms--web--term-contrast-ratio">对比度</a></p>
+<p><a href="content/examples/terms.html#a11y-label">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-retry"></a></p>
+<h2 id="terms--web--retry">重试（Retry）</h2>
+<p>请求失败后给用户一个明确的「再来一次」的入口，或者自动退避重试。</p>
+<p><strong>你可能会说</strong>　“失败了能重试吗”、“再试一次”、“自动重连”</p>
+<p><strong>相关叫法与检索词</strong>　再试一次、刷新一下、失败重连</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>下载资料失败时显示重试按钮。重试应沿用上次的型号和文件，成功后去掉错误信息。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　暂时断网触发失败，恢复网络后只点一次重试，核对文件名。</p>
+<p><strong>容易混淆的地方</strong>　对下载等读取操作，重试通常容易理解；发送订单或询价时要先确认上一次有没有成功，避免产生两份记录。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-error-state">错误态</a>、<a href="#terms--web--term-toast">轻提示</a>、<a href="#terms--web--term-loading-state">加载态</a></p>
+<p><a href="content/examples/terms.html#retry">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-bento-grid"></a></p>
+<h2 id="terms--web--bento-grid">便当盒布局（Bento Grid）</h2>
+<p>把大小不同的卡片排在同一组网格里，让重要内容占更大的位置。</p>
+<p><strong>你可能会说</strong>　“卡片像便当盒一样大小错落”、“大卡片旁边放几张小卡片”、“主卡跨两行”、“不要每个格子都一样大”</p>
+<p><strong>相关叫法与检索词</strong>　Bento、大小卡片组合、便当盒网格</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>用一张较大的卡片呈现本季新品，其余产品按内容大小组合，窄屏上按阅读顺序排列。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　把最长标题填进去，检查各卡片在电脑和手机上能否完整阅读。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-responsive-breakpoint">断点</a></p>
+<p><a href="content/examples/terms.html#bento-grid">打开交互词典中的这一条</a></p>
+<p><a name="terms--web--term-horizontal-gallery"></a></p>
+<h2 id="terms--web--horizontal-gallery">横向图库（Horizontal Gallery）</h2>
+<p>把一组图片横着排，让人向左右浏览，必要时展开看细节。</p>
+<p><strong>你可能会说</strong>　“横向图库可以拖动也可以点按钮”、“图片横着浏览”、“关掉大图回到刚才那张”、“照片左右滑着看”</p>
+<p><strong>相关叫法与检索词</strong>　横向画廊、图片横滑、横向图片浏览</p>
+<p><strong>可以这样对 AI 说</strong></p>
+<blockquote>
+<p>安装案例放在横向图库里，支持拖动、左右按钮和键盘，关闭大图后回到刚才那张。</p>
+</blockquote>
+<p><strong>怎样检查</strong>　只用键盘看第三张、打开大图再关闭，核对焦点和图片位置。</p>
+<p><strong>一起看</strong>　<a href="#terms--web--term-focus-visible">焦点态</a>、<a href="#terms--web--term-aspect-ratio">宽高比容器</a></p>
+<p><a href="content/examples/terms.html#horizontal-gallery">打开交互词典中的这一条</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="ui-design--readme">
+<h1 id="ui-design--readme--section">界面设计：先说清这页要让人做什么</h1>
+<p>“我想做一个有质感的官网。”假设你和 AI 讨论的是一家虚构的灯具工坊。第一次上门的顾客想知道灯点亮后是什么样；采购人员想一次对齐三个型号的尺寸；仓管员要把其中一款标成已到货。设计之前，把你真正要服务的那个人和那件事说出来。</p>
+<table>
+<thead>
+<tr>
+<th>读者要做的事</th>
+<th>翻到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述品牌页面的整体观感、主视觉和动作</td>
+<td><a href="#ui-design--brand">品牌页的排法、10 种风格和 5 种主视觉引擎</a></td>
+</tr>
+<tr>
+<td>决定订货、查表、配置或 AI 任务的页面怎样排</td>
+<td><a href="#ui-design--screens">工具页、电商页、手机页与组件状态</a></td>
+</tr>
+<tr>
+<td>找到具体上游材料，继续研究图表、配色、触摸和多页一致性</td>
+<td><a href="#ui-design--references">按问题查设计资料</a></td>
+</tr>
+<tr>
+<td>想对照品牌页、仪表盘、手机页等成品，观察一个具体效果</td>
+<td><a href="#ui-design--gallery">30 个页面示例与观察问题</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-design--readme--section-1">同一盏灯，四种设计语境</h2>
+<table>
+<thead>
+<tr>
+<th>页面语境</th>
+<th>举个例子</th>
+<th>让 AI 先画出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>品牌展示（Brand）</td>
+<td>来自杂志链接的访客想看这盏灯点亮后的墙面效果。</td>
+<td>一张有使用环境的照片，一句话说明这盏灯适合哪里，再给看实景的入口。</td>
+</tr>
+<tr>
+<td>产品工具（Product UI）</td>
+<td>仓管员每天要核对几十条到货记录。</td>
+<td>可搜索的表格，固定显示型号、待收数和实收数，选中一行后才能确认到货。</td>
+</tr>
+<tr>
+<td>电商（Commerce）</td>
+<td>买家看中一盏灯，接下来要选灯罩颜色、确认交期并下单。</td>
+<td>让图片帮助挑选，让规格、价格、库存和下单动作随选择一起更新。</td>
+</tr>
+<tr>
+<td>手机网页容器（H5）</td>
+<td>同一商品通过二维码在手机浏览器打开。</td>
+<td>把图、规格和购买动作按手机阅读顺序排列，键盘弹起时仍能填写地址。手机容器可承载前面三类内容。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-design--readme--section-2">把一句形容词拆成三个决定</h2>
+<ol>
+<li><strong>个性。</strong> “像灯具设计师的样品册”比“高级”更容易画。指出希望访客先看材质、看空间，还是直接看尺寸。</li>
+<li><strong>动效强度。</strong> 希望灯光随着滚动从亮到暗，还是按钮只在按下时给一次反馈？说清哪个对象在什么时机动。</li>
+<li><strong>信息密度。</strong> 首屏只讲一款灯，还是要同时看到六个型号的参数？给出访客必须同时比较的字段。</li>
+</ol>
+<p><strong>练习。</strong> 拿同一张产品资料画两张纸稿。第一张让陌生顾客在五秒内说出灯能用在哪里；第二张让采购员在不翻页的情况下比较两个型号。请朋友做一次这两个任务，记下他犹豫的第一处。</p>
+<p><strong>给 AI 的一句话</strong></p>
+<blockquote>
+<p>我要做给第一次来访的室内设计师看的产品首页。先用一张空间照片讲点亮后的效果，把“看尺寸”放在标题附近。再给采购人员单独设计型号列表，方便同时比较灯体直径、功率和交期。先分别描述这两个页面的第一屏。</p>
+</blockquote>
+<p>本组从西瓜同学的 finesse-ui v0.22.0 提取页面分类、风格、动效、组件和工作流，并重新设计教学场景。所述分类是该 Skill 的设计方法。链接指向提交 <code>c7a91448</code>。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/SKILL.md">技能原文</a> · <a href="#sources">来源与许可</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="ui-design--brand">
+<h1 id="ui-design--brand--section">品牌页：让访客看见你说的效果</h1>
+<p>“同样是介绍一把椅子，我要它像一本家具杂志。”先想一眼能认出杂志感的是哪件事：完整的环境照片、贴近图片的图注，还是把长标题分成两行？选一个能直接在草图上指出来的线索。</p>
+<h2 id="ui-design--brand--section-1">四种展开故事的排法</h2>
+<table>
+<thead>
+<tr>
+<th>想让访客怎么读</th>
+<th>上游的页面类型</th>
+<th>用椅子举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>了解一件事，然后采取行动</td>
+<td>推介页（Landing）</td>
+<td>场景图 → 尺寸与材质 → 预约试坐。</td>
+</tr>
+<tr>
+<td>按作品挑选想深入了解的项目</td>
+<td>作品集（Portfolio）</td>
+<td>先展示三个室内项目，点一个才能读该项目的完整过程。</td>
+</tr>
+<tr>
+<td>连续看一组视觉作品</td>
+<td>型录（Lookbook）</td>
+<td>同一把椅子放在三个房间，按场景翻阅，图注标明款式。</td>
+</tr>
+<tr>
+<td>了解一个团队怎样工作</td>
+<td>工作室介绍（Studio）</td>
+<td>实物草模、材料试验、团队简介、委托入口。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-design--brand--section-2">十种风格可以怎样说出口</h2>
+<p>下面保留上游风格名称，观察点和练习采用原创场景。挑一项，先把“第一眼看到什么”讲给 AI；其余选择后续再定。</p>
+<table>
+<thead>
+<tr>
+<th>上游风格</th>
+<th>普通人看得见的线索</th>
+<th>可以给 AI 的具体要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电影感科技（Cinematic Tech）</td>
+<td>深色场景、有前后距离、光落在主角上</td>
+<td>展厅暗下来，先看清展台上的设备，再出现标题。</td>
+</tr>
+<tr>
+<td>荧光终端（Phosphor Terminal）</td>
+<td>深底单一亮色，字符排成列</td>
+<td>数值列靠右对齐，仅状态改变的那一行亮起。</td>
+</tr>
+<tr>
+<td>编辑出版（Editorial Publication）</td>
+<td>大幅摄影、衬线标题、随图图注</td>
+<td>像一篇人物采访，先看肖像和姓名，再读采访正文。</td>
+</tr>
+<tr>
+<td>传统工艺（Warm Heritage）</td>
+<td>暖色材料、近距离纹理</td>
+<td>用木纹特写介绍工艺，旁边留一行写打磨步骤。</td>
+</tr>
+<tr>
+<td>金色奢华（Gold Luxury）</td>
+<td>深背景配收敛的金属高光</td>
+<td>表盘刻度保留细节，转动时只有边缘掠过一线光。</td>
+</tr>
+<tr>
+<td>强字形排版（Brutal Typographic）</td>
+<td>字本身占据画面的大部分</td>
+<td>场次日期占半屏，把曲目表放到下一块，仍然易读。</td>
+</tr>
+<tr>
+<td>克制极简（Quiet Luxury Minimal）</td>
+<td>单个主体、大片空白、细字</td>
+<td>首页只放一把椅子和一句用途，访客向下翻再读参数。</td>
+</tr>
+<tr>
+<td>自然植物（Organic / Botanical）</td>
+<td>柔和底色、有机轮廓</td>
+<td>用一张带叶脉细节的实拍图，标题周围留出呼吸空间。</td>
+</tr>
+<tr>
+<td>夜生活（Electric Nightlife）</td>
+<td>黑底霓虹对比、强烈节奏</td>
+<td>艺人名字可以带节拍，购票入口始终稳定可读。</td>
+</tr>
+<tr>
+<td>科学模拟（Scientific Emergence）</td>
+<td>粒子或流场逐渐显出形状</td>
+<td>让流线围出展品轮廓，停住时也能辨认展品。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-design--brand--section-3">五类主视觉引擎</h2>
+<p>**主视觉区（Hero）**是页面开头承担主题介绍的区块；引擎是产生视觉结果的技术。读者可以只描述左边的结果，右边的英文便于与开发者或 AI 核对。</p>
+<table>
+<thead>
+<tr>
+<th>你可能想要的效果</th>
+<th>上游引擎</th>
+<th>先问哪一个问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可以绕着物体看，近处遮住远处</td>
+<td>A · Three.js + GLSL，三维场景与着色器</td>
+<td>顾客转动的是产品还是摄像机？停在初始角度能看懂吗？</td>
+</tr>
+<tr>
+<td>平面上有许多点线随数据变化</td>
+<td>B · Canvas 2D，二维画布</td>
+<td>哪个数值会让点变多、变密或移动？</td>
+</tr>
+<tr>
+<td>颜色像墨汁扩散，上一刻的轨迹留到下一刻</td>
+<td>C · WebGL FBO，使用帧缓冲的图形效果</td>
+<td>画面是在解释材料特性，还是装饰背景？低性能设备可以显示哪张静态图？</td>
+</tr>
+<tr>
+<td>一个场景短暂停在原位，滚动逐步讲解细节</td>
+<td>D · GSAP ScrollTrigger，滚动控制叙事</td>
+<td>讲完最后一步，页面何时恢复正常向下阅读？</td>
+</tr>
+<tr>
+<td>图片用遮罩揭开，或标题字重随动作变化</td>
+<td>E · CSS，浏览器样式效果</td>
+<td>用手指点按或仅用键盘时，核心信息怎样读到？</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-design--brand--section-4">动起来之前先画三格</h2>
+<p>上游把动效分为十个效果家族：空间镜头、粒子场、流体材质、滚动叙事、文字、图像变形、几何构建、物理惯性、状态切换、氛围。可以用同一招沟通它们：<strong>画开始、变化中、结束三幅图</strong>，在两幅之间写下谁触发了变化。说“松手后短距离滑行再停下”，已经足以描述惯性效果。</p>
+<p><strong>试一试。</strong> 给前面的椅子型录各画一次“访客滑一下看下一张”和“访客把图片拖到一半又退回”。在手机上，这两次手势的中间画面和结束画面应该各是什么？再写下减弱动态效果时如何直接查看全部图片。</p>
+<p><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/SKILL.md">上游页面结构</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/style-personas.md">风格矩阵</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/hero-engines.md">五种引擎</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/motion.md">动效分类</a> · <a href="#ui-design--readme">返回界面设计入口</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="ui-design--gallery">
+<h1 id="ui-design--gallery--section">30 个页面示例：带着问题看设计</h1>
+<p>“有没有同一类页面的成品可以对着看？”下面按页面用途整理了 finesse-ui v0.22.0 的 30 个 HTML 示例。每个“源文件”链接都打开 GitHub 中该版本的 HTML 源码。使用已安装的 Skill 时，可在它的 <code>examples/</code> 目录用浏览器打开同名文件，保留随附资源的相对位置；部分页面还会请求在线资源。</p>
+<p>如果你第一次用这份目录，可以从<strong>挂耳咖啡商品详情</strong>开始。先说出自己在买东西时会问的一个问题，比如“换这一款后要付多少钱？”，再到示例里找答案。读完一个示例，写一句你也想要的效果，比连续翻十个页面更容易把观察用到自己的项目里。</p>
+<h2 id="ui-design--gallery--section-1">品牌与作品介绍 · 9 页</h2>
+<table>
+<thead>
+<tr>
+<th>示例</th>
+<th>可以观察什么</th>
+<th>上游源文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间智能展厅</td>
+<td>观察标题停留的位置和后方的粒子。想象把动态背景定格，访客还能说出这个页面介绍什么吗？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/aether-cinematic-tech.html">源文件 · aether-cinematic-tech</a></td>
+</tr>
+<tr>
+<td>荧光终端</td>
+<td>盯住一根 K 线，再看四周的扫描纹。哪部分代表数据变化，哪部分只营造屏幕质感？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/signal-phosphor-terminal.html">源文件 · signal-phosphor-terminal</a></td>
+</tr>
+<tr>
+<td>流体模拟</td>
+<td>流体在满屏背景里移动。找出正文所在区块怎样给文字留出足够对比，并比较减少动态效果时保留的画面。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/flux-fluid-simulation.html">源文件 · flux-fluid-simulation</a></td>
+</tr>
+<tr>
+<td>数字时装周</td>
+<td>把轮廓字和实心大字放在一起比较。哪些字是需要读的标题，哪些字承担了构图？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/nova-brutal-typographic.html">源文件 · nova-brutal-typographic</a></td>
+</tr>
+<tr>
+<td>影像季刊</td>
+<td>从黑白图片扫到边线和图注，再进入下一栏。读者凭什么知道一张图对应哪段文字？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/offscreen-editorial.html">源文件 · offscreen-editorial</a></td>
+</tr>
+<tr>
+<td>建筑工作室</td>
+<td>观察白色空间和照片占据的比例。光标经过图片露出另一层时，主体与文字的关系如何变化？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/studio-quiet-luxury.html">源文件 · studio-quiet-luxury</a></td>
+</tr>
+<tr>
+<td>几何创意工作室</td>
+<td>只用圆环、半圆和三角形就能做首屏。试着分别指出主形、陪衬以及为标题让出的空间。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/sparkcraft-bauhaus-geometric.html">源文件 · sparkcraft-bauhaus-geometric</a></td>
+</tr>
+<tr>
+<td>可变字形</td>
+<td>同一行文字从细到粗有哪些层次？对照减少动态效果的样式，观察静止的字形如何继续表达变化。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/morph-variable-type.html">源文件 · morph-variable-type</a></td>
+</tr>
+<tr>
+<td>机械机芯</td>
+<td>沿表盘找刻度和标注，再找规格文字。画面可以很密集，层级是否仍足以把一个数字和它的说明对上？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/caliber-precision-horology.html">源文件 · caliber-precision-horology</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-design--gallery--section-2">读数据的工具页 · 8 页</h2>
+<table>
+<thead>
+<tr>
+<th>示例</th>
+<th>可以观察什么</th>
+<th>上游源文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>增长数据面板</td>
+<td>从顶部指标找到下方趋势。总数、占比和随时间变化的数据分别用了怎样的形状？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/buildly-growth-dashboard.html">源文件 · buildly-growth-dashboard</a></td>
+</tr>
+<tr>
+<td>基础设施监控</td>
+<td>找一条小型趋势线和一个带数值标签的滑块。哪一个让人读取数据，哪一个允许更改输入？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/stakent-monitoring-dashboard.html">源文件 · stakent-monitoring-dashboard</a></td>
+</tr>
+<tr>
+<td>团队效率面板</td>
+<td>把注意力放在堆叠柱和提示框。指向某段时，访客需要同时看见哪个系列名、数值和位置？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/acru-financial-dashboard.html">源文件 · acru-financial-dashboard</a></td>
+</tr>
+<tr>
+<td>宠物信息面板</td>
+<td>照片上的标记把局部和说明联系起来。改变界面强调色和深浅主题时，观察图表与提示信息各保留了什么。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/pawcare-adaptive-health.html">源文件 · pawcare-adaptive-health</a></td>
+</tr>
+<tr>
+<td>邮件投递面板</td>
+<td>在不等宽的卡片中找投递指标、用量环和小趋势图。哪项数据值得占最大的面积？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/nodeflux-api-console.html">源文件 · nodeflux-api-console</a></td>
+</tr>
+<tr>
+<td>知识库管理台</td>
+<td>在三栏中分别找摘要、曲线和浏览器预览。预览里的标注点让观察对象更明确了吗？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/inkline-publishing-cms.html">源文件 · inkline-publishing-cms</a></td>
+</tr>
+<tr>
+<td>课程学习面板</td>
+<td>找出成对的柱状数据与排行。分别尝试回答“同一组内谁更高”和“整体排第几”。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/huddle-team-workspace.html">源文件 · huddle-team-workspace</a></td>
+</tr>
+<tr>
+<td>订阅分析面板</td>
+<td>沿表格中的一行比较数值与短条，观察不同宽度的面板分别为哪类信息腾出了空间。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/ledgerio-treasury-console.html">源文件 · ledgerio-treasury-console</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-design--gallery--ai-1">委托 AI 的任务页 · 1 页</h2>
+<table>
+<thead>
+<tr>
+<th>示例</th>
+<th>可以观察什么</th>
+<th>上游源文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>订单异常处理台</td>
+<td>找到当前运行步骤、等待人工确认的位置，以及已产生的结果。若中途叫停，读者怎样判断哪些工作已经完成？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/relay-agent-console.html">源文件 · relay-agent-console</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-design--gallery--h5-5">手机网页（H5）· 5 页</h2>
+<p>想先亲手试一个效果，可以直接打开<a href="content/examples/sheet-lab.html">弹层交互实验室</a>。先在第 6 个例子慢慢拖动并松手，再快速轻甩，比较移动距离和松手速度对关闭结果的影响。下表保留了对应的上游源文件。</p>
+<table>
+<thead>
+<tr>
+<th>示例</th>
+<th>可以观察什么</th>
+<th>上游源文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宠物养护档案</td>
+<td>切换宠物后比较颜色、圆环和数据，再找一直留在原位的栏目入口。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-pawpal-app-shell.html">源文件 · h5-pawpal-app-shell</a></td>
+</tr>
+<tr>
+<td>一日三餐记录</td>
+<td>看弧形刻度里最重要的读数，再找底部记录入口。手机握在手中时，从查看到记录需要移动多远？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-fern-meal-desk.html">源文件 · h5-fern-meal-desk</a></td>
+</tr>
+<tr>
+<td>日常习惯记录</td>
+<td>同心圆环各表达一项习惯。看当天的记录卡是否有各自的文字或数值，帮助区分颜色相近的轨道。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-peach-daily-desk.html">源文件 · h5-peach-daily-desk</a></td>
+</tr>
+<tr>
+<td>弹层交互实验室</td>
+<td>在弹层上分别慢拖和快速轻甩。移动距离相近时，松手后是回到原位、停在一档，还是完全关闭？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-sheet-lab.html">源文件 · h5-sheet-lab</a></td>
+</tr>
+<tr>
+<td>挂耳咖啡商品详情</td>
+<td>先看图片，再展开规格选择。找出价格与库存在哪里变化，以及哪种反馈让人知道商品已加入购物车。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-brew-mobile-pdp.html">源文件 · h5-brew-mobile-pdp</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-design--gallery--apple-7">Apple 风格排版研究 · 7 页</h2>
+<table>
+<thead>
+<tr>
+<th>示例</th>
+<th>可以观察什么</th>
+<th>上游源文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>卡片比例</td>
+<td>比较主卡与相邻卡片各自的面积，判断哪一项信息最先被读到。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-overview.html">源文件 · apple-overview</a></td>
+</tr>
+<tr>
+<td>不等大卡片组合</td>
+<td>找控制行列对齐的边界。改变布局时，主卡还能保持清楚的优先级吗？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-bento.html">源文件 · apple-bento</a></td>
+</tr>
+<tr>
+<td>明暗对照</td>
+<td>在明暗两种底色上查找数值和标签，比较它们如何形成两级阅读顺序。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-contrast.html">源文件 · apple-contrast</a></td>
+</tr>
+<tr>
+<td>间距与放大镜</td>
+<td>用拖动或键盘移动放大镜，比较卡片内部留白和卡片之间的缝隙。</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-layout.html">源文件 · apple-layout</a></td>
+</tr>
+<tr>
+<td>连续图库</td>
+<td>观察暂停、拖动、键盘切换与打开详情的入口。关掉详情后还能回到刚才看的那张吗？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-gallery.html">源文件 · apple-gallery</a></td>
+</tr>
+<tr>
+<td>边角与受光方向</td>
+<td>并排看不同圆角和亮边，同样大小的卡片会显得更平还是更厚？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-corners.html">源文件 · apple-corners</a></td>
+</tr>
+<tr>
+<td>中性表面配色</td>
+<td>比较四种中性表面的相邻关系。去掉醒目的强调色，能否仍看出内容块的边界？</td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-palette.html">源文件 · apple-palette</a></td>
+</tr>
+</tbody>
+</table>
+<p>上游 Apple 系列的完整呈现依赖配套资源，图片和商标另有归属说明。以上问题依据案例说明和文件内容整理，可配合自己的页面做对照练习。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/EXAMPLES.md">上游案例索引</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple/ASSETS.md">素材说明</a> · <a href="#ui-design--readme">返回界面设计入口</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="ui-design--references">
+<h1 id="ui-design--references--section">按问题查设计资料</h1>
+<p>“我现在只想弄清楚，按钮按下去到底应不应该动。”可以直接找“单个组件”；如果你在做拖动面板，才需要读手势。下面按任务索引 finesse-ui v0.22.0 的全部 31 份参考文档。每行链接固定到同一次提交。</p>
+<h2 id="ui-design--references--section-1">先把需求说清</h2>
+<ul>
+<li>把“显得高级”换成对方听得懂的画面描述。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/plain-words.md">plain-words</a></li>
+<li>新项目先写清页面用途和已有约定。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/init.md">init</a></li>
+<li>从已有页面整理出可复用的设计决定。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/document.md">document</a></li>
+<li>让新做的一页延续前一页的样式。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/design-model.md">design-model</a></li>
+<li>尝试不同的构图、色彩、字形与材质。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/divergence.md">divergence</a></li>
+<li>只观察现有页面，记录问题出现在哪一处。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/audit.md">audit</a></li>
+<li>按具体问题改造现有页面。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/redesign-mode.md">redesign-mode</a></li>
+</ul>
+<h2 id="ui-design--references--section-2">安排品牌内容与图片</h2>
+<ul>
+<li>安排底色、文字、边界和视觉层级。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/design-dna.md">design-dna</a></li>
+<li>在十种风格的适用场景之间比较。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/style-personas.md">style-personas</a></li>
+<li>按视觉方向寻找更多技术和案例线索。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/inspiration-catalog.md">inspiration-catalog</a></li>
+<li>图文如何分区，页首和后续内容怎样衔接。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/page-crafting.md">page-crafting</a></li>
+<li>一张图承担什么作用，从哪里合法取得。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/asset-sourcing.md">asset-sourcing</a></li>
+<li>比较该项目归纳的 Apple 编辑型、应用型与空间型风格。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/apple-design.md">apple-design</a></li>
+<li>观察主次卡片、留白、图片展开与图库。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/apple-patterns.md">apple-patterns</a></li>
+</ul>
+<h2 id="ui-design--references--section-3">描述当下看见的动作</h2>
+<ul>
+<li>主视觉区可怎样产生变化。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/hero-engines.md">hero-engines</a></li>
+<li>把看到的效果和实现路径分开说。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/motion.md">motion</a></li>
+<li>拖动、松手、打断以及面板停在哪里。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/interaction-motion.md">interaction-motion</a></li>
+<li>倾斜、翻转、深度错觉和三维物体查看。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/3d-effects.md">3d-effects</a></li>
+</ul>
+<h2 id="ui-design--references--section-4">设计需要办事的页面</h2>
+<ul>
+<li>表格、面板、密度与信息架构。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/product-ui.md">product-ui</a></li>
+<li>录入、草稿、检查与提交。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/workflow-ui.md">workflow-ui</a></li>
+<li>排队、运行、等待确认、停止和查看结果。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/ai-console.md">ai-console</a></li>
+<li>比较五组中性色、十六种强调色和十二套组合。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/product-palettes.md">product-palettes</a></li>
+<li>切换深浅模式时哪些颜色承担同样的职责。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/theming.md">theming</a></li>
+<li>从要回答的问题倒推图表。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/dataviz.md">dataviz</a></li>
+<li>把图例、刻度和悬停细节做到一张图上。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/chart-crafting.md">chart-crafting</a></li>
+<li>从产品列表一路走到结算。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/commerce-ui.md">commerce-ui</a></li>
+<li>单个组件的状态和使用范围。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/component-scope.md">component-scope</a></li>
+</ul>
+<h2 id="ui-design--references--section-5">手机与交付检查</h2>
+<ul>
+<li>专用于手机的页面、底部入口和手势。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/h5-mobile.md">h5-mobile</a></li>
+<li>桌面页面缩窄后的溢出、排版和可操作性。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/mobile-floor.md">mobile-floor</a></li>
+<li>发现重复装饰、空泛文字和失效的视觉层级。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/anti-cheap.md">anti-cheap</a></li>
+<li>交付前核对实际操作、阅读和不同尺寸下的表现。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/preflight.md">preflight</a></li>
+</ul>
+<h2 id="ui-design--references--section-6">带着问题看成页案例</h2>
+<p>上游另有品牌、仪表盘、AI 控制台、移动端和 Apple 风格的页面案例。打开源码示例前先写一个要观察的问题。例如，“图表上的某个数值能不能追溯到明细？”或“滑动一半松手之后面板会到哪里？”研究上游作品时可以参照它的构图和操作，自制教材时另选原创图片和案例数据。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/EXAMPLES.md">案例索引</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple/ASSETS.md">示例素材说明</a></p>
+<p><a href="#ui-design--readme">回到界面设计入口</a> · <a href="#sources">来源与许可</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="ui-design--screens">
+<h1 id="ui-design--screens--section">任务页面：怎样让人读得清、点得对、做得完？</h1>
+<p>“有二十条记录和好几个按钮，应该摆在哪？”先说最常做的是哪件事。查原因、填写申请、让 AI 跑任务，都会用到数字和按钮，读者的注意力却落在不同地方。</p>
+<h2 id="ui-design--screens--section-1">工具页有三类常见任务</h2>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>页面优先解决什么</th>
+<th>纸上练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读数据</td>
+<td>表格支持比较，图表回答一个明确问题，异常能打开明细。</td>
+<td>三家门店今日各售 5、8、13 盏灯。用横条比较三店销量，再写出点击某条后的明细。</td>
+</tr>
+<tr>
+<td>办流程</td>
+<td>填哪些字段、哪些可稍后填、能否暂存、提交时如何确认。</td>
+<td>采购员把数量从 3 改成 5，右边草稿总额随之更新；点“确认提交”才生成正式单。</td>
+</tr>
+<tr>
+<td>委托 AI 做事</td>
+<td>看清任务做到哪一步、能否停止、结果在哪。</td>
+<td>导出十张海报，有八张成功、两张失败。点进未完成的两张，应能查看原因并重试。</td>
+</tr>
+</tbody>
+</table>
+<p>对委托任务，上游区分九种运行情况。<strong>排队、准备处理、调用工具、逐步输出、等待用户输入</strong>描述尚未结束时在发生什么；<strong>成功、失败、被停止、部分完成</strong>描述这次运行怎样结束。请分别说出谁在下一步采取行动。例如“等待补充尺寸”时用输入框承接，“部分完成”时列出可下载的八张和可以再试的两张。</p>
+<h2 id="ui-design--screens--section-2">电商的四个相邻页面</h2>
+<table>
+<thead>
+<tr>
+<th>当前问题</th>
+<th>页面名称</th>
+<th>可检查的小任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>哪些款式符合条件？</td>
+<td>商品列表页（PLP）</td>
+<td>按直径筛选后，只看符合条件的灯。</td>
+</tr>
+<tr>
+<td>这款是否买对了？</td>
+<td>商品详情页（PDP）</td>
+<td>换灯罩颜色后，图片、可选规格和库存同步更新。</td>
+</tr>
+<tr>
+<td>我选了哪些？</td>
+<td>购物车（Cart）</td>
+<td>一项数量从 1 改为 2，核对小计与总计。</td>
+</tr>
+<tr>
+<td>要送到哪里，最后支付多少？</td>
+<td>结算（Checkout）</td>
+<td>选择地址后核对运费、到货范围与应付金额。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>给 AI 的一句话</strong></p>
+<blockquote>
+<p>访客按直径筛选，在详情页换灯罩颜色，加进购物车后再决定数量。请保留已选的款式。返回列表时保留筛选条件，提交订单前显示商品合计、运费和最终金额。</p>
+</blockquote>
+<h2 id="ui-design--screens--section-3">手机上六种常见排法</h2>
+<table>
+<thead>
+<tr>
+<th>上游名称</th>
+<th>第一眼辨认的方法</th>
+<th>可用例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应用外壳（App shell）</td>
+<td>在固定的几个栏目之间反复来回</td>
+<td>设备借用页有“可借”“我的借用”“账户”。</td>
+</tr>
+<tr>
+<td>分页展示（Paged deck）</td>
+<td>一屏完成一个动作，再进入下一屏</td>
+<td>活动邀请分为封面、项目选择和报名确认。</td>
+</tr>
+<tr>
+<td>吸附式叙事（Snap narrative）</td>
+<td>滚动停在一段段内容的边界</td>
+<td>年度回顾一次呈现一个月的重要记录。</td>
+</tr>
+<tr>
+<td>商品信息纵向排列（Commerce stack）</td>
+<td>图、选择、价格、购买入口依次展开</td>
+<td>买灯时展开规格面板，关掉后仍看到当前商品。</td>
+</tr>
+<tr>
+<td>长文网站（Longform site）</td>
+<td>读者可以按自己的速度连续向下阅读</td>
+<td>一篇灯具设计过程，图和图注随正文出现。</td>
+</tr>
+<tr>
+<td>单屏氛围展示（Ambient screen）</td>
+<td>整个画面专注一个当下的状态</td>
+<td>写着今日开放时间和现场天气的展厅门口页。</td>
+</tr>
+</tbody>
+</table>
+<p>同一商品从电脑缩到手机后，先检查访客最常用的按钮是否容易按到；如果输入时弹出了键盘，再看“继续”是否仍然有路可达。切换方向、放大文字、收起底部面板，也能发现只看静态截图时漏掉的问题。</p>
+<h2 id="ui-design--screens--section-4">只改一个按钮，也要考虑过程</h2>
+<p>假设读者提交一份借用申请。上游组件资料列出八个观察点；某一状态是否要专门出现，取决于动作是否真的存在。</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>借用申请按钮应怎样回应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始（Default）</td>
+<td>写“提交借用申请”，动词与结果相符。</td>
+</tr>
+<tr>
+<td>指针悬停（Hover）</td>
+<td>鼠标移到按钮上有轻微反馈；触屏用户无需悬停也能看到入口。</td>
+</tr>
+<tr>
+<td>键盘焦点（Focus-visible）</td>
+<td>用 Tab 键移到按钮，轮廓立即可见。</td>
+</tr>
+<tr>
+<td>按下（Active）</td>
+<td>指针按下当刻有反馈，让人知道已按到。</td>
+</tr>
+<tr>
+<td>禁用（Disabled）</td>
+<td>所需日期未选，按钮暂时不可提交，旁边解释还缺哪项。</td>
+</tr>
+<tr>
+<td>处理中（Loading）</td>
+<td>发出请求后显示正在提交，重复点击不会产生第二份申请。</td>
+</tr>
+<tr>
+<td>错误（Error）</td>
+<td>提交失败时保留填写的内容，告诉访客接下来可怎样重试。</td>
+</tr>
+<tr>
+<td>成功（Success）</td>
+<td>显示申请编号，并能在“我的借用”中找到同一条记录。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>试一试。</strong> 先把鼠标放远，只用键盘完成一次申请。再把“提交成功”和“暂时断网”分别写在两张纸上，请另一人随机抽一张。看你的界面说明能不能告诉他接下来还能做什么。</p>
+<p><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/product-ui.md">阅读型页面</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/workflow-ui.md">操作流程</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/ai-console.md">AI 控制台</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/commerce-ui.md">电商路径</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/h5-mobile.md">手机排法</a> · <a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/references/component-scope.md">组件状态</a> · <a href="#ui-design--readme">返回界面设计入口</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="workbenches--readme">
+<h1 id="workbenches--readme--section">工作台：打开之后，今天能做什么？</h1>
+<p>“我想做个售后后台。”可以先问一句：“客服早上坐下来，最急着处理哪一张单？”如果答案是“昨天还没人回的报修”，首页就有了主角。**工作台（Workbench）**把某个人经常做的事集中到一个地方。它的页面层级、数字和按钮都可以从这句话往回推。</p>
+<table>
+<thead>
+<tr>
+<th>想解决的问题</th>
+<th>去哪里看</th>
+<th>动手成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这个网站围绕一件什么事运转？</td>
+<td><a href="#workbenches--structures">工作台的 11 种结构</a></td>
+<td>选出第一屏要回答的问题。</td>
+</tr>
+<tr>
+<td>我只想到一个行业，能举些例子吗？</td>
+<td><a href="#workbenches--scenarios">12 个个人场景和 16 个业务场景</a></td>
+<td>说出一项操作、一个对象和一条数据来源。</td>
+</tr>
+<tr>
+<td>怎样把想法写成 AI 能照做的说明？</td>
+<td><a href="#workbenches--brief">一起写一份工单台规格</a></td>
+<td>拿到含空状态、角色和检查步骤的需求草案。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="workbenches--readme--section-1">同一句话，两张不同的首页</h2>
+<p>假设你说“帮维修团队做个管理系统”。如果团队主要想查设备，就从设备目录开始：输入编号，打开档案，看保养记录。如果值班人员主要要派工，就从工单队列开始：先看到待派的单，打开详情，选维修员，确认派发。同一家公司，同样的数据，<strong>决定第一屏的是访客最常做的动作</strong>。</p>
+<p><strong>试一试。</strong> 拿纸写下你想做的网站名称，把“管理”“智能”“平台”先用手挡住。填上三个空：“每天由____打开，主要找____，找到后会____。”仍然填不出来，就回忆这个人最近一次用表格、纸条或聊天记录完成这件事的过程。</p>
+<table>
+<thead>
+<tr>
+<th>上游方法涉及的五件事</th>
+<th>用日常话说出来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使用者和对象</td>
+<td>是谁的工作台？一条记录代表一件什么事？</td>
+</tr>
+<tr>
+<td>打开时看到什么</td>
+<td>今天有哪件新情况值得点进去？</td>
+</tr>
+<tr>
+<td>数据依据</td>
+<td>那句话里每个数从哪里来？谁会更新？</td>
+</tr>
+<tr>
+<td>模块</td>
+<td>要录入、处理、回看，分别从哪里进去？</td>
+</tr>
+<tr>
+<td>可能的收入来源</td>
+<td>如果准备收费，哪项持续服务值得付费？内部工具可以先写“无”。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>给 AI 的一句话</strong></p>
+<blockquote>
+<p>帮我先画一个维修工单台的文字草图。值班员每天先处理待派工单。请写出第一屏的顺序、点进一张单会看到什么、确认派工后谁能看到变化，以及刚启用还没有工单时显示什么。</p>
+</blockquote>
+<p>这些内容改编自西瓜同学的 finesse-brief v0.5.0，版本 <code>d1f45618</code>。本组完整列出该版的结构分类、个人起始场景和业务类别，例题和说明为本项目重新编写。<a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/SKILL.md">技能原文</a> · <a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/grammar.md">上游的工作台组成</a> · <a href="#sources">来源与许可</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="workbenches--brief">
+<h1 id="workbenches--brief--section">跟着写一份可检查的工作台规格</h1>
+<p>“我已经知道要做售后工单台，怎么让 AI 画出可以办事的页面？”**规格说明（Spec）**用文字约定使用者、数据、页面和动作。下面用虚构的共享工坊做一次完整练习，全部数量均为演示值。</p>
+<h2 id="workbenches--brief--section-1">一、先写打开时有用的那句话</h2>
+<blockquote>
+<p>值班员早班打开页面，先看到“还有 3 张工单待派，最早的一张来自昨天”。点“查看待派”后，只列出这 3 张。</p>
+</blockquote>
+<p>把“3”和“昨天”圈出来。谁写入了计算它们所需的数据？上游将来源分为<strong>人手填写、系统自动写入、外部系统传入、从已有记录计算</strong>四种。同一条记录可以同时包含不同来源的字段。</p>
+<table>
+<thead>
+<tr>
+<th>首屏需要什么</th>
+<th>谁提供</th>
+<th>数据不齐时怎样显示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工单内容、联系人</td>
+<td>报修人提交表单</td>
+<td>表单内提示补齐需要的信息。</td>
+</tr>
+<tr>
+<td>创建时间</td>
+<td>系统在提交成功时写入</td>
+<td>旧记录缺时间时标注“时间待补”，仍可打开。</td>
+</tr>
+<tr>
+<td>处理状态、指派对象</td>
+<td>值班员确认派单，系统记录这次动作</td>
+<td>刚创建为“待派”，负责人显示“尚未指派”。</td>
+</tr>
+<tr>
+<td>设备编号</td>
+<td>工坊设备目录提供；也可由报修人选已有设备</td>
+<td>目录未接通时允许记录故障描述，设备一栏注明待关联。</td>
+</tr>
+<tr>
+<td>待派数与最早时间</td>
+<td>统计待派记录，再取最早的有效时间</td>
+<td>第一次启用显示“还没有工单，登记第一张”；已有历史但全部派完则显示“待派已清空”。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="workbenches--brief--section-2">二、把要办的事排进页面</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>页面</th>
+<th>读者可以在纸上演的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一级入口（L1）</td>
+<td>早班工作台</td>
+<td>看待派数量，点“查看待派”。</td>
+</tr>
+<tr>
+<td>二级列表（L2）</td>
+<td>待派工单队列</td>
+<td>按创建时间排列，点一行进入详情。</td>
+</tr>
+<tr>
+<td>三级详情（L3）</td>
+<td>工单与指派记录</td>
+<td>选维修员并确认。返回列表，刚才的工单已移出待派。</td>
+</tr>
+</tbody>
+</table>
+<p>上游把模块按用途分成六类。在这项练习里，“今日待派”是<strong>今日任务（Today）</strong>，“登记工单”是<strong>录入（Record）</strong>，“每周处理情况”是<strong>回顾（Review）</strong>。其余三类可按实际需要出现：**工具（Tool）**可估算所需工时，**知识（Knowledge）**可查维修指南，**外部入口（Outward）**可打开已有的备件采购系统。同班值班员要连续处理多张单，清晰的返回路径比再加一张总览图更有用。</p>
+<h2 id="workbenches--brief--section-3">三、把角色和关联写清楚</h2>
+<p>一条工单可以关联一台设备和一名维修员，可以有多条处理记录。值班员能指派新单；维修员能补充自己所接工单的处理结果。把“能看到什么”“能改什么”分别写下。用“尚未指派”和“已经指派”两个例子，走一遍不同角色的界面。</p>
+<p><strong>第一次打开的检查。</strong> 准备一张空白纸，当作空数据库。只按页面提供的入口操作，看能否登记第一张单。再试一次外部设备目录暂时不可用时的路径。这样能分辨页面需要改文案，还是缺少供它工作的数据。</p>
+<h2 id="workbenches--brief--ai">四、写给 AI，再检查它画出来的东西</h2>
+<blockquote>
+<p>为共享工坊设计一个售后工单台。值班员从早班总览进入待派队列，点进一张单，选维修员并确认。派单后返回原筛选列表，同时更新总数。请列出每屏字段和来源，分别画出首次启用、所有单都已派完、派单失败三个状态。维修员打开同一张单时，给出写处理记录的入口。第一版先覆盖登记、派单和处理记录。</p>
+</blockquote>
+<p><strong>验收练习。</strong> 新建两张工单，指派第一张。返回后应只剩一张待派；再回到第一张，应能说出是谁在何时接单。模拟保存失败，应能看见仍待确认的修改，并有一个可重试的入口。</p>
+<h2 id="workbenches--brief--section-4">九份上游参考资料</h2>
+<table>
+<thead>
+<tr>
+<th>想进一步研究</th>
+<th>参考资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>和需求提出者聊哪些实际经历</td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/discovery.md">需求发现</a></td>
+</tr>
+<tr>
+<td>怎样组合页面的主要部分</td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/grammar.md">工作台组成与频道</a></td>
+</tr>
+<tr>
+<td>怎样根据任务选择结构</td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/workbench-types.md">结构分类</a></td>
+</tr>
+<tr>
+<td>个人场景怎么起步</td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/starters.md">个人模板</a></td>
+</tr>
+<tr>
+<td>怎样为首页的每一句话找到数据</td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/hook-engineering.md">数据依据与空状态</a></td>
+</tr>
+<tr>
+<td>多人操作的角色、模块和记录</td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/system-domain.md">业务系统</a></td>
+</tr>
+<tr>
+<td>第二次打开的价值、空后台等问题</td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/day-two.md">使用中断原因与检查</a></td>
+</tr>
+<tr>
+<td>需要收费时怎样评估它和任务的关系</td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/monetization.md">商业化选项</a></td>
+</tr>
+<tr>
+<td>把完整规格交给设计人员或 AI</td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/handoff.md">规格结构与交接</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="#workbenches--readme">返回工作台入口</a> · <a href="#sources">来源与许可</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="workbenches--scenarios">
+<h1 id="workbenches--scenarios--section">场景索引：从“想做个什么”到第一项任务</h1>
+<p>“我想做一个给自己用的小工具，应该先画哪一屏？”读下面一行，试着把例子里的对象换成你熟悉的东西。上游提供了 12 个个人起点、16 个业务类别；下面的首屏和操作是用这些类别编写的练习。</p>
+<h2 id="workbenches--scenarios--section-1">个人使用的 12 个起点</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>先给用户看什么</th>
+<th>一个能让页面发生变化的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经期记录</td>
+<td>本人已记录的日期</td>
+<td>在日历点选开始日期，核对列表是否新增该条记录。</td>
+</tr>
+<tr>
+<td>健身记录</td>
+<td>上一次相同训练的项目与组数</td>
+<td>完成一组后勾选，稍后回看记录。</td>
+</tr>
+<tr>
+<td>睡眠记录</td>
+<td>最近一次填写的入睡和起床时间</td>
+<td>补填一晚，让周视图出现一个新点。</td>
+</tr>
+<tr>
+<td>考试准备</td>
+<td>距考试的天数与今天要复习的题</td>
+<td>完成一道错题，回到待复习清单。</td>
+</tr>
+<tr>
+<td>英语学习</td>
+<td>今日待复习的词</td>
+<td>标记“还不熟”，回看哪些词被留下。</td>
+</tr>
+<tr>
+<td>宠物照料</td>
+<td>按宠物名字区分的近期事项</td>
+<td>给其中一只新增体重，核对另一只的档案。</td>
+</tr>
+<tr>
+<td>婴幼儿照料</td>
+<td>家庭已录入的照料记录</td>
+<td>添加一条喂养记录，其他照料人能读到时间。</td>
+</tr>
+<tr>
+<td>陪学</td>
+<td>孩子愿意分享的本周作品</td>
+<td>由孩子选择把一幅画放进周回顾。</td>
+</tr>
+<tr>
+<td>家庭饮食</td>
+<td>今天的菜单与已有食材</td>
+<td>选定一道菜，把缺少的食材加入购物清单。</td>
+</tr>
+<tr>
+<td>财经阅读</td>
+<td>自己关注的主题及带来源的报道</td>
+<td>调整关注项，比较信息流里出现了什么。</td>
+</tr>
+<tr>
+<td>小店经营</td>
+<td>当天的收入与剩余商品</td>
+<td>收摊时记一笔收入，回到当天汇总。</td>
+</tr>
+<tr>
+<td>独居生活</td>
+<td>自己留下的近期小事</td>
+<td>写下一件事，月底再从时间线找回来。</td>
+</tr>
+</tbody>
+</table>
+<p>涉及身体情况的例题用来练习组织本人记录及展示来源。示例中的空白代表尚未录入，不能凭空补成一次观测。</p>
+<h2 id="workbenches--scenarios--section-2">多人业务的 16 个场景</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>一条记录通常代表什么</th>
+<th>让读者在纸上试的路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户关系管理（CRM）</td>
+<td>一条商机或一个客户</td>
+<td>找到停滞商机 → 查上次沟通 → 登记下一步。</td>
+</tr>
+<tr>
+<td>AI 任务控制台</td>
+<td>一个助手或一次运行</td>
+<td>找出失败任务 → 查看中断步骤 → 重试。</td>
+</tr>
+<tr>
+<td>数据看板（BI）</td>
+<td>一项指标</td>
+<td>找出异常值 → 展开组成 → 返回总览。</td>
+</tr>
+<tr>
+<td>智慧工厂</td>
+<td>一台设备或一条产线</td>
+<td>点设备告警 → 查看时段与编号 → 建维修单。</td>
+</tr>
+<tr>
+<td>进销存（ERP）</td>
+<td>一张单或一种货品</td>
+<td>查低库存 → 查在途数量 → 生成补货草稿。</td>
+</tr>
+<tr>
+<td>电商后台</td>
+<td>一张订单</td>
+<td>找待发订单 → 核对数量 → 登记发货。</td>
+</tr>
+<tr>
+<td>项目管理</td>
+<td>一项任务</td>
+<td>打开分给我的任务 → 提交结果 → 等待复核。</td>
+</tr>
+<tr>
+<td>内容创作</td>
+<td>一篇内容</td>
+<td>选草稿 → 校对 → 排期。</td>
+</tr>
+<tr>
+<td>知识库、素材库</td>
+<td>一份文档或素材</td>
+<td>搜关键词 → 看更新时间 → 收藏版本。</td>
+</tr>
+<tr>
+<td>运营后台</td>
+<td>一场活动或一组用户</td>
+<td>选活动 → 对比报名人数 → 找漏填记录。</td>
+</tr>
+<tr>
+<td>教务</td>
+<td>一名学员或一门课</td>
+<td>打开课程 → 找待批作业 → 填反馈。</td>
+</tr>
+<tr>
+<td>诊所事务</td>
+<td>一份就诊记录或一名患者</td>
+<td>找预约 → 查看已登记状态 → 登记到场。</td>
+</tr>
+<tr>
+<td>持仓记录</td>
+<td>一笔持仓或一个标的</td>
+<td>查看选定时点 → 找数据来源 → 对照历史记录。</td>
+</tr>
+<tr>
+<td>客服工单</td>
+<td>一张工单</td>
+<td>选待派单 → 指定维修员 → 查看处理记录。</td>
+</tr>
+<tr>
+<td>招聘</td>
+<td>一名候选人</td>
+<td>找待安排面试者 → 选择时间 → 更新进度。</td>
+</tr>
+<tr>
+<td>办公审批</td>
+<td>一张申请单</td>
+<td>打开待审单 → 核对附件 → 提交决定。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>试一试。</strong> 从表中选一个场景，画三个小框。分别写下“刚打开”“点中一项”“处理完成”。请同事把三个框按实际工作顺序摆放；如果他要补第四个框，记下那一步以及谁会执行。</p>
+<p><a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/starters.md">个人起点原文</a> · <a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/system-domain.md">业务场景对应表</a> · <a href="#workbenches--brief">下一篇：从场景写成规格</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="workbenches--structures">
+<h1 id="workbenches--structures--section">11 种工作台结构：从第一眼要回答的问题选</h1>
+<p>“能不能给我举个跟我这件事很像的工作台？”先读表里的第一列，再看例子。名称后面的英文是上游用于区分结构的词。它们可组合使用，第一屏通常先服务于最常做的任务。</p>
+<table>
+<thead>
+<tr>
+<th>打开时想知道</th>
+<th>结构</th>
+<th>原创例子与操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>距离下一个固定节点还有多久？</td>
+<td>周期（Cycle）</td>
+<td>展前倒计时。改开展日期，检查布展提醒是否跟着移动。</td>
+</tr>
+<tr>
+<td>这些天积累了多少，和之前相比怎样？</td>
+<td>台账（Ledger）</td>
+<td>义卖流水。新增一笔收入，再到周报里查看汇总。</td>
+</tr>
+<tr>
+<td>此刻到底是什么状态？</td>
+<td>当前状态（State）</td>
+<td>排练室门口的占用牌。点“借用”，状态从空闲变成使用中。</td>
+</tr>
+<tr>
+<td>今天该按什么顺序完成？</td>
+<td>步骤清单（Runbook）</td>
+<td>开馆准备。完成“打开照明”，下一项变成“检查展签”。</td>
+</tr>
+<tr>
+<td>我照料的对象今天发生了什么？</td>
+<td>照料（Care）</td>
+<td>社区花坛。选一株植物，查看上次浇水时间，填写今天的观察。</td>
+</tr>
+<tr>
+<td>有哪些与我有关的新消息？</td>
+<td>信息流（Feed）</td>
+<td>只关注周末的社区活动。取消某个主题后，比较新出现的内容。</td>
+</tr>
+<tr>
+<td>卖掉、采购、归还会怎样改变余额？</td>
+<td>经营（Operation）</td>
+<td>手作摊库存。售出两件后，核对库存数量和当日流水。</td>
+</tr>
+<tr>
+<td>哪些事情正在往下一阶段走？</td>
+<td>流程（Pipeline）</td>
+<td>维修单从待派到处理中，再到已完成。每次移动都能看到负责人与时间。</td>
+</tr>
+<tr>
+<td>我怎样找到某个具体对象？</td>
+<td>名录（Registry）</td>
+<td>乐器借用目录。按编号找到一把吉他，再打开借还记录。</td>
+</tr>
+<tr>
+<td>正在运行什么，我能干预哪一步？</td>
+<td>控制台（Console）</td>
+<td>海报导出任务。找到正在运行的一批，停止它，查看已完成的张数。</td>
+</tr>
+<tr>
+<td>什么数据异常，问题在哪里？</td>
+<td>监控（Monitor）</td>
+<td>场馆用电。点开异常时间段，看哪一层出现了变化。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="workbenches--structures--section-1">对照练习：同样是一批摄影器材</h2>
+<ul>
+<li><strong>管理员盘点。</strong> 给他编号搜索、分类和借用状态。先做名录。</li>
+<li><strong>社团负责人催归还。</strong> 给他按“已借出、将到期、已逾期”组织的待办。这里有随时间变化的状态，借还处理也有先后步骤。</li>
+<li><strong>两人共用。</strong> 在一条逾期记录上加“查看器材档案”，从处理任务通向名录。列出第一位用户要先点哪里，另一位用户从哪里切换。</li>
+</ul>
+<p><strong>给 AI 的一句话</strong></p>
+<blockquote>
+<p>同一套器材数据给两类人用。管理员优先搜编号，负责人优先处理逾期归还。请各写一张首页草图，标出两人从哪里进入同一份器材档案。</p>
+</blockquote>
+<p>这 11 种结构取自在该版本中归纳工作台的方式。做介绍型网站时，可以直接从访客要读什么、下一步去哪里入手。<a href="https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/skills/finesse-brief/references/workbench-types.md">上游结构对照</a> · <a href="#workbenches--scenarios">下一篇：场景索引</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="motion--readme">
+<h1 id="motion--readme--section">把网页里的变化讲成一段动效</h1>
+<p>“我知道要点哪里，也知道最后要看到什么，可是中间那一下怎么跟 AI 说？”先把动作停成三幅画面。假设你在做一间虚构的“山岚印务”工作室的网站，封面是一本合上的样册。第一幅是封面和“翻开样册”；第二幅是封面转到一半，能同时看见封面和内页；第三幅是内页朝前，纸张名称清晰可读。把这三句话连起来，AI 就能知道要动哪个东西、往哪边动、最后给谁让位置。</p>
+<h2 id="motion--readme--section-1">按你想解决的问题读</h2>
+<table>
+<thead>
+<tr>
+<th>我想问</th>
+<th>可以从这里开始</th>
+<th>读完可以试什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一堆照片能怎么动？主题颜色可以怎么切？</td>
+<td><a href="#motion--engines">四种主效果</a></td>
+<td>为同一套样册选一个主效果，指出画面在哪一刻最值得停下。</td>
+</tr>
+<tr>
+<td>我见过这个效果，叫不出名字</td>
+<td><a href="#motion--vocabulary">32 项可查的动效技法</a></td>
+<td>对照“眼睛看到什么”，找到中文和英文名字，写出自己的要求。</td>
+</tr>
+<tr>
+<td>怎样安排速度、出场顺序、字幕和声音？</td>
+<td><a href="#motion--storyboard">拆一条片，写一份分镜</a></td>
+<td>把“从纸样缩略图到成品”拆成六秒，分别用静音和有声方式检查。</td>
+</tr>
+<tr>
+<td>怎么请 AI 只改节奏？如何知道片子做对了？</td>
+<td><a href="#motion--review">修改、交付与验片</a></td>
+<td>给同一条片提一次局部修改，检查实际导出的开头、中段和结尾。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="motion--readme--section-2">先分清谁控制时间</h2>
+<p><strong>做一段播放给人看的视频。</strong> 观众按播放，画面按照预先排好的时间变化。你可以要求“第一秒看封面，第二秒揭开内页，最后停在纸张名称”。Frame Smith 里的方法主要用于这种宣传片和短视频。</p>
+<p><strong>做网页上能操作的动效。</strong> 访客可能停在半途、连点两次或用键盘操作。可以把同一场景写成：“封面在点击『翻开』后才转动。内页出现后，键盘能选到『下一页』。用户选择减少动态效果时，直接显示内页。”用实际页面检查击键后的焦点位置和重复操作；用视频则能说明你期待的运动路径。</p>
+<h2 id="motion--readme--section-3">来源</h2>
+<p>根据西瓜同学的 Frame Smith v0.1.0 改写，2026 年 12 月 8 日核对。引擎名和技法分类对应上游的六组效果菜单。样册练习、需求句和验收题是本课程示例。<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/SKILL.md">固定版本技能说明</a> · <a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/effects-menu.md">上游效果菜单</a> · <a href="#sources">来源与许可</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="motion--engines">
+<h1 id="motion--engines--section">给同一套照片选四种不同的主效果</h1>
+<p>现在手里有六张纸样照片。你想让访客记住的是每张封面的设计、日夜主题的差别、纸张的分类，还是整套样册的规模？Frame Smith 把支撑整条片子的主要运动称作“效果引擎”（effect engine）。先定观众要看明白的事，再选运动。下面都用同一份虚构的纸样资料。</p>
+<h2 id="motion--engines--section-1">1. 像转动一个盒子那样看不同封面</h2>
+<p><strong>海报立方体翻滚（Poster-cube tumble）。</strong> 把六张图分别贴在立方体的六个面上，盒子从远处靠近，转动时不同封面依次来到前方。透视（perspective）让远处的棱边看起来更短；六个面在空间中共用同一个中心，所以转到一半时侧面仍能对得上。</p>
+<table>
+<thead>
+<tr>
+<th>看哪一刻</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一张封面朝前</td>
+<td>先看清封面上写了什么，确定正面是哪一个。</td>
+</tr>
+<tr>
+<td>转到一半</td>
+<td>侧面渐渐变宽；前后两张图依旧像贴在同一个物体上。</td>
+</tr>
+<tr>
+<td>转到下一面</td>
+<td>旋转减速直至停住，大字与照片都可阅读。想保留轻微悬浮感时，把它安排在停稳之后。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>可以对 AI 说</strong>：“用六张纸样封面组成一个立方体。让观众先看清蓝色封面，再向左翻到米白色封面。米白色一面转正后停住，底下再出现纸张名称。”</p>
+<p><strong>容易混淆。</strong> 如果你只想看一张纸样的正反面，单张卡片翻面就够了。需要通过多面共用一条棱来认出同一物体时，才值得使用立方体。</p>
+<h2 id="motion--engines--section-2">2. 让同一个图案在白天和夜晚之间切换</h2>
+<p><strong>胶囊主题翻转（Capsule theme-flip）。</strong> 小圆角长条从一个位置扩张，形状覆盖到哪里，那里就显出另一套配色。这个形状相当于遮罩（mask），像一扇不断扩大的窗。资料卡和参数可以先退出，给中央变化留出空间。转完后，另一主题中的标题和按钮也要清楚。</p>
+<p><strong>画三格。</strong> 第一格里是浅米色纸面和深色标题；第二格是中央一小片深色纸面，圈外仍然亮着；第三格深色区域铺满画面，标题换成清楚的浅色。比较第二格和整张图同时变暗的画面，两种切换的区别就出来了。</p>
+<p><strong>可以对 AI 说</strong>：“点『夜间看样』，从按钮中心展开一块圆角遮罩。它经过的纸面变深，遮罩里面的标题同步变浅。遮罩铺满后，保留同一张纸样和刚才的阅读位置。”</p>
+<p><strong>怎么验。</strong> 看运动中间那一刻，标题不能出现深色字落在深色纸面上读不清的阶段。对于真正的网页，还要单独验证主题按钮的可操作性。</p>
+<h2 id="motion--engines--section-3">3. 让一张样册报告里的数字有阅读顺序</h2>
+<p><strong>建筑数据脉冲（Architecture data-pulse）。</strong> 上游用于建筑摄影与材料统计。卡片先给对象，再用条形、连线、计数和环图逐步解释它。各层都有进场、停留和退场三个阶段。将强度随时间画出来，中间有一段平顶，这种变化常称“梯形包络”（trapezoid envelope）。</p>
+<p><strong>换成纸样报告。</strong> 先出现一张样册，随后是“棉纸、竹纸、混合纤维”三种材质。选一组明确标记为示例的数据，例如总共 20 张，其中 8 张棉纸。数值从 0 数到 8，环形描边停在 40%，再擦出棉纸的近景。看两处最终读数是否一致；统计展示要让观众有时间读完最终值。</p>
+<p><strong>可以对 AI 说</strong>：“这段只讲棉纸占比。先写『20 张纸样』，再让数字稳定在『8 张棉纸』，最后把环图画到 40%。数字和环都停稳后再切到纸面纹理。”</p>
+<p><strong>怎么验。</strong> 暂停在任一阶段，图例、单位和当前数字的意义都能说清。网页一旦显示真实业务数据，装饰用的数值抖动会使读者误判读数，示例应使用真实更新或稳定终值。</p>
+<h2 id="motion--engines--section-4">4. 一眼看出相册里有许多独立的作品</h2>
+<p><strong>粒子展开相册（Particle-burst album）。</strong> 图片沿着立体圆环经过镜头，再聚成一摞；这一摞弹开后，每张图片归到网格（matrix）的一个位置。卡片跟随各自的轨迹移动，可以在经过时翻面，最后聚成细长的胶片条。景深帮助区分前后两排。</p>
+<p><strong>画四格。</strong> ① 六张纸样绕一圈，前面的可辨认。② 同六张纸样收成一叠。③ 从叠放点散开，组成两行三列。④ 聚成一行缩略图，旁边出现“纸张样册”。让另一个人找一找，开头的蓝色纸样最后去了哪里。找不到时，先简化同时发生的翻面和模糊。</p>
+<p><strong>可以对 AI 说</strong>：“同六张照片从圆环收成一叠，再分别飞到两行三列的六个位置。每次重播，蓝色纸样都落在左上。网格停稳，给观众留出比较时间。”</p>
+<p><strong>怎么验。</strong> 连续播放两次，查看同一张照片能否被追踪到同一格。阅读型网页还应给每张照片直接打开大图的入口；整段宣传片的节奏可以独立安排。</p>
+<p>四种引擎的原始配方分别给出了立方体的分段位姿、胶囊遮罩、数据层交接、环形相册到矩阵的过渡。<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/effect-catalog.md">引擎原文</a> · <a href="#motion--readme">回到动效目录</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="motion--review">
+<h1 id="motion--review--ai">带着成品回来，怎样指给 AI 看</h1>
+<p>“翻页的意思是对的，但字还没读完就换镜头了。”这句已经能指导修改：先调整显示时间，保留纸张和翻页动作。拿片子的起始帧、中间帧、结束帧各看一眼，接着连续播放一遍。“停下来看到什么”和“连续看起来怎样”回答的是两个问题。</p>
+<h2 id="motion--review--section">从看到的问题找到改动</h2>
+<table>
+<thead>
+<tr>
+<th>看到或听到的现象</th>
+<th>提给 AI 的修改</th>
+<th>怎么复查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图、标题和说明一起往上飘，眼睛不知道跟谁。</td>
+<td>“封面先翻开，停住之后才出现纸名和编号；把正文两行一起呈现。”</td>
+<td>遮住声音，仍然能说出先看封面再看编号。</td>
+</tr>
+<tr>
+<td>盒子停下时像突然撞墙。</td>
+<td>“在靠近目标角度时逐渐减速。允许轻轻超过目标再回到正面。”这里说的减速过程是缓动（easing），短暂越过目标叫过冲（overshoot）。</td>
+<td>用半速播放，检查末尾是否自然落到能读字的正面。</td>
+</tr>
+<tr>
+<td>前一张图消失得很突兀。</td>
+<td>“沿着叠起的纸边把上一张收回，下一张从那条边接上。”</td>
+<td>在交接点暂停，仍能认出两张图的关系。</td>
+</tr>
+<tr>
+<td>结尾停在半空，拿来做封面读不出型号。</td>
+<td>“让最后一次翻页做完再停，封面取纸名完全显示的一帧。”</td>
+<td>对照封面和实际视频结尾，两处都能独立表达意思。</td>
+</tr>
+<tr>
+<td>手机里小字被按钮压住。</td>
+<td>“把纸名从右下移到主体附近，留出平台按钮的位置，长字幕按句切换。”</td>
+<td>在准备发布的播放器里预览，确认纸名、编号和字幕完整。</td>
+</tr>
+<tr>
+<td>有翻纸声，封面却还没动。</td>
+<td>“用同一个翻页开始时间作为画面和轻掠声的起点。”</td>
+<td>记录动作开始的那一帧，再检查声音的起音。</td>
+</tr>
+<tr>
+<td>一段旁白听不清。</td>
+<td>“说纸名时压低配乐，说完再恢复，保留翻页声但让它比人声轻。”这个过程叫配乐闪避（ducking）。</td>
+<td>开扬声器正常听一遍，能听清每个编号，再静音检查字幕。</td>
+</tr>
+<tr>
+<td>循环播放时，纸样突然跳回去。</td>
+<td>“将最后的位置、大小和朝向对回第一帧，连播两遍检查接缝。”</td>
+<td>连看两轮；如果这是一条有结尾的介绍片，也可选择只播放一次。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一次对照只改一个变量。</strong> 把同一段导出成两份，保留镜头、内容、配乐。A 版用原来的停留，B 版只给型号多一秒。交给还没看过的人，问他记住哪个型号，以及在哪一版看清了。这个测试检验观看结果，比规定所有文字必须停几秒更有意义。</p>
+<h2 id="motion--review--section-1">已安装技能时，可以怎样说</h2>
+<p>下列词是 Frame Smith v0.1.0 在 AI 对话中约定的任务名称。可以把自然语言放在后面，例如“beats，给样纸编号多一秒，其他镜头按原顺序”。真正制作视频还需要能预览和导出的运行环境。<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/SKILL.md">技能指令原文</a></p>
+<table>
+<thead>
+<tr>
+<th>你想做的事</th>
+<th>对应任务</th>
+<th>本课示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新做一条片，或检查制作条件</td>
+<td><code>craft</code>、<code>env</code></td>
+<td>给六张自有纸样图写拍表；先确认当前项目可用的视频制作环境。</td>
+</tr>
+<tr>
+<td>改主动作、改节拍、改出入场、改声音</td>
+<td><code>engine</code>、<code>beats</code>、<code>reveals</code>、<code>sound</code></td>
+<td>分别表示换成立方体、延长读字、调整标题的出现次序、移动翻纸声。</td>
+</tr>
+<tr>
+<td>现有片子提质或调速度</td>
+<td><code>restage</code>、<code>slower</code>、<code>faster</code></td>
+<td>保留原镜头安排；降低开场切换速度，或压缩两次翻页之间的空等。</td>
+</tr>
+<tr>
+<td>改画幅或检查成品</td>
+<td><code>register</code>、<code>audit</code></td>
+<td>从横屏改成竖屏时重排图和字；让 AI 列出可见缺陷和出现时间。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="motion--review--section-2">制作交付时还要看什么</h2>
+<p><strong>环境和交付物。</strong> 上游配合 HyperFrame 或 Remotion 制作视频，也说明了如何识别已有的 Remotion 工程。Remotion 是按时间绘制每一幅画面、再生成视频的一种工具。技能约定分别交付主合成、封面定格和总帧数，登记实际宽、高、帧率和时长。只看到预览工具里多了一个片名，还不能确认视频正确。打开实际预览或导出，检查中途确实翻了页，最后能读到纸名。<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/environment.md">环境说明</a> · <a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/registration.md">登记与预览</a></p>
+<p><strong>素材、配音和多设备。</strong> 记下每张图片、字体和音频的来源。将横屏图片放到竖屏时，检查裁切有没有挡住纸边上的编号。只有音效表达“完成”的场景，需要补上可见反馈；网页读者选择减少动态效果时，也应有直接展示终态的方式。<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/assets.md">素材说明</a> · <a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/sound-design.md">声音分层和同步</a></p>
+<p><strong>分层诊断。</strong> 上游评分把主效果、节奏、出入场和声音分开，并检查它们的配合。可以先写一句“观众哪里没看懂”，再回到对应一层。例如一排字只显示半秒，更换配乐解决不了读字时间。工程检查还包括分辨率、遮挡、资源加载、能否预览出运动；这些都满足后，仍可请新读者说说他注意到的第一件事。<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/showcraft.md">审片方法</a> · <a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/anti-cheap-motion.md">常见问题</a> · <a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/preflight.md">交付检查</a></p>
+<h2 id="motion--review--section-3">想追溯某种方法的原文</h2>
+<p>阅读效果名字可查<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/effects-menu.md">原始菜单</a>，动效引擎有<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/effect-catalog.md">四套配方</a>，上游还提供<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/examples/EXAMPLES.md">四个成品参考及说明</a>。涉及速度和节拍可查<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/motion-floor.md">通用制作约定</a>与<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/beat-structure.md">节拍表</a>，涉及文字和卡片出现的先后可查<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/reveals.md">入场与退场</a>。想看一份具体合成如何组织，可以阅读上游提供的<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/templates/PosterCubeTumble.tsx">海报立方体模板</a>。</p>
+<p><a href="#motion--readme">回到动效目录</a> · <a href="#sources">来源与许可</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="motion--storyboard">
+<h1 id="motion--storyboard--section">把一次“翻开样册”写成六秒分镜</h1>
+<p>“我想做一小段视频，别人看完就知道点击封面能看见什么。”先把起点和终点写下来。起点是合上的纸样册，终点是打开的内页和型号。中间每一小段时间只安排一个值得注意的变化。这段时间叫一个<strong>节拍（beat）</strong>；列出节拍和画面的表叫<strong>分镜表（storyboard）</strong>。</p>
+<h2 id="motion--storyboard--section-1">先选观看条件</h2>
+<p>Frame Smith 提供两种制作路线。横屏展示片（cinematic）常把主物体放在开头，让一个连续运动发展到高潮，最后留在能当封面的画面。上游示例使用 1920×1080、每秒 30 帧，常见时长为 12–24 秒。**帧（frame）**是一幅静止画面，每秒 30 帧时，半秒包含 15 幅画面。</p>
+<p>竖屏短视频（short）优先考虑观众在手机上第一眼看到什么，使用 1080×1920 画幅，可按口播拆字幕。上游建议约在最初 1.5 秒给出观看理由。平台的头像、操作按钮与底部信息会压在画面上，放字幕时要给这些覆盖层留出<strong>安全区域（safe area）</strong>。实际遮挡位置随平台、设备和界面变化，应以目标播放器的预览为准。这些尺寸、节拍和时长都是该技能的制作约定。<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/SKILL.md">上游制作说明</a> · <a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/motion-floor.md">画幅、节奏与安全区域</a></p>
+<h2 id="motion--storyboard--section-2">看一个上游拍表示例</h2>
+<p>胶囊主题翻转样片长 18 秒。开场展示亮色主视觉，约 3.9 秒后把位置让给卡片，6.9 秒起进入规格表，9 秒左右让主视觉回到中央，9.8 秒开始由中央形状扩张完成主题切换，11.4 秒后转入暗色收尾。13 秒附近定格能看到切换完成的样子。尺度和时间对应这条具体样片。<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/beat-structure.md">原始拍表</a></p>
+<p><strong>读拍表的办法。</strong> 把“9.8 秒到 11.4 秒”圈起来，问“这一段观众需要看明白什么”。如果答案是“亮色怎样变成暗色”，那么另一条长说明、滚动数字或新按钮都可以晚一点出现。</p>
+<h2 id="motion--storyboard--section-3">动手写自己的六秒片</h2>
+<p>本课改讲小册子的用途。按每秒 30 帧算，下表的六秒从第 0 帧开始，到第 179 帧结束。左列用秒写给人看，帧号帮助制作时让声音、字幕和落点对齐。</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>观众该看哪儿</th>
+<th>画面、文字和声音怎样配合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–1 秒</td>
+<td>封面右下的翻页角</td>
+<td>合上的样册居中，封面可读。翻页角轻轻抬起一次，提示接下来的动作。</td>
+</tr>
+<tr>
+<td>1–2.5 秒</td>
+<td>封面的内侧</td>
+<td>封面绕书脊转开，越接近打开位置越慢。翻动开始时给一个轻掠声。</td>
+</tr>
+<tr>
+<td>2.5–4 秒</td>
+<td>已经露出的内页</td>
+<td>第 75 帧起，纸名和编号出现。纸纹始终清晰，这一段给人读字。</td>
+</tr>
+<tr>
+<td>4–6 秒</td>
+<td>最终可用的信息</td>
+<td>纸张的名称保持原位，下面出现“查看其余五款”。最后一秒留给人读完，音乐平稳结束。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>用三种方式检查。</strong> 静音重看，仍能指出纸样的编号；闭眼只听，能说出翻页从哪一刻开始；再停在末帧，看能否当作独立封面使用。只有耳朵才能知道的关键信息，应补成文字或画面。</p>
+<p><strong>给 AI 的完整说法</strong></p>
+<blockquote>
+<p>给“山岚印务”的纸样册做一段六秒横屏介绍。开始时先让人看清封面，在第一秒末绕书脊翻开，翻到快结束时慢下来。到两秒半纸名和编号都能读，最后显示“查看其余五款”。配一次轻轻的翻纸声，静音播放也能看懂编号。封面选用内页已经打开、文字清楚的一帧。</p>
+</blockquote>
+<h2 id="motion--storyboard--section-4">同一个题材，怎样改节奏</h2>
+<table>
+<thead>
+<tr>
+<th>想改的感觉</th>
+<th>先调什么</th>
+<th>检查变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“我还没读懂，就切走了。”</td>
+<td>降低节奏强度（Energy）。优先延长读编号时的停留。</td>
+<td>播放一遍能完整读出型号，而封面不会像沉重的门一样慢慢挪。</td>
+</tr>
+<tr>
+<td>“纸张没突出，都是字在抢。”</td>
+<td>收敛同屏信息量（Density）。把次要说明移到下一拍。</td>
+<td>翻页那一刻，观众能立即指出正在翻动哪张纸。</td>
+</tr>
+<tr>
+<td>“我要把翻页这一下做得更醒目。”</td>
+<td>增强主动作的表现力（Spectacle）。挑一个角度，让翻页的侧面轮廓更清楚。</td>
+<td>暂停在中段，第一眼仍能辨认正在翻页，而非在众多特效中寻找主角。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分镜移到网页后要改什么？</strong> 把“第一秒末”换成访客实际按下“翻开”的时刻。注明鼠标、触屏和键盘如何触发，确认最终文字能阅读。介绍短片可以自动走完六秒，网页则应照顾想中断、重看或直接阅读内容的访客。</p>
+<p>下一步可以用<a href="#motion--review">验片与局部修改</a>把“还是有点奇怪”写成一条可以复查的意见。</p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="motion--vocabulary">
+<h1 id="motion--vocabulary--section">我见过这个动作，它叫什么？</h1>
+<p>可以从看到的现象开始查。比如“好像图片自己没动，有条边从左往右把它显出来”，查入场的“擦出”。如果原先还有一张图，新图沿着边覆盖旧图，则查转场的“擦除转场”。同一个动作可以负责不同的事情。</p>
+<h2 id="motion--vocabulary--section-1">内容怎样出现（8 项）</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>眼睛能认出的特征</th>
+<th>给 AI 的一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>遮罩上升 · Masked line rise</td>
+<td>字往上移动，超出一个固定边框的部分始终藏着，看起来从窗口中升起。</td>
+<td>“让『山岚纸样』从题签下边缘向上出现，题签和旁边的图保持原位。”</td>
+</tr>
+<tr>
+<td>逐字弹入 · Per-character pop</td>
+<td>短标题中的字依次出现，每个字稍微放大后回落。</td>
+<td>“只让封面上『纸样集』三个字依次弹一下，纸张说明一起显示。”</td>
+</tr>
+<tr>
+<td>逐词或逐行出现 · Per-word / per-line reveal</td>
+<td>信息按词组或整行依次出现，观众能顺着语句阅读。</td>
+<td>“先出现『有纹理』，再出现『也好书写』。下面的两行说明按行出现。”</td>
+</tr>
+<tr>
+<td>沿路径描字 · SVG stroke-writing</td>
+<td>一条线从起笔走向收笔，轮廓逐渐完整。</td>
+<td>“沿着山形标记的路径画一遍，全部画完再填颜色。”</td>
+</tr>
+<tr>
+<td>擦出图片 · Clip-path wipe</td>
+<td>图片本身固定，能看到的区域从窄到宽。</td>
+<td>“让一道从左到右的直边揭开纸纹照片，照片上的纤维位置保持不动。”</td>
+</tr>
+<tr>
+<td>由虚变实 · Blur-in / focus pull</td>
+<td>轮廓先模糊再清晰，像镜头把焦点移到主体。</td>
+<td>“把样纸对焦至能看清纹理，旁边的产品名全程清楚。”</td>
+</tr>
+<tr>
+<td>缩放弹入 · Scale-pop</td>
+<td>一个整体先变大，轻轻超过目标尺寸，再缩回稳定。</td>
+<td>“确认收样后让勾号弹一下再定住，让结果文字保持平稳。”</td>
+</tr>
+<tr>
+<td>错峰入场 · Stagger</td>
+<td>一组同级元素依次启动，可以在短时间里重叠运动。</td>
+<td>“三张纸样从左到右依次进场。第二张在第一张快停稳时启动。”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>做个对照。</strong> 把同一句十二字说明写成两行。第一遍想象逐字弹出，第二遍按行出现。先念完它，再决定哪种节奏更妨碍阅读。</p>
+<h2 id="motion--vocabulary--section-2">画面怎样交接（6 项）</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>眼睛能认出的特征</th>
+<th>给 AI 的一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形状扫过 · Mask sweep</td>
+<td>一个实心形状铺开，覆盖范围内露出下个状态。</td>
+<td>“从右上角的圆点铺开夜间配色，纸样位置固定。”</td>
+</tr>
+<tr>
+<td>擦除转场 · Wipe</td>
+<td>前后两幅画面共享一条移动的分界；直边、中央裂开都可用。</td>
+<td>“用从中间往两侧打开的分界，把样纸全貌换成纤维近景。”</td>
+</tr>
+<tr>
+<td>聚拢 · Gather</td>
+<td>多个独立物体朝同一处靠拢，最后叠在一起。</td>
+<td>“选好的三张样纸沿各自路径聚到右下角，叠成一摞。”</td>
+</tr>
+<tr>
+<td>弹开 · Burst</td>
+<td>一处聚集的物体往各自的位置散开，在终点有轻微回弹。</td>
+<td>“把纸堆摊成两行，每张到位后轻轻回弹，最后都停住。”</td>
+</tr>
+<tr>
+<td>收成胶片条 · Collapse to strip</td>
+<td>大片或成组图像沿同一方向收束，变成一条整齐小图。</td>
+<td>“结尾把满屏样纸收成一排缩略图，保留它们原来的阅读顺序。”</td>
+</tr>
+<tr>
+<td>有方向的退场 · Choreographed exit</td>
+<td>旧内容依动作离开，给下一段让出位置。</td>
+<td>“上一张标签往左退出，下一张从右进来。交接时只留一个能读的主标题。”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>做个对照。</strong> 把“收起面板”说具体。面板往右滑回边缘、原处淡出、整块缩进按钮，三种方式能让人推测不同的去向。</p>
+<h2 id="motion--vocabulary--section-3">哪些细节在强调重点（8 项）</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>眼睛能认出的特征</th>
+<th>给 AI 的一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数字计数 · Counter</td>
+<td>数字逐步接近目标，单位和标题已经就位。</td>
+<td>“样纸数量从 0 走到 20，最后停在整数字，‘张’的位置固定。”</td>
+</tr>
+<tr>
+<td>关系连线 · Network lines</td>
+<td>两个节点之间逐渐长出一条线，表示关联或流向。</td>
+<td>“从『抄纸』连到『压平』，再连到『装订』，每一步只新增一条线。”</td>
+</tr>
+<tr>
+<td>环形进度 · Progress ring</td>
+<td>一圈描边沿圆周延长，长度代表比例。</td>
+<td>“圆心写 40%，描边走完一圈的五分之二就停。”</td>
+</tr>
+<tr>
+<td>标尺网格 · Ruler grid</td>
+<td>画面上叠有刻度与辅助线，像在读制图纸。</td>
+<td>“在样册边缘叠出刻度，产品照片和编号仍要清楚。”</td>
+</tr>
+<tr>
+<td>角标信息 · Corner labels</td>
+<td>小号文字固定在边角，提供期号、材料名或日期。</td>
+<td>“左下角只写样本编号，换样本时更新，别盖到纹理。”</td>
+</tr>
+<tr>
+<td>十字定位标 · Crosshair</td>
+<td>横线与竖线相交，把目光引向一个点。</td>
+<td>“定位标停在纤维交织处，再出现放大细节图。”</td>
+</tr>
+<tr>
+<td>收尾强调线 · Accent-line outro</td>
+<td>临近结尾，一条颜色鲜明的线掠过或收束画面。</td>
+<td>“封底下方画过一条朱红色细线，线到头后，画面安静下来。”</td>
+</tr>
+<tr>
+<td>字标落定 · Wordmark payoff</td>
+<td>品牌或项目名在结尾组成完整字标，留出可辨认的终态。</td>
+<td>“最后让工作室名称排成一行，停到能完整读出名字。”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>区分两个近义词。</strong> 把 40% 写在中央是数字显示，沿圆周走到五分之二是环形进度。一段里可以同时用两者，也可以只用数字。</p>
+<h2 id="motion--vocabulary--section-4">三维动作怎么看（4 项）</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>眼睛能认出的特征</th>
+<th>给 AI 的一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三维实体编排 · 3D cube / ring / card stack</td>
+<td>不同图片像处在同一空间中，形成盒子、圆环或纸堆。</td>
+<td>“把六张封面环绕同一中心排列，前方那张正对镜头。”</td>
+</tr>
+<tr>
+<td>卡片翻面 · Card flip</td>
+<td>看得见正面、变窄的侧面和背面三个过程。</td>
+<td>“正面放纸纹，背面放编号，沿竖轴翻到背面后让编号可读。”</td>
+</tr>
+<tr>
+<td>景深与镜头轻摆 · Depth of field / camera sway</td>
+<td>前后远近有清晰度差异，视点轻轻移动时层次更明显。</td>
+<td>“前面的纸样清楚，后面的稍虚；镜头轻摆时别裁掉主体。”</td>
+</tr>
+<tr>
+<td>速度模糊 · Motion blur</td>
+<td>物体快速飞过时，运动方向上出现拖影，停下来就恢复清晰。</td>
+<td>“纸样收成一摞时带一点拖影，停下后纹理立刻清楚。”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>做个对照。</strong> 一张卡从头到尾都模糊，更像焦点没有对准。只在飞动的片段出现方向性拖影，更接近速度模糊。</p>
+<h2 id="motion--vocabulary--section-5">什么声音跟着画面走（6 项）</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>耳朵和眼睛如何配合</th>
+<th>给 AI 的一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>背景音乐 · Background music / BGM</td>
+<td>一段音乐贯穿多个镜头，建立整体快慢与气氛。</td>
+<td>“翻纸样时用轻柔配乐，开始慢慢响起，旁白开口时把音乐压低。”</td>
+</tr>
+<tr>
+<td>掠过声 · Whoosh</td>
+<td>一小段空气流动声，对应横移、擦除或转身。</td>
+<td>“画面从全貌擦到纹理的起点，配一次短掠过声。”</td>
+</tr>
+<tr>
+<td>落点重音 · Impact / boom</td>
+<td>瞬时的低沉重音落在最明确的碰撞或展开时刻。</td>
+<td>“所有样纸从一摞摊开的那一下给一记重音。”</td>
+</tr>
+<tr>
+<td>轻点声 · Click / tick</td>
+<td>短促清脆，能强调一个确认、跳数或盖章的时刻。</td>
+<td>“收样成功，勾号落稳时配一个轻点声。”</td>
+</tr>
+<tr>
+<td>渐强铺垫 · Riser</td>
+<td>声音逐步升高或增强，到视觉高潮处结束。</td>
+<td>“在最后一叠纸打开前先铺一小段渐强，完全展开时收住。”</td>
+</tr>
+<tr>
+<td>音画同步 · Audio-visual sync</td>
+<td>某个可看见的动作和可听见的声音在同一时刻发生。</td>
+<td>“合上封面的瞬间响一次，单独看和听都能指出是哪一下。”</td>
+</tr>
+</tbody>
+</table>
+<p>以上五组共 32 项，与<a href="#motion--engines">四种主效果</a>一起对应原菜单六组 36 项。术语沿用上游分类，纸样场景为本课练习。<a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/effects-menu.md">效果菜单来源</a> · <a href="https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/reveals.md">入场与退场细节</a> · <a href="#motion--readme">回到动效目录</a></p>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+<article id="sources">
+<h1 id="sources--section">内容来源与许可</h1>
+<p>本版于 2026 年 12 月 8 日整理。四个上游仓库由 GitHub 账号 <code>mouse-lin</code> 发布，各仓库的 MIT 许可证均署名 <strong>Copyright (c) 2026 西瓜同学</strong>。本项目随资料保留了<a href="content/LICENSE-finesse.txt">完整版权与许可文本</a>。</p>
+<table>
+<thead>
+<tr>
+<th>读者内容</th>
+<th>安装后的技能名</th>
+<th>对照用的上游版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#terms--readme">术语词典</a></td>
+<td><code>finesse-term</code></td>
+<td><a href="https://github.com/mouse-lin/finesse-term/tree/e5abc56382ab0c393aa11f9d877c6db91d9956c0">词条与参考资料 · e5abc56</a></td>
+</tr>
+<tr>
+<td><a href="#ui-design--readme">界面设计</a></td>
+<td><code>finesse-ui</code></td>
+<td><a href="https://github.com/mouse-lin/finesse-skill/tree/c7a91448baf6e98fecf542915cdb7e3155bddc45">技能与设计示例 · c7a9144</a></td>
+</tr>
+<tr>
+<td><a href="#workbenches--readme">工作台设计</a></td>
+<td><code>finesse-brief</code></td>
+<td><a href="https://github.com/mouse-lin/finesse-brief/tree/d1f45618b605587b882a20d72eb0d8ec666990bd">工作台规格与场景 · d1f4561</a></td>
+</tr>
+<tr>
+<td><a href="#motion--readme">动效与分镜</a></td>
+<td><code>frame-smith</code></td>
+<td><a href="https://github.com/mouse-lin/frame-smith/tree/44b7e716971b46ab801f302d3ba34c5b61442e9f">视频动效方法与模板 · 44b7e71</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources--section-1">读者版和原始资料分别包含什么</h2>
+<ul>
+<li>术语文字版整理自五份 JSON，按词条保留术语名、读者说法、需求表达及相关概念。<a href="https://github.com/mouse-lin/finesse-term/tree/e5abc56382ab0c393aa11f9d877c6db91d9956c0/skills/finesse-term/data">数据来源</a></li>
+<li><a href="content/examples/terms.html">交互词典</a>改编自上游已生成的浏览页。离线版移除了网络字体引用并随文件附入版权与许可文本。词典内的示意图和可操作示例均来自该项目。<a href="https://github.com/mouse-lin/finesse-term/blob/e5abc56382ab0c393aa11f9d877c6db91d9956c0/docs/index.html">原版浏览页文件</a></li>
+<li><a href="content/examples/sheet-lab.html">弹层交互实验室</a>来自界面设计技能的移动端示例，展示弹层如何进场、占多高、能否拖动、怎样逐层退出。本地副本保留互动，移除了网络字体引用、允许浏览器缩放，并附入许可。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-sheet-lab.html">上游示例文件</a></li>
+<li>界面、工作台与动效模块把上游分类和方法改编为中文读者页，另配用于观察、比较或向 AI 提需求的教学场景。上游特定风格、具体项目和宣传片的数值均应结合各自语境理解。</li>
+<li><a href="content/finesse-reference-texts.zip">原始参考文本包</a>保留四仓的 README、技能定义、55 份 references、五份词条 JSON，以及随技能提供的示例说明和适用的使用手册。各仓保有独立 LICENSE，包内的 <code>sources.json</code> 指向四个固定提交。原仓的脚本、模板、演示工程和媒体文件可从表中对应的上游版本查阅。</li>
+<li>界面模块提及 Apple 示例时链接到上游。随示例提供的商品图片和商标有单独的权属说明。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple/ASSETS.md">素材说明</a></li>
+</ul>
+
+<p class="jump"><a href="#readme">返回内容目录</a></p></article>
+</main></body></html>

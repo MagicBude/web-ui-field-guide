@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抽屉 Drawer · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <script src="../../assets/js/shell.js" defer></script>
+  <script src="../../assets/js/resources.js" defer></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="terms"></header>
+  <main id="main" class="container res-page">
+    <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">查术语</a> / 网页组件</nav>
+    <div class="res-hero">
+      <section aria-labelledby="drawer-title">
+        <h1 id="drawer-title">抽屉 <span lang="en">Drawer</span></h1>
+        <p class="res-quote">“我想点一下看参数，右边滑出一块面板，关掉还能接着看。”</p>
+        <p>从屏幕边缘滑出、临时展示详情或选项的面板，叫<strong>抽屉</strong>，也常叫<strong>侧面板（Side Panel）</strong>。看一款产品的尺寸、改几个筛选条件，都可以用它。</p>
+        <a class="text-link" href="#diagram">对照三种图解 ↓</a>
+      </section>
+      <figure class="res-model-demo" id="try">
+        <div class="res-demo-heading"><span>产品目录</span><span>3 款型号</span></div>
+        <ul class="res-models">
+          <li><strong>A-10</strong><button type="button" data-drawer-model="A-10" aria-label="查看 A-10 参数" aria-haspopup="dialog">看参数 <span aria-hidden="true">→</span></button></li>
+          <li><strong>B-20</strong><button type="button" data-drawer-model="B-20" aria-label="查看 B-20 参数" aria-haspopup="dialog">看参数 <span aria-hidden="true">→</span></button></li>
+          <li><strong>C-30</strong><button type="button" data-drawer-model="C-30" aria-label="查看 C-30 参数" aria-haspopup="dialog">看参数 <span aria-hidden="true">→</span></button></li>
+        </ul>
+        <figcaption><strong>动手试</strong> 打开 B-20 的参数再关闭。刚才点击的按钮还在原处吗？</figcaption>
+        <noscript><p>启用 JavaScript 后可以打开参数面板。下方图解可以直接阅读。</p></noscript>
+      </figure>
+    </div>
+
+    <section class="res-section" id="diagram" aria-labelledby="compare-title">
+      <h2 id="compare-title">从哪里出现？打开后还能点哪里？</h2>
+      <p class="res-intro">“从右边出来”和“先关了才能做别的”说的是两件事。试着用这两句话描述刚才的例子。</p>
+      <div class="res-comparisons">
+        <article>
+          <div class="res-schematic res-side" aria-hidden="true"><i></i><b></b></div>
+          <h3>侧边抽屉 <small lang="en">Drawer</small></h3>
+          <p>面板从左边或右边进入。比如点开型号，让尺寸表贴在右侧。是否还能操作背景，需要再约定。</p>
+        </article>
+        <article>
+          <div class="res-schematic res-modal" aria-hidden="true"><i></i><b></b></div>
+          <h3>模态框 <small lang="en">Modal Dialog</small></h3>
+          <p>打开后，点击和键盘操作都留在弹出的区域里，关闭后再回来。图中画在中央；刚才在右侧打开的抽屉也用了模态。</p>
+        </article>
+        <article>
+          <div class="res-schematic res-bottom" aria-hidden="true"><i></i><b></b></div>
+          <h3>底部弹层 <small lang="en">Bottom Sheet</small></h3>
+          <p>面板从底边升起，手机选规格时常见。要让手机改用这种样式，可以说“同一份参数从底部展开”。</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="res-writing">
+      <section aria-labelledby="prompt-title">
+        <h2 id="prompt-title">把这个效果说给 AI</h2>
+        <blockquote id="drawer-request">在产品列表每行放一个“看参数”按钮。点击后从右侧滑出该型号的安装尺寸，背景暂时不能点，也不能滚动。点“关闭”或按 Esc 后保持原来的阅读位置，把键盘焦点还给刚才的按钮。</blockquote>
+        <button type="button" class="button secondary" id="copy-drawer-request">复制这段需求</button>
+        <span role="status" class="res-feedback" id="copy-status"></span>
+      </section>
+      <section aria-labelledby="check-title">
+        <h2 id="check-title">照着检查一次</h2>
+        <ol class="res-checks">
+          <li>先后打开两款型号，看看标题和尺寸是否都随之变化。</li>
+          <li>面板打开后滚动页面，再按 <kbd>Tab</kbd>，确认背景位置没变，键盘也没走到背景按钮上。</li>
+          <li>按 <kbd>Esc</kbd> 关闭，焦点回到原按钮。再按 <kbd>Tab</kbd>，继续查看下一款。</li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="res-further" aria-labelledby="related-title">
+      <h2 id="related-title">接着看</h2>
+      <a href="../../learn/compare-product-details/index.html"><strong>我只想看一眼参数</strong><span>把同一份尺寸表放进行内、抽屉和独立页面，比较哪种更容易接着读。 →</span></a>
+      <a href="../entry/index.html?id=scroll-lock"><strong>滚动穿透</strong><span>面板滑到底时，底下的列表也跟着滚了？了解怎样保留原来的阅读位置。 →</span></a>
+      <a href="../../examples/panel-motion/index.html"><strong>同一张票，三种出现方式</strong><span>打开一张入场券，比较从底部滑入与原地淡入的区别。 →</span></a>
+    </section>
+  </main>
+  <dialog class="res-dialog" id="product-drawer" aria-labelledby="product-title">
+    <div class="res-dialog-head"><span>型号参数</span><button type="button" class="button secondary" id="close-product" autofocus>关闭 <span aria-hidden="true">×</span></button></div>
+    <h2 id="product-title"></h2>
+    <dl><dt>安装尺寸</dt><dd id="product-size"></dd></dl>
+    <p>记下尺寸后，关闭面板，接着看刚才的列表。</p>
+  </dialog>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

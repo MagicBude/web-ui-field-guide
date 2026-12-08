@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>认识一张完整网页 · 网页表达课</title>
+  <meta name="description" content="在山页书店的活动页里点一点，认识页眉、导航、主视觉、正文到页脚，学会把页面需求说给 AI。">
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/anatomy.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/anatomy.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="learn"></header>
+  <main id="lesson-content" class="container anatomy" tabindex="-1">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><a href="../index.html">学做网页</a><span aria-hidden="true">/</span><span>第一课</span></nav>
+    <header class="an-intro">
+      <h1>认识一张完整网页</h1>
+      <p>一个网站可以有很多张网页。山页书店的首页和这张活动页是其中两张，页眉、主视觉和页脚则是同一张网页里的不同部分。</p>
+      <p>想说“把上面那块改小一点”？点一下书店页面上的框，先认出它叫什么。隐藏标注后，可以像访客一样查看场次。</p>
+    </header>
+    <section class="an-lab" aria-label="山页书店网页拆解">
+      <div class="an-board">
+        <div class="an-toolbar">
+          <div><strong>山页书店</strong><span class="an-example-caption">活动页示例</span></div>
+          <button type="button" id="labels-toggle" aria-pressed="true">隐藏标注</button>
+          <div id="mobile-readout" hidden><b></b><span></span> <a href="#region-note">详细讲解 ↓</a></div>
+        </div>
+        <div class="book-site is-marked" id="book-page">
+          <div class="book-mast region" data-region="header" id="header">
+            <button type="button" class="an-pin" data-pin="header">页眉</button>
+            <a class="book-wordmark" href="bookstore.html" aria-label="山页书店首页"><i aria-hidden="true">山</i>山页书店</a>
+            <div class="book-nav region" data-region="nav" id="nav">
+              <button type="button" class="an-pin" data-pin="nav">主导航</button>
+              <a href="#book-events">周末读书会</a><a href="#book-visit">到店指南</a>
+            </div>
+          </div>
+          <div class="book-main region" data-region="main" id="main">
+            <button type="button" class="an-pin" data-pin="main">主内容</button>
+            <div class="book-crumb region" data-region="breadcrumb" id="breadcrumb">
+              <button type="button" class="an-pin" data-pin="breadcrumb">面包屑</button>
+              <a href="bookstore.html">书店首页</a> / 周末读书会
+            </div>
+            <div class="book-hero region" data-region="hero" id="hero">
+              <button type="button" class="an-pin" data-pin="hero">主视觉 · Hero</button>
+              <div class="book-hero-copy">
+                <span class="book-edition">山页 · 周末读书会</span>
+                <h2>周末，<br>一起读山。</h2>
+                <p>翻开一本书，与邻座交换一段风景。</p>
+                <div class="book-action region" data-region="cta" id="cta">
+                  <button type="button" class="an-pin" data-pin="cta">行动按钮</button>
+                  <a href="#book-events">查看本周场次 <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+              <div class="book-still" aria-hidden="true">
+                <div class="book-cover river-cover"><span>河流来信</span><i></i></div>
+                <div class="book-cover forest-cover"><span>林间手记</span><i></i><em>山页文库</em></div>
+              </div>
+            </div>
+            <div class="book-columns">
+              <div class="book-events region" data-region="section" id="section">
+                <button type="button" class="an-pin" data-pin="section">内容分区</button>
+                <h3 id="book-events">本周场次</h3>
+                <div class="book-card-list">
+                  <div class="book-event region" data-region="card" id="card">
+                    <button type="button" class="an-pin" data-pin="card">内容卡片</button>
+                    <div class="book-date"><small>周六</small><b>10:30</b></div>
+                    <div><strong>林间手记</strong><details><summary>阅读安排</summary><p>带来一页自然笔记，围桌读三段描写树木的文字。</p></details></div>
+                  </div>
+                  <div class="book-event">
+                    <div class="book-date"><small>周日</small><b>14:00</b></div>
+                    <div><strong>河流来信</strong><details><summary>阅读安排</summary><p>共读一封旅行书信，再用几句话写下你记得的一条河。</p></details></div>
+                  </div>
+                </div>
+              </div>
+              <div class="book-aside region" data-region="aside" id="aside">
+                <button type="button" class="an-pin" data-pin="aside">侧栏</button>
+                <h3>来之前</h3><p>请带一支铅笔。共读用书可在店内借阅。</p><a href="#book-visit">看地址 ↓</a>
+              </div>
+            </div>
+          </div>
+          <div class="book-footer region" data-region="footer" id="footer">
+            <button type="button" class="an-pin" data-pin="footer">页脚</button>
+            <strong id="book-visit">山页书店</strong><span>林径街 12 号 · 每周二至日 10:00–18:00</span>
+          </div>
+        </div>
+      </div>
+      <aside class="an-reader" id="region-note" aria-label="所选区域的讲解" tabindex="-1">
+        <label for="an-jump">按名字找区域</label>
+        <select id="an-jump">
+          <option value="header">页眉 · Header</option><option value="nav">主导航 · Navigation</option>
+          <option value="main">主内容 · Main Content</option><option value="breadcrumb">面包屑 · Breadcrumb</option>
+          <option value="hero">主视觉区 · Hero Section</option><option value="cta">行动按钮 · Call to Action</option>
+          <option value="section">内容分区 · Section</option><option value="card">内容卡片 · Card</option>
+          <option value="aside">侧栏 · Sidebar</option><option value="footer">页脚 · Footer</option>
+        </select>
+        <div class="an-explanation" aria-live="polite" aria-atomic="true">
+          <p class="an-location" id="an-location">整页 → 顶部</p>
+          <h2 id="an-name">页眉</h2><div class="an-english" lang="en" id="an-english">Header</div>
+          <p id="an-use">告诉访客这是谁的网站，并把常用入口放在容易找到的位置。</p>
+          <h3>在书店页面里</h3><p id="an-example">从山形标记一直到“到店指南”，整条横带都是页眉。换到另一页，通常还会看到同一套入口。</p>
+          <h3>试着这样告诉 AI</h3><blockquote id="an-prompt">每一页顶部沿用同一个页眉。左边放山页书店的名字，右边放读书会和到店指南。</blockquote>
+        </div>
+        <button class="button secondary" type="button" id="find-region">在图中找到它 ↑</button>
+      </aside>
+    </section>
+    <section class="an-notes">
+      <h2>一层里面，还可以有一层</h2>
+      <p>页眉里装着店名和主导航。主内容里装着本页的主视觉、活动清单和提醒。页脚在它们之后。可按页面任务取舍，例如只有一篇文章时，可以把空间留给正文，省去侧栏。</p>
+      <details><summary>“主视觉”和“首屏”分别指哪里？</summary><p>主视觉是介绍本页重点的内容块。首屏是刚打开网页、还没有滚动时能看到的范围。用手机和电脑打开同一个地址，主视觉仍是“周末，一起读山”，首屏的下边缘却可能落在不同地方。</p></details>
+      <details class="an-page-types">
+        <summary>换成文章、商店或报名页，还会多出哪些区域？</summary>
+        <p>先保留书店的页眉和页脚，再问一句“访客进来主要做什么？”同一个网站，可以给不同页面安排不同的主体。</p>
+        <ul>
+          <li><strong>读一篇作者访谈。</strong> 把文章正文（Article Body）放在中间，分成几节。长文可以在正文旁放目录（Table of Contents），点小标题就到那一节。</li>
+          <li><strong>选一本想买的书。</strong> 在商品列表（Product List）上方放筛选区（Filters）。读者选“自然写作”后，下面只显示这个主题的书。</li>
+          <li><strong>报名参加读书会。</strong> 在场次说明之后放报名表（Registration Form），把提交区（Form Actions）放在最后一个输入框下面。点“提交报名”后显示参加的场次。</li>
+        </ul>
+      </details>
+    </section>
+    <section class="an-quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">换你来指一指</h2>
+      <fieldset><legend id="question">我想让整站每页顶部都出现店名和栏目入口，该让 AI 改哪里？</legend>
+        <div class="quiz-answers" id="answers"></div>
+      </fieldset>
+      <p id="quiz-result" role="status"></p>
+      <button class="button secondary" type="button" id="next-question" hidden>下一题 →</button>
+    </section>
+    <p class="an-next"><a class="text-link" href="../compare-product-details/index.html">下一课 · 我只想看一眼参数 →</a></p>
+    <noscript><p>启用 JavaScript 后可以选择区域和答题。示例框上的中文标注展示了整页各部分的位置。</p></noscript>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

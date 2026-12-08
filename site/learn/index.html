@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>学做网页 · 网页表达课</title>
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <script defer src="../assets/js/shell.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../" data-active="learn"></header>
+  <main id="main" class="container">
+    <div class="hub-intro">
+      <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">学做网页</span></nav>
+      <h1>学做网页</h1>
+      <p>先认识网页上每一块叫什么，再学点击之后内容可以怎样变化。每堂课都用一张可以操作的页面做练习。</p>
+    </div>
+    <article class="hub-lesson">
+      <div>
+        <span class="eyebrow">第一课</span>
+        <h2>认识一张完整网页</h2>
+        <p>走进「山页书店」的活动页，从顶部的店名一路看到底部的开放时间。点一个标注框，看看它叫什么、包含什么、在页面上负责什么。</p>
+        <a class="button" href="page-anatomy/index.html">打开整页标注 <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="lesson-steps" aria-label="本课任务">
+        <li><strong>页眉与导航</strong>指一指哪个框包含另一个框。</li>
+        <li><strong>主视觉与正文</strong>从标题找到查看场次的按钮和活动卡片。</li>
+        <li><strong>侧栏与页脚</strong>给开放时间和地址找到合适的位置。</li>
+      </ol>
+    </article>
+    <section class="hub-section learning-topics" aria-labelledby="reading">
+      <h2 id="reading">接着学什么？</h2>
+      <div class="hub-reading">
+        <a href="compare-product-details/index.html"><strong>我只想看一眼参数</strong><span>用三种方式打开第二款产品的尺寸，比较关闭后从哪里继续看。</span><i aria-hidden="true">→</i></a>
+        <a href="interface-design/index.html"><strong>界面设计</strong><span>用同一场活动比较两种排版，看读者能否一眼找到报名入口。</span><i aria-hidden="true">→</i></a>
+        <a href="workbench/index.html"><strong>工作台设计</strong><span>从一份名单选中一个人，观察详情区哪些信息应该跟着换。</span><i aria-hidden="true">→</i></a>
+        <a href="motion/index.html"><strong>动效与分镜</strong><span>观察点按钮之前、面板进入时、停稳之后的三幅画面。</span><i aria-hidden="true">→</i></a>
+      </div>
+    </section>
+    <section class="hub-section hero-card" id="hero-section" aria-labelledby="hero-card-title">
+      <div>
+        <span class="eyebrow">认识首页</span>
+        <h2 id="hero-card-title">首页开头那一大块叫什么？</h2>
+        <p>在<a href="page-anatomy/index.html#hero">书店活动页</a>，从活动大标题到“查看本周场次”的整块介绍叫<strong>主视觉区（Hero Section）</strong>。读者刚打开网页、还没滚动时能看到的范围叫<strong>首屏</strong>。</p>
+        <p>图中的内容始终相同。切换窗口高度，看看“查看本周场次”按钮和下方的场次清单什么时候露出来。</p>
+        <details class="hero-answer"><summary>看一种写给 AI 的说法</summary><p>活动页主视觉放读书会的名称和“查看本周场次”按钮。在较矮的手机上缩短标题上下的留白，让读者打开页面就能看到这个按钮。</p></details>
+      </div>
+      <figure class="hero-experiment">
+        <fieldset>
+          <legend>切换窗口高度</legend>
+          <label><input type="radio" name="demo-height" value="short" checked> 矮窗口</label>
+          <label><input type="radio" name="demo-height" value="tall"> 高窗口</label>
+        </fieldset>
+        <div class="hero-viewport" aria-hidden="true">
+          <div class="hero-mini-nav">山页书店</div>
+          <div class="hero-mini-intro"><small>主视觉区 · Hero</small><strong>周末，<br>一起读山。</strong><span>查看本周场次 ↓</span></div>
+          <div class="hero-mini-search">本周场次 · 林间手记 / 河流来信</div>
+        </div>
+        <figcaption><span class="height-short">矮窗口只看到了主视觉的一部分，按钮在首屏下方。</span><span class="height-tall">高窗口同时露出了按钮和下一节，首屏跨过了主视觉区。</span></figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer data-site-footer data-root="../"></footer>
+</body>
+</html>

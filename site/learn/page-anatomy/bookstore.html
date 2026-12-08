@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>山页书店首页 · 网页表达课示例</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/anatomy.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到书店正文</a>
+  <div class="container shop-example">
+    <nav class="shop-course-link" aria-label="课程入口"><a href="index.html#breadcrumb">← 回到网页表达课 · 面包屑导航</a><span>虚构书店示例</span></nav>
+    <div class="book-site shop-home">
+      <header class="book-mast">
+        <a class="book-wordmark" href="bookstore.html" aria-current="page"><i aria-hidden="true">山</i>山页书店</a>
+        <nav class="book-nav" aria-label="书店主导航"><a href="index.html?view=shop#book-events">周末读书会</a><a href="#shop-visit">到店指南</a></nav>
+      </header>
+      <main id="main" tabindex="-1">
+        <section class="book-hero" aria-labelledby="shop-title">
+          <div class="book-hero-copy">
+            <h1 id="shop-title">山页书店</h1>
+            <p>一间收藏自然写作和旅行书信的小书店。推门选一本书，也可以留下来，和邻座一起读。</p>
+            <div class="book-action"><a href="#shop-weekend">看看本周活动 <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <div class="book-still" aria-hidden="true">
+            <div class="book-cover river-cover"><span>河流来信</span><i></i></div>
+            <div class="book-cover forest-cover"><span>林间手记</span><i></i><em>山页文库</em></div>
+          </div>
+        </section>
+        <section class="shop-program" id="shop-weekend" aria-labelledby="weekend-title">
+          <div><h2 id="weekend-title">周末读书会</h2><p>本周共读《林间手记》和《河流来信》。到活动页查看各场时间与阅读安排。</p></div>
+          <a class="button secondary" href="index.html?view=shop#book-events">进入活动页 →</a>
+        </section>
+      </main>
+      <footer class="book-footer" id="shop-visit"><strong>山页书店</strong><span>林径街 12 号 · 每周二至日 10:00–18:00</span></footer>
+    </div>
+  </div>
+</body>
+</html>
