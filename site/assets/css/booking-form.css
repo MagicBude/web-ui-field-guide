@@ -1,0 +1,221 @@
+.signup-page {
+  padding-block: 24px;
+  --signup-error: #873f2c;
+  --signup-error-paper: #faeee6;
+}
+
+.signup-page h1 {
+  font: 700 clamp(2rem, 4.8vw, 3.8rem)/1.16 var(--serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  margin: .65em 0 .25em;
+}
+
+.signup-intro {
+  max-width: 42em;
+  margin: 0 0 24px;
+}
+
+.signup-lab {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: clip;
+}
+
+.signup-guide {
+  padding: 14px clamp(14px, 3vw, 30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.signup-guide h2, .signup-notes h3 {
+  font: 700 clamp(1.3rem, 2.6vw, 2rem)/1.33 var(--serif);
+  margin: 0;
+}
+
+#signup-static-hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.signup-modes, #signup-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.signup-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.signup-modes legend {
+  padding: 0 2px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.signup-modes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.signup-modes label:has(:checked) {
+  color: var(--teal);
+  border-color: var(--teal);
+  background: var(--wash);
+}
+
+.signup-modes input {
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.signup-board {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(16px, 3.6vw, 40px);
+  align-items: start;
+  padding: clamp(14px, 3vw, 30px);
+  border-top: 1px solid var(--line);
+  background: #edece1;
+}
+
+.signup-ticket {
+  border: 1px solid #a7ac98;
+  border-radius: 6px;
+  background: #fcf9ed;
+  min-width: 0;
+}
+
+.signup-ticket header {
+  padding: 13px clamp(12px, 2.7vw, 24px);
+  background: #355345;
+  color: #f8f3dc;
+  border-radius: 5px 5px 0 0;
+}
+
+.signup-ticket header p {
+  margin: 0;
+  font-size: .88rem;
+}
+
+.signup-ticket h3 {
+  margin: 3px 0 0;
+  font: 700 clamp(1.18rem, 2.8vw, 1.85rem)/1.3 var(--serif);
+}
+
+#signup-form {
+  padding: 16px clamp(12px, 2.7vw, 24px);
+}
+
+#signup-fields legend, .signup-field label {
+  padding: 0;
+  font-weight: 700;
+}
+
+.signup-field {
+  margin-block: 10px;
+}
+
+.signup-field label {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.signup-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #7d9084;
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.signup-field input[aria-invalid="true"] {
+  border-color: var(--signup-error);
+  background: var(--signup-error-paper);
+}
+
+.signup-help, .signup-error {
+  margin: 4px 0 0;
+  font-size: .87rem;
+}
+
+.signup-help {
+  color: var(--muted);
+}
+
+.signup-error {
+  color: var(--signup-error);
+  font-weight: 650;
+}
+
+.signup-result {
+  margin: 0;
+}
+
+.signup-result[data-tone] {
+  padding: 8px 10px;
+  margin: 6px 0 10px;
+  border-inline-start: 3px solid currentColor;
+  background: var(--wash);
+  color: #26584a;
+  font-weight: 650;
+}
+
+.signup-result[data-tone="error"] {
+  background: var(--signup-error-paper);
+  color: var(--signup-error);
+}
+
+.signup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 15px 9px;
+}
+
+.signup-notes {
+  min-width: 0;
+  padding-block: 7px;
+  max-width: 34em;
+}
+
+.signup-notes p {
+  margin: 8px 0 14px;
+}
+
+.signup-notes summary {
+  padding-block: 4px;
+  color: var(--teal);
+  cursor: pointer;
+}
+
+.signup-notes blockquote {
+  margin: 7px 0 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--warm);
+}
+
+.signup-related {
+  margin: 17px 0 0;
+}
+
+@media (max-width: 670px) {
+  .signup-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

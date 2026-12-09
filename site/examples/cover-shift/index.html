@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>封面一出现，为什么按钮就跑了？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/cover-shift.css">
+  <script src="../../assets/js/shell.js" defer></script>
+  <script src="../../assets/js/cover-shift.js" defer></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container res-page cover-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 图片占位</nav>
+    <h1>封面一出现，为什么按钮就跑了？</h1>
+    <p class="res-intro">你正要点“看场次”，封面才出现，按钮就被挤到更下面。两张活动卡用的是同一张封面，试试先给图片留出位置会怎样。</p>
+
+    <section id="cls" class="cover-experiment" aria-labelledby="aspect-ratio">
+      <header class="cover-directions">
+        <h2 id="aspect-ratio">让封面晚一点出现</h2>
+        <p class="cover-instructions">先看两张卡里的“看场次”各在哪儿，再点“模拟封面加载”。虚线标着加载前的按钮位置。</p>
+        <div id="cover-controls" class="cover-controls" hidden>
+          <button type="button" class="button" id="cover-play">模拟封面加载</button>
+          <p id="cover-status" role="status">封面未出现</p>
+        </div>
+        <noscript><p>两张卡当前显示加载后的画面。启用 JavaScript 可以重放并比较按钮的位置变化。</p></noscript>
+      </header>
+      <div class="cover-comparison">
+        <section class="cover-sample" aria-labelledby="unreserved-title">
+          <h3 id="unreserved-title">没留位置</h3>
+          <div class="cover-card" data-cover-card>
+            <div class="cover-slot" aria-hidden="true"><div class="cover-print"><span>山</span></div></div>
+            <div class="cover-copy">
+              <p><strong>林间手记</strong><br>周六 15:00</p>
+              <a class="cover-action" href="#cover-activity">看场次 <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="cover-marker" aria-hidden="true" hidden></div>
+          </div>
+          <p class="cover-reading" hidden>封面出现后 <strong data-cover-result>待观察</strong></p>
+        </section>
+        <section class="cover-sample" aria-labelledby="reserved-title">
+          <h3 id="reserved-title">先留位置</h3>
+          <div class="cover-card" data-cover-card>
+            <div class="cover-slot cover-slot-reserved" aria-hidden="true"><div class="cover-print"><span>山</span></div><span class="cover-placeholder" hidden>预留 3:2</span></div>
+            <div class="cover-copy">
+              <p><strong>林间手记</strong><br>周六 15:00</p>
+              <a class="cover-action" href="#cover-activity">看场次 <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="cover-marker" aria-hidden="true" hidden></div>
+          </div>
+          <p class="cover-reading" hidden>封面出现后 <strong data-cover-result>待观察</strong></p>
+        </section>
+      </div>
+    </section>
+
+    <div class="cover-notes">
+      <section aria-labelledby="cover-terms">
+        <h2 id="cover-terms">刚才动的是哪里？</h2>
+        <p>图片出现后把已经显示的内容挤到别处，叫<strong>布局偏移（Layout Shift）</strong>。实验显示的是按钮移动了多少像素。网站性能里另有一个<strong>累积布局偏移（CLS）</strong>分数，会看移动距离和画面里受影响的范围。</p>
+        <p>让一个框在图片出现之前就按比例撑开，叫<strong>宽高比容器（Aspect Ratio Box）</strong>。这里宽和高是 3:2。卡片窄一点，预留的框也会跟着变矮。</p>
+        <p class="cover-terms"><a href="../../terms/entry/index.html?id=cls">读布局偏移词条</a><a href="../../terms/entry/index.html?id=aspect-ratio">读宽高比容器词条</a></p>
+      </section>
+      <section class="cover-exercise" aria-labelledby="cover-prompt">
+        <h2 id="cover-prompt">试着说给 AI</h2>
+        <blockquote>请给活动卡的封面先留出 3:2 的位置，宽度随卡片变化。即使封面晚一秒出现，“看场次”按钮也要留在原来的位置。在手机和电脑宽度下各验证一次。</blockquote>
+        <div id="cover-activity" tabindex="-1">
+          <h3>《林间手记》共读场次</h3>
+          <p>周六 15:00，山页书店二楼。试着想一个你自己的网站入口，把“看场次”换成那个按钮，再写一遍上面的需求。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

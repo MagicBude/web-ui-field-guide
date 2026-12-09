@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>书单太长，是翻页还是接着看？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/browse-booklist.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/browse-booklist.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container browse-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 浏览书单</nav>
+    <h1>书单太长，是翻页还是接着看？</h1>
+    <p class="browse-intro">山页书店的新书单有九本书，两种排法都先显示前三本。试着找到《桥下之后》，再回到第一本《林间手记》，看看各要怎么操作。</p>
+
+    <div class="browse-comparison">
+      <section class="browse-panel" id="pagination" aria-labelledby="browse-page-title">
+        <header class="browse-panel-head">
+          <h2 id="browse-page-title">按页码翻</h2>
+          <p>每次显示一页。点页码可以直接到另一页。</p>
+        </header>
+        <p id="browse-page-status" class="browse-position" role="status" hidden></p>
+        <ol id="browse-page-books" class="browse-list" role="list" aria-label="分页书目">
+          <li><strong>林间手记</strong><span>自然观察</span></li>
+          <li><strong>河流来信</strong><span>自然观察</span></li>
+          <li><strong>窗外的鸟鸣</strong><span>自然观察</span></li>
+          <li><strong>草木四季</strong><span>田野笔记</span></li>
+          <li><strong>纸间花园</strong><span>田野笔记</span></li>
+          <li><strong>沿着山脊走</strong><span>田野笔记</span></li>
+          <li><strong>旧街一公里</strong><span>城市散步</span></li>
+          <li><strong>桥下之后</strong><span>城市散步</span></li>
+          <li><strong>晚归的路灯</strong><span>城市散步</span></li>
+        </ol>
+        <nav id="browse-pages" class="browse-panel-actions" aria-label="书单页码" hidden></nav>
+      </section>
+
+      <section class="browse-panel" id="load-more" aria-labelledby="browse-more-title">
+        <header class="browse-panel-head">
+          <h2 id="browse-more-title">接着加载</h2>
+          <p>每次追加三本。前一批留在上方，可以往回找。</p>
+        </header>
+        <div id="browse-more-example" hidden>
+          <p id="browse-more-status" class="browse-position" role="status"></p>
+          <ol id="browse-more-books" class="browse-list" role="list" aria-label="累计显示的书目"></ol>
+          <div class="browse-panel-actions">
+            <button type="button" id="browse-more" aria-controls="browse-more-books">加载更多</button>
+            <button type="button" id="browse-return" aria-controls="browse-more-books" hidden>回到第一本</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <button type="button" class="button secondary browse-reset" id="browse-reset" hidden>重做这次练习</button>
+    <noscript><p>上方列出了全部九本书。启用 JavaScript 后，可操作页码和“加载更多”来比较。</p></noscript>
+
+    <div class="browse-notes">
+      <section>
+        <h2>刚才哪几本书留在了列表里？</h2>
+        <p>把书目分成若干页，用页码选择当前一页，叫<strong>分页（Pagination）</strong>。从第 1 页点到第 3 页时，中间三本可以直接跳过。</p>
+        <p>把下一批添到当前书单末尾，叫<strong>加载更多（Load More）</strong>。在这里要点两次才看得到《桥下之后》，最初的三本书仍可以往上找。还有一种做法叫<strong>无限滚动（Infinite Scroll）</strong>，读者滚到接近末尾就会自动加载。</p>
+        <p class="browse-term-links"><a href="../../terms/entry/index.html?id=pagination">读分页词条</a><a href="../../terms/entry/index.html?id=load-more">读加载更多词条</a></p>
+      </section>
+      <section>
+        <h2>试着说给 AI</h2>
+        <blockquote>书单先显示前三本。点“加载更多”就把接下来的三本放在原书目后面，保留已经出现的书。触发后将键盘焦点移到新加入的第一本。全部显示完后收起加载按钮，留一个“回到第一本”的入口。</blockquote>
+        <p>如果访客常说“我想跳到第 10 页”，试着换成分页的需求。说清楚每页几条、怎样标出当前页，以及去到末页时剩几条就显示几条。</p>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

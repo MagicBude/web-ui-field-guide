@@ -5,7 +5,7 @@
     const root = header.dataset.root;
     const active = header.dataset.active;
     const mainId = document.querySelector('main[id]').id;
-    const destinations = [['learn', '学做网页'], ['terms', '查术语'], ['examples', '看示例']];
+    const destinations = [['learn', '课程路线'], ['terms', '查术语'], ['examples', '看示例']];
     const current = key => key === active ? ' aria-current="location"' : '';
     header.innerHTML = `
       <a class="skip-link" href="#${mainId}">跳到正文</a>
@@ -48,7 +48,7 @@
   if (footer) {
     const root = footer.dataset.root;
     footer.innerHTML = `<div class="shell-inner shell-foot"><strong>网页表达课</strong>
-      <nav aria-label="项目资料"><a href="${root}learn/page-anatomy/index.html">认识网页区域</a>
+      <nav aria-label="项目资料"><a href="${root}learn/index.html">课程路线</a>
       <a href="${root}about/index.html">关于与致谢</a>
       <a href="https://github.com/MagicBude/web-ui-field-guide">GitHub 仓库</a></nav></div>`;
   }

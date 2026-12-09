@@ -104,6 +104,33 @@ html:has(.res-dialog[open]) { overflow: hidden; }
 .res-preview-poster strong { font: bold 1.05rem var(--serif); }
 .res-preview-poster i { justify-self: start; margin-top: 4px; padding: 2px 5px; color: #fbf6e8; background: #354e40; font: normal .58rem var(--sans); }
 .res-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.preview-filter > div,
+.preview-pagination > div { padding: 9px; background: var(--paper); border: 1px solid #86a18e; display: grid; gap: 6px; }
+.preview-filter > div { width: 57%; }
+.preview-filter i { height: 14px; border: 1px solid #8ea797; }
+.preview-filter b { justify-self: start; padding: 2px 5px; border-radius: 9px; background: #dce9dd; font-size: .65rem; }
+.preview-filter span, .preview-pagination i { width: 85%; height: 4px; background: #a1b6a8; }
+.preview-filter span:last-child { width: 61%; }
+.preview-pagination { gap: 5%; }
+.preview-pagination > div { width: 35%; min-height: 60%; align-content: center; }
+.preview-pagination i:nth-child(2) { width: 64%; }
+.preview-pagination b { font-size: .62rem; border-top: 1px solid #a7bcb0; padding-top: 4px; }
+.preview-form > div,
+.preview-sticky > div,
+.preview-cover > div { background: var(--paper); border: 1px solid #86a18e; }
+.preview-form > div { width: 60%; display: grid; gap: 5px; padding: 10px; }
+.preview-form b { height: 6px; width: 38%; background: #8ba99a; }
+.preview-form i { height: 15px; border: 1px solid #99ae9f; }
+.preview-form span { font-size: .68rem; color: #884522; border-left: 2px solid; padding-left: 5px; }
+.preview-sticky { gap: 5%; }
+.preview-sticky > div { width: 34%; height: 67%; display: grid; gap: 5px; align-content: space-between; overflow: hidden; }
+.preview-sticky b { color: var(--paper); background: #456954; padding: 4px 6px; font-size: .64rem; }
+.preview-sticky i { height: 3px; width: 64%; margin: 0 0 5px 6px; background: #96ac99; }
+.preview-cover { gap: 5%; background: #eceee2; }
+.preview-cover > div { width: 32%; height: 64%; padding: 7px; display: grid; gap: 5px; }
+.preview-cover b { display: grid; place-items: center; border: 1px dashed #849f8e; font-family: var(--serif); }
+.preview-cover > div:last-child b { background: #456954; color: var(--paper); }
+.preview-cover i { width: 55%; height: 8px; margin-top: auto; background: #8ca793; }
 .preview-spacing { flex-direction: column; background: #f0eee3; }
 .preview-shelf { gap: 5%; background: #eeefe4; }
 .preview-shelf > div { display: grid; width: 42%; grid-template-columns: repeat(3,1fr); padding: 10px 6px; gap: 4px; border: 1px solid #a6b19f; background: #fffaf0; }

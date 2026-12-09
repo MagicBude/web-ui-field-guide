@@ -13,11 +13,11 @@
 
 ## 从这里阅读
 
-下载仓库后，用浏览器打开[网页表达课首页](site/index.html)。第一课用一家虚构书店的完整活动页教你认出各个区域。点页眉、导航、主视觉和页脚上的标注，就能看到它在这张网页里起什么作用，以及怎样写成一句需求。[从整页标注开始](site/learn/page-anatomy/index.html)
+下载仓库后，用浏览器打开[网页表达课首页](site/index.html)，点“从零开始”查看[五课入门路线](site/learn/index.html)。从认识网页、安排内容，到选择交互和补齐状态。第五课可以填写并复制一份自己的[AI 建站需求](site/learn/write-brief/index.html)，再根据验收条件检查做出来的网页。
 
 ![书店活动页的区域标注，左侧选中了主视觉，右侧显示它的用途和给 AI 的需求示例](docs/design/page-anatomy-preview.png)
 
-想动手比较做法，可以去[学做网页](site/learn/index.html)或[看示例](site/examples/index.html)。只知道“点一下从右边滑出来”时，可以去[站内搜索](site/search/index.html)用日常说法查找。静态页面、样式、交互和词典数据都随 `site/` 提供。
+想单独练一个效果，可以去[看示例](site/examples/index.html)。只知道“点一下从右边滑出来”时，可以去[站内搜索](site/search/index.html)用日常说法查找。静态页面、样式、交互和词典数据都随 `site/` 提供。
 
 比如，拖动[卡片间距的两根滑杆](site/examples/card-spacing/index.html)能看见文字、边框和下一张卡各自怎样变化。打开[响应式书架](site/examples/responsive-shelf/index.html)，把宽度从 540 调到 539 像素，就能看见第三本书换到下一行。
 
@@ -27,10 +27,10 @@
 
 1. **把本地版本推到 GitHub。** 如果使用 GitHub Desktop，打开本仓库，确认 **Current branch** 显示 `main`，在 **Changes** 中确认网站、工具和[发布工作流](.github/workflows/pages.yml)都已选中。填写提交说明，点 **Commit to main**，再点 **Push origin**。
 2. **选择发布方式。** 打开仓库的 **Settings → Pages**，在 **Build and deployment → Source** 选择 **GitHub Actions**。分支发布只提供仓库根目录和 `/docs` 两种目录，选择 `main /docs` 时展示的是调研阅读版。[GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-3. **运行第一次发布。** 打开仓库的 **Actions**，在左侧选择 **发布网页表达课**。点 **Run workflow**，选择 `main` 并运行。打开这次运行记录，等 `build` 和 `deploy` 都显示绿色对勾。
+3. **运行第一次发布。** 切换发布方式后，网址会继续显示上一次发布的内容，直到新工作流部署成功。打开仓库的 **Actions**，在左侧选择 **发布网页表达课**，点 **Run workflow**，选择 `main`。打开这次运行记录，等 `build` 和 `deploy` 都显示绿色对勾。
 4. **检查访客看到的首页。** 从 **Settings → Pages → Visit site** 进入，点“看示例”，打开“同一排书，手机上怎么摆？”。切换发布方式后网址保持不变。[网页表达课的 Pages 地址](https://magicbude.github.io/web-ui-field-guide/)
 
-以后将网站更新推到 `main`，工作流会自动生成搜索索引、检查站内链接，并把 `site/` 的内容发布到同一个网址。
+文件管理器里双击打开的 `site/index.html` 读取的是本地改动。公网网址显示最近一次成功发布的版本。以后将网站更新推到 `main`，工作流会自动生成搜索索引、检查站内链接，并把 `site/` 的内容发布到同一个网址。
 
 ## 项目进度
 

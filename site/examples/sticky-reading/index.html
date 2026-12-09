@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>往下滚，怎样让分组标题留在上面？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/sticky-reading.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/sticky-reading.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container reading-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 书单滚动</nav>
+    <h1>往下滚，怎样让分组标题留在上面？</h1>
+    <p class="reading-intro">在山页书店翻书单，滚了一会儿，把这一组的名字也滚出了视线。试试让分组标题贴住书单上沿，看看它会留到什么时候。</p>
+    <nav class="reading-topics" aria-label="选择观察主题">
+      <a href="#sticky" id="sticky">标题怎么留</a>
+      <a href="#scroll-container" id="scroll-container">哪里在滚</a>
+    </nav>
+
+    <section class="reading-lab" aria-labelledby="reading-question">
+      <header class="reading-lab-head">
+        <h2 id="reading-question">书名往上走，分组标题呢？</h2>
+        <p id="reading-hint">先点“读到组内”，再切到“贴住书单上沿”。书单留在原来的位置，看看上沿能不能读到“自然观察”。</p>
+      </header>
+      <div class="reading-layout">
+        <div class="reading-controls" hidden>
+          <fieldset>
+            <legend>分组标题怎样移动</legend>
+            <label><input type="radio" name="reading-mode" value="normal" checked> 跟书目一起滚</label>
+            <label><input type="radio" name="reading-mode" value="sticky"> 贴住书单上沿</label>
+          </fieldset>
+          <fieldset>
+            <legend>把书单滚到这里</legend>
+            <div class="reading-jumps">
+              <button type="button" class="button secondary" data-reading-jump="start" aria-controls="reading-scroll">回到开头</button>
+              <button type="button" class="button secondary" data-reading-jump="middle" aria-controls="reading-scroll">读到组内</button>
+              <button type="button" class="button secondary" data-reading-jump="handoff" aria-controls="reading-scroll">刚要换组</button>
+              <button type="button" class="button secondary" data-reading-jump="next" aria-controls="reading-scroll">下一组接手</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="reading-display">
+          <div class="reading-banner"><strong>山页书店</strong><span>按主题找书</span></div>
+          <div class="reading-scroll" id="reading-scroll" tabindex="0" role="region" aria-label="书店主题书单" aria-describedby="reading-how" data-heading-mode="sticky">
+            <section class="reading-group">
+              <h3>自然观察</h3>
+              <ul>
+                <li><span class="reading-cover" aria-hidden="true">林</span>林间手记</li>
+                <li><span class="reading-cover" aria-hidden="true">河</span>河流来信</li>
+                <li><span class="reading-cover" aria-hidden="true">鸟</span>窗外的鸟鸣</li>
+                <li><span class="reading-cover" aria-hidden="true">草</span>草木四季</li>
+              </ul>
+            </section>
+            <section class="reading-group">
+              <h3>城市散步</h3>
+              <ul>
+                <li><span class="reading-cover" aria-hidden="true">夜</span>夜读地图</li>
+                <li><span class="reading-cover" aria-hidden="true">街</span>旧街一公里</li>
+                <li><span class="reading-cover" aria-hidden="true">桥</span>桥下之后</li>
+                <li><span class="reading-cover" aria-hidden="true">灯</span>晚归的路灯</li>
+              </ul>
+            </section>
+          </div>
+          <p class="reading-position" id="reading-position" role="status" hidden></p>
+          <p class="reading-how" id="reading-how">在书单框里滚鼠标滚轮或用手指滑动。也可以按 Tab 选中书单框，再用方向键滚动。</p>
+        </div>
+      </div>
+      <noscript><p class="reading-fallback">书单默认启用粘性标题。滚动书单可以查看两组标题如何交接，启用 JavaScript 后可切换排法。</p></noscript>
+    </section>
+
+    <div class="reading-notes">
+      <section>
+        <h2>它贴住的是哪条边？</h2>
+        <p>让标题滚到边缘时贴住，等它所属的那一组离开再让开，叫<strong>粘性定位（Sticky Positioning）</strong>。点“刚要换组”，可以看到“自然观察”被推出书单上沿。</p>
+        <p>这张书单能在框里自己滚动。承载这些可滚动内容的框，叫<strong>滚动容器（Scroll Container）</strong>。把手指移到框外滑动时，移动的是外面的整张网页。</p>
+      </section>
+      <section>
+        <h2>试着说给 AI</h2>
+        <blockquote>让主题书单只在框内上下滚动。每组标题到达书单框上沿时贴住。下一组到达时，让上一组标题随原来的书目滚走，再让新标题贴在同一条边。</blockquote>
+        <a href="../../terms/entry/index.html?id=sticky">读粘性定位词条</a>
+        <a href="../../terms/entry/index.html?id=scroll-container">读滚动容器词条</a>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

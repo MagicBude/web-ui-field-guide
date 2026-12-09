@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>只想看适合孩子的书，怎么筛？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/filter-books.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/filter-books.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container book-filter-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 书单筛选</nav>
+    <h1>只想看适合孩子的书，怎么筛？</h1>
+    <p class="book-filter-intro">山页书店摆了六本书。假如你记得书名里有“河流”，还希望它适合儿童、能借回家，你会怎么找？</p>
+
+    <section class="book-filter-shelf" aria-labelledby="search">
+      <header class="book-filter-banner">
+        <p>山页书店</p>
+        <h2 id="search">周末书单</h2>
+      </header>
+      <div class="book-filter-body">
+        <div class="book-filter-tools">
+          <form id="book-filter-form" role="search" aria-label="在周末书单中找书" hidden>
+            <label for="book-title-filter">按书名搜索</label>
+            <input type="search" id="book-title-filter" placeholder="试试输入“河流”" autocomplete="off">
+            <fieldset>
+              <legend>缩小范围</legend>
+              <label><input type="checkbox" id="book-filter-child"> 适合儿童</label>
+              <label><input type="checkbox" id="book-filter-loan"> 可外借</label>
+            </fieldset>
+            <div class="book-filter-applied" id="chip">
+              <div>
+                <strong>已选条件</strong>
+                <p id="book-filter-no-chips">勾选后，条件会显示在这里。</p>
+                <ul aria-label="已选筛选条件" id="book-filter-chips" hidden>
+                  <li hidden><button type="button" data-remove="child" aria-label="移除适合儿童">适合儿童 <span aria-hidden="true">×</span></button></li>
+                  <li hidden><button type="button" data-remove="loan" aria-label="移除可外借">可外借 <span aria-hidden="true">×</span></button></li>
+                </ul>
+              </div>
+              <button type="reset" class="book-filter-reset">清空搜索和条件</button>
+            </div>
+          </form>
+          <p id="book-filter-static-hint">下面列出全部六本书。启用 JavaScript 后可以按书名和条件找书。</p>
+        </div>
+        <div class="book-filter-results">
+          <p class="book-filter-count" id="book-filter-count" role="status">共 6 本书</p>
+          <ul class="book-filter-list" id="book-filter-list" aria-label="书单结果">
+            <li data-child data-loan>
+              <span class="book-filter-cover" data-tone="river" aria-hidden="true">河</span>
+              <div><h3>河流来信</h3><p>适合儿童 · 可外借</p></div>
+            </li>
+            <li data-loan>
+              <span class="book-filter-cover" data-tone="clay" aria-hidden="true">问</span>
+              <div><h3>河流问答</h3><p>成人读物 · 可外借</p></div>
+            </li>
+            <li data-child>
+              <span class="book-filter-cover" data-tone="river" aria-hidden="true">鱼</span>
+              <div><h3>河流里的鱼</h3><p>适合儿童 · 仅店内阅览</p></div>
+            </li>
+            <li data-loan>
+              <span class="book-filter-cover" data-tone="woods" aria-hidden="true">林</span>
+              <div><h3>林间手记</h3><p>成人读物 · 可外借</p></div>
+            </li>
+            <li data-child data-loan>
+              <span class="book-filter-cover" data-tone="clay" aria-hidden="true">云</span>
+              <div><h3>云边小实验</h3><p>适合儿童 · 可外借</p></div>
+            </li>
+            <li>
+              <span class="book-filter-cover" data-tone="night" aria-hidden="true">夜</span>
+              <div><h3>夜读地图</h3><p>成人读物 · 仅店内阅览</p></div>
+            </li>
+          </ul>
+          <div class="book-filter-empty" id="book-filter-empty" hidden>
+            <p>这几个条件放在一起，没找到书。可以换个书名试试，或者先看全部。</p>
+            <button type="button" class="button secondary" id="book-filter-show-all">查看全部 6 本书</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="book-filter-notes">
+      <section>
+        <h2>做两个小任务</h2>
+        <ol>
+          <li>输入“河流”，先看到三本。勾选“适合儿童”和“可外借”，找出同时符合的那一本。</li>
+          <li>点“适合儿童”标签上的 ×。看看哪一本回到了结果里，也看看原来的书名和另一个条件还在不在。</li>
+        </ol>
+        <details>
+          <summary>核对结果</summary>
+          <p>两项都勾选时只剩《河流来信》。移除“适合儿童”后，《河流问答》回来，“河流”和“可外借”仍然生效。</p>
+        </details>
+      </section>
+      <section>
+        <h2>试着说给 AI</h2>
+        <p>用书名找书，再用已有的条件缩小结果，叫<strong>搜索与筛选（Search &amp; Filter）</strong>。勾选后带 × 的小块叫<strong>标签块（Chip）</strong>。</p>
+        <blockquote>给书单一个按书名搜索的输入框，并提供“适合儿童”和“可外借”两个筛选条件。勾选两项时，只显示两项都符合的书。把已选条件显示为可移除的标签。单独移除一项时，保留书名和另一项。没有结果时给出清空入口。</blockquote>
+        <p class="book-filter-links"><a href="../../terms/entry/index.html?id=search">读搜索与筛选词条</a> <a href="../../terms/entry/index.html?id=chip">读标签块词条</a></p>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

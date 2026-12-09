@@ -4,7 +4,7 @@
 
 ## 正式网站设计
 
-在本地用浏览器打开[网页表达课首页](../site/index.html)，从[第一课的整张书店网页](../site/learn/page-anatomy/index.html)开始。正式站的课程、图解、词条和示例都在 `site/` 中。[早期网站设计方案](design/README.md)和[工程结构草案](design/implementation.md)保留最初的设计依据。
+在本地用浏览器打开[网页表达课首页](../site/index.html)，先看[五课入门路线](../site/learn/index.html)。正式站的课程、图解、词条和示例都在 `site/` 中。[早期网站设计方案](design/README.md)和[工程结构草案](design/implementation.md)保留最初的设计依据。
 
 维护正式站词典时，修改 `site/data/` 的文稿与元数据，在仓库根目录运行 `python tools/build-prototype-index.py` 更新搜索索引，再运行 `python tools/check-site-links.py` 检查页面、词条和图解的站内链接。
 

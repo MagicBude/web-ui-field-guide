@@ -18,3 +18,15 @@
 - [取消预约](../../site/examples/cancel-booking/index.html)让读者在同一张票上试两次，看到“先确认”与“可撤销”分别在哪一步改变预约。
 
 书店场景、需求例句、CSS 图形和归架动图均为本站自制。后续试学可以换成新场景，请读者解释哪段空白要变、为什么该提供重试，以及关闭对话框后应该回到哪里。
+
+## 表单反馈、滚动与图片占位
+
+2026 年 12 月 9 日查阅以下资料。
+
+| 来源 | 实际查看 | 对应实验 |
+| --- | --- | --- |
+| [W3C 表单反馈教程](https://www.w3.org/WAI/tutorials/forms/notifications/) | 阅读总览提示、字段旁提示和焦点处理的文字说明。 | [报名表](../../site/examples/booking-form/index.html)让同一处错误出现在表单顶部或输入框旁。 |
+| [MDN 粘性定位说明](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position#sticky) | 阅读定位的定义与滚动祖先、容器边界的说明。 | [分组书单](../../site/examples/sticky-reading/index.html)沿书单的滚动内框定位标题，并逐组换标题。 |
+| [web.dev 布局偏移指南](https://web.dev/articles/optimize-cls) | 阅读图片缺少尺寸与预留空间的说明，以及 CLS 的指标定义。 | [封面对照](../../site/examples/cover-shift/index.html)显示按钮在单次模拟加载中的位移。 |
+| [Carbon Design System 的标签指南](https://www.carbondesignsystem.com/building-blocks/core/components/tag/guidelines) | 阅读标签用途与分类、筛选的文字说明。 | [书单筛选](../../site/examples/filter-books/index.html#chip)用小标签列出正在生效的条件。 |
+| [GOV.UK Design System 的分页指南](https://design-system.service.gov.uk/components/pagination/) | 阅读使用条件、当前页标记、窄屏页码和前后页的示例代码。 | [长书单对照](../../site/examples/browse-booklist/index.html#pagination)用三页书展示页码跳转，并加上本站自制的另一种追加列表。 |

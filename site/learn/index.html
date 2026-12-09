@@ -3,40 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>学做网页 · 网页表达课</title>
+  <title>课程路线 · 网页表达课</title>
   <link rel="icon" href="../assets/favicon.ico">
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/course.css">
   <script defer src="../assets/js/shell.js"></script>
 </head>
 <body>
   <header data-site-header data-root="../" data-active="learn"></header>
   <main id="main" class="container">
     <div class="hub-intro">
-      <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">学做网页</span></nav>
-      <h1>学做网页</h1>
-      <p>先认识网页上每一块叫什么，再学点击之后内容可以怎样变化。每堂课都用一张可以操作的页面做练习。</p>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">课程路线</span></nav>
+      <h1>用 AI 做网站，从这里开始</h1>
+      <p>先看已有网页怎么组织信息，再逐步给你想做的页面定下内容、动作和反馈。第五课会把这些决定写成一份你能复制给 AI 的需求。</p>
     </div>
-    <article class="hub-lesson">
-      <div>
-        <span class="eyebrow">第一课</span>
-        <h2>认识一张完整网页</h2>
-        <p>走进「山页书店」的活动页，从顶部的店名一路看到底部的开放时间。点一个标注框，看看它叫什么、包含什么、在页面上负责什么。</p>
-        <a class="button" href="page-anatomy/index.html">打开整页标注 <span aria-hidden="true">→</span></a>
+    <section class="course-plan" aria-labelledby="reading">
+      <div class="course-plan-head">
+        <h2 id="reading">入门路线 · 5 课</h2>
+        <a class="button" href="page-anatomy/index.html">开始第 1 课 <span aria-hidden="true">→</span></a>
       </div>
-      <ol class="lesson-steps" aria-label="本课任务">
-        <li><strong>页眉与导航</strong>指一指哪个框包含另一个框。</li>
-        <li><strong>主视觉与正文</strong>从标题找到查看场次的按钮和活动卡片。</li>
-        <li><strong>侧栏与页脚</strong>给开放时间和地址找到合适的位置。</li>
+      <ol class="course-lessons" role="list">
+        <li>
+          <div><h3><a href="page-anatomy/index.html">认识网页</a></h3><p>点一遍书店活动页的标注，再自己找出导航、主视觉、正文和页脚。</p></div>
+          <p><strong>学完能做到</strong>指出想改的是哪一块，并说出它的用途。</p>
+        </li>
+        <li>
+          <div><h3><a href="interface-design/index.html">安排内容</a></h3><p>用两种排法找集合时间和报名按钮，决定什么应该第一眼看到。</p></div>
+          <p><strong>学完能做到</strong>说明访客先看什么、下一步点哪里。</p>
+        </li>
+        <li>
+          <div><h3><a href="compare-product-details/index.html">选择交互</a></h3><p>分别用详情页、行内展开和抽屉查看参数，试试返回后怎么继续。</p></div>
+          <p><strong>学完能做到</strong>说清点击后的变化和关闭或返回时的结果。</p>
+        </li>
+        <li>
+          <div><h3><a href="cover-states/index.html">补齐状态</a></h3><p>用报名表和书架观察填错、等待与窄屏时的变化。</p></div>
+          <p><strong>学完能做到</strong>写出失败时的下一步，以及手机上怎么验收。</p>
+        </li>
+        <li>
+          <div><h3><a href="write-brief/index.html">写给 AI</a></h3><p>用你自己的场景填一份需求，把操作和检查条件整理在一起。</p></div>
+          <p><strong>带走</strong>一份可复制的需求，以及做完后能逐条检查的清单。</p>
+        </li>
       </ol>
-    </article>
-    <section class="hub-section learning-topics" aria-labelledby="reading">
-      <h2 id="reading">接着学什么？</h2>
+    </section>
+    <section class="hub-section learning-topics" aria-labelledby="extra-topics">
+      <h2 id="extra-topics">按你想做的网站继续练</h2>
       <div class="hub-reading">
-        <a href="compare-product-details/index.html"><strong>我只想看一眼参数</strong><span>用三种方式打开第二款产品的尺寸，比较关闭后从哪里继续看。</span><i aria-hidden="true">→</i></a>
-        <a href="interface-design/index.html"><strong>界面设计</strong><span>用同一场活动比较两种排版，看读者能否一眼找到报名入口。</span><i aria-hidden="true">→</i></a>
-        <a href="workbench/index.html"><strong>工作台设计</strong><span>从一份名单选中一个人，观察详情区哪些信息应该跟着换。</span><i aria-hidden="true">→</i></a>
-        <a href="motion/index.html"><strong>动效与分镜</strong><span>观察点按钮之前、面板进入时、停稳之后的三幅画面。</span><i aria-hidden="true">→</i></a>
+        <a href="#hero-section"><strong>做首页</strong><span>分清主视觉区和首屏，试试矮窗口里还能看见什么。</span><i aria-hidden="true">→</i></a>
+        <a href="workbench/index.html"><strong>做管理后台</strong><span>从名单选一个人，观察详情和签到状态如何跟着换。</span><i aria-hidden="true">→</i></a>
+        <a href="motion/index.html"><strong>做页面动效</strong><span>把一个面板的出现过程拆成三步，练习说清起点和落点。</span><i aria-hidden="true">→</i></a>
+        <a href="../examples/index.html"><strong>看全部动手示例</strong><span>按主题试试筛选、图片占位、取消与撤销等效果。</span><i aria-hidden="true">→</i></a>
       </div>
     </section>
     <section class="hub-section hero-card" id="hero-section" aria-labelledby="hero-card-title">

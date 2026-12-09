@@ -1,0 +1,161 @@
+.brief-intro {
+  margin-block: clamp(18px, 4vw, 38px) 26px;
+}
+
+.brief-intro h1 {
+  margin: 0 0 10px;
+  font: 700 clamp(2rem, 1.25rem + 3.7vw, 4.5rem)/1.16 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.brief-intro p {
+  max-width: 38em;
+  margin: 0;
+  color: var(--muted);
+}
+
+.brief-intro a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+}
+
+.brief-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(18px, 4vw, 46px);
+  align-items: start;
+  margin-bottom: clamp(24px, 5vw, 52px);
+}
+
+.brief-lesson h2 {
+  margin: 0 0 8px;
+  font: 700 clamp(1.35rem, 1.1rem + 1.1vw, 2rem)/1.35 var(--serif);
+  text-wrap: balance;
+}
+
+.brief-workspace section > p {
+  margin: 8px 0 14px;
+}
+
+.brief-sample details {
+  padding: 0 clamp(12px, 2vw, 20px) 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--wash);
+}
+
+.brief-sample summary {
+  padding-block: 10px;
+  color: var(--teal);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.brief-sample dl {
+  margin: 0;
+}
+
+.brief-sample dt {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-weight: 650;
+}
+
+.brief-sample dd {
+  margin: 0;
+}
+
+.brief-builder {
+  min-width: 0;
+  padding: clamp(13px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7f7ef;
+  scroll-margin-top: 12px;
+}
+
+.brief-builder textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #74887f;
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--paper);
+  resize: vertical;
+}
+
+.brief-fields {
+  margin-block: 12px 17px;
+}
+
+.brief-fields label {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-weight: 650;
+}
+
+.brief-fields p {
+  margin: 4px 0 12px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.brief-output {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.brief-output textarea {
+  margin-top: 4px;
+  border-color: #729187;
+  background: var(--wash);
+}
+
+.brief-copy-row {
+  display: flex;
+  gap: 7px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.brief-status {
+  margin: 0;
+  color: var(--teal);
+  font-size: .9rem;
+}
+
+.brief-status:not(:empty) {
+  margin-top: 6px;
+}
+
+.brief-review {
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.brief-review ol {
+  padding-inline-start: 1.5rem;
+}
+
+.brief-review li {
+  margin-bottom: 6px;
+}
+
+.brief-review blockquote {
+  max-width: 47em;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-inline-start: 3px solid var(--warm);
+  background: var(--wash);
+}
+
+@media (max-width: 760px) {
+  .brief-workspace { grid-template-columns: minmax(0, 1fr); }
+}
