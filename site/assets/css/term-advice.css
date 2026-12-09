@@ -1,0 +1,14 @@
+.term-advice {
+  margin-block: 22px;
+  padding: clamp(12px, 2vw, 20px);
+  border-inline-start: 3px solid var(--teal);
+  border-radius: 4px;
+  background: var(--wash);
+  overflow-wrap: anywhere;
+}
+.term-advice > section { margin: 0; }
+.term-advice > section + section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.term-advice > section > :is(h2, h3) { margin: 0 0 5px; font-size: 1.05rem; line-height: 1.45; }
+.term-advice > section > p { margin: 0; }
+.term-advice a { display: inline-block; margin-top: 5px; }
+#an-advice { margin-block: 12px; }

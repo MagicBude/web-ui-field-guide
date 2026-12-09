@@ -17,6 +17,8 @@
 
 **可以怎样教。** 给读者两张看起来一样的规格表，在相同的阅读位置打开参数面板，让他分别滚动并关闭。先请他指出“到底哪块跟着动了”，再补上中文名、英文名和关闭后应回到哪里。收集读者第一次说出口的词，用来设计检索入口。
 
+2026 年 12 月 9 日复核安装版的误区字段与配套规则。正式站逐条重写了上游 142 条的常见误区，为本站另外 13 条也补上同类说明。选取底部入口与安全区、弹层与背景滚动、表单与键盘、封面与占位、固定栏与滚动范围五组问题，从对应词条直接进入既有练习。浏览器能核对入口和模拟结果，真实手机上的系统手势区、输入法和应用内体验仍待读者用目标设备试过。[正式词典](../../site/terms/index.html) · [上游配套说明](https://github.com/mouse-lin/finesse-term/blob/e5abc56382ab0c393aa11f9d877c6db91d9956c0/skills/finesse-term/SKILL.md)
+
 ## finesse-skill：把审美偏好变成看得见的改动
 
 仓库里的技能名为 `finesse-ui`。使用清单面向缺少设计经验的人，从网站用途和期望的样子切入。技能按品牌展示、办事工具、电商等情境安排界面设计，也考虑手机容器。同一种排法是否合适，取决于读者来这里有什么事要做。[中文使用清单](https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/USAGE.md) · [技能定义](https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/SKILL.md)

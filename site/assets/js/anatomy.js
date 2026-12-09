@@ -67,6 +67,7 @@
   const chooser = document.querySelector("#an-jump");
   const toggle = document.querySelector("#labels-toggle");
   const mobileNote = document.querySelector("#mobile-readout");
+  const advice = document.querySelector("#an-advice");
   const pins = Array.from(page.querySelectorAll("[data-pin]"));
   const visitorLinks = Array.from(page.querySelectorAll("a[href]"), link => [link, link.getAttribute("href")]);
   const visitorSummaries = page.querySelectorAll("summary");
@@ -100,6 +101,7 @@
       ["an-use", "use"], ["an-example", "example"], ["an-prompt", "prompt"]]) {
       document.getElementById(target).textContent = part[field];
     }
+    window.renderTermAdvice?.(advice, key);
     mobileNote.querySelector("b").textContent = part.title;
     mobileNote.querySelector("span").textContent = part.use;
     mobileNote.hidden = !showMobile;

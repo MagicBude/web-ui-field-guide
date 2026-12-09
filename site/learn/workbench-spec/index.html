@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="从个人工具或业务后台的一个想法出发，写清谁来用、数据从哪里来、第一次打开怎样用，再生成可交给 AI 的工作台规格。">
+  <title>从一句想法写出工作台规格 · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/workbench-spec.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/workbench-spec.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="learn"></header>
+  <main id="main" class="container res-page workbench-spec">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html#extra-topics">课程路线</a><span aria-hidden="true">/</span><span aria-current="page">工作台规格</span></nav>
+    <header class="wb-intro">
+      <h1><span>从一句想法</span><span>写出工作台规格</span></h1>
+      <p>“想做个工作台”时，先说清每天由谁打开、要办什么事。再问一句，屏幕上那句话里的数据由谁写进来？把答案排进页面，就能拿去请 AI 做一个可以实际检查的初版。</p>
+      <a class="button" href="#workbench-editor">打开规格练习</a>
+    </header>
+
+    <div class="wb-workflow" id="wb-workflow" hidden>
+      <fieldset class="wb-domain">
+        <legend>你的工作台给谁用？</legend>
+        <label><input id="wb-domain-personal" type="radio" name="wb-domain" value="personal"> 给自己或家庭用</label>
+        <label><input id="wb-domain-system" type="radio" name="wb-domain" value="system" checked> 给团队办一项业务</label>
+      </fieldset>
+      <p class="wb-note">切换用途中会保留两边的草稿。离开本页前，可以下载或复制要留用的规格。</p>
+
+      <div class="wb-choices">
+        <section class="wb-panel" id="workbench-structures" aria-labelledby="wb-structures-title">
+          <h2 id="wb-structures-title">首屏先回答哪个问题？</h2>
+          <p>同一个行业可以有不同的工作台。先选读者最常问的那类问题，看看怎样把答案摆进第一屏。</p>
+          <label for="wb-structure">11 种工作台结构</label>
+          <select id="wb-structure"></select>
+          <dl class="wb-guide">
+            <div><dt>打开时最想知道</dt><dd id="wb-structure-question"></dd></div>
+            <div><dt>可以怎样排</dt><dd id="wb-structure-example"></dd></div>
+          </dl>
+        </section>
+        <section class="wb-panel" id="workbench-scenarios" aria-labelledby="wb-scenes-title">
+          <h2 id="wb-scenes-title">找一个可改写的场景</h2>
+          <p>先预览一个场景，再决定带哪些文字进表单。换一种结构时，仍可用同一个场景比较首屏问题。</p>
+          <label for="wb-scenario" id="wb-scenario-label">业务场景</label>
+          <select id="wb-scenario"></select>
+          <p class="wb-scenario-note" id="wb-scenario-note"></p>
+          <div class="wb-actions">
+            <button class="button secondary" type="button" id="wb-fill">把示例填入空白项</button>
+            <button class="button secondary" type="button" id="wb-replace">用示例替换当前输入</button>
+          </div>
+          <p class="wb-note" id="wb-scene-status" role="status"></p>
+        </section>
+      </div>
+
+      <section id="workbench-editor" aria-labelledby="wb-editor-title" class="wb-main">
+        <h2 id="wb-editor-title">写你自己的工作台</h2>
+        <form id="wb-form" class="wb-panel wb-form">
+          <div class="wb-fields">
+            <div>
+              <label for="wb-object">主要对象</label>
+              <textarea id="wb-object" rows="2" required aria-describedby="wb-object-hint"></textarea>
+              <p id="wb-object-hint">比如一张工单、一份睡眠记录。页面上的一行代表什么？</p>
+            </div>
+            <div>
+              <label for="wb-reader">使用者和打开时机</label>
+              <textarea id="wb-reader" rows="2" required aria-describedby="wb-reader-hint"></textarea>
+              <p id="wb-reader-hint">谁会每天打开？有多人时，先写清两种角色各来做什么。</p>
+            </div>
+            <div>
+              <label for="wb-first-screen">首屏要回答的问题</label>
+              <textarea id="wb-first-screen" rows="2" required aria-describedby="wb-screen-hint"></textarea>
+              <p id="wb-screen-hint">给一句具体示例。带数字时，说出这项数字回答了谁的什么问题。</p>
+            </div>
+            <div>
+              <label for="wb-action">主要动作与返回位置</label>
+              <textarea id="wb-action" rows="2" required aria-describedby="wb-action-hint"></textarea>
+              <p id="wb-action-hint">从哪里开始，点完在哪儿看结果，怎样回去接着办下一项？</p>
+            </div>
+            <div>
+              <label for="wb-writer">哪些数据由谁写入？</label>
+              <textarea id="wb-writer" rows="2" required aria-describedby="wb-writer-hint"></textarea>
+              <p id="wb-writer-hint">给具体字段写明来自人工录入、系统事件、外部来源或计算。</p>
+            </div>
+            <div>
+              <label for="wb-empty">第一次打开，没有数据怎么办？</label>
+              <textarea id="wb-empty" rows="2" required aria-describedby="wb-empty-hint"></textarea>
+              <p id="wb-empty-hint">区分还没有记录、今天已做完和数据暂时没接上。告诉人下一步去哪。</p>
+            </div>
+            <div class="wb-field-wide">
+              <label for="wb-check">怎样动手检查？</label>
+              <textarea id="wb-check" rows="2" required aria-describedby="wb-check-hint"></textarea>
+              <p id="wb-check-hint">写一组初始状态、实际操作和能亲眼看到的结果。</p>
+            </div>
+          </div>
+          <button class="button" type="submit" id="wb-generate">生成给 AI 的规格</button>
+        </form>
+      </section>
+    </div>
+    <noscript><p>开启 JavaScript 后可以切换场景、改写和下载。你也可以手写一份规格，依次记录主要对象、使用者、首屏问题、主要动作、数据来源、空状态和验收步骤。</p></noscript>
+
+    <section class="wb-main" id="workbench-schema" aria-labelledby="wb-schema-title">
+      <h2 id="wb-schema-title">需要哪些入口，点进去是怎样一页？</h2>
+      <details class="wb-panel">
+        <summary>查看六类频道和常见页面层级</summary>
+        <dl class="wb-modules">
+          <div><dt>今天</dt><dd>打开时先看需要处理的事和变化。</dd></div>
+          <div><dt>记录</dt><dd>填写观察、登记工单、导入已有资料。</dd></div>
+          <div><dt>回顾</dt><dd>回看趋势、历史和结果。</dd></div>
+          <div><dt>工具</dt><dd>临时使用计算、转换或快速操作。</dd></div>
+          <div><dt>知识</dt><dd>查一次说明、字段规则或操作办法。</dd></div>
+          <div><dt>外部入口</dt><dd>去已有的机构、文档或其他系统办事。</dd></div>
+        </dl>
+        <p>个人工具可用“今天 → 记录 → 回顾”串起每天的操作。业务系统可画出一级入口“工单总览”、二级“待派工单列表”和三级“一张工单的详情及处理记录”，标注派单后返回哪个筛选结果。单屏能办完的任务可以直接留在一屏。</p>
+      </details>
+    </section>
+
+    <section class="wb-main wb-panel" id="workbench-output" aria-labelledby="wb-output-title">
+      <h2 id="wb-output-title">带走一份可验收的规格</h2>
+      <label for="wb-result">可复制的文字</label>
+      <textarea id="wb-result" rows="12" readonly placeholder="填写后，点“生成给 AI 的规格”。"></textarea>
+      <div class="wb-actions" id="wb-output-actions" hidden>
+        <button class="button" type="button" id="wb-copy" disabled>复制规格</button>
+        <button class="button secondary" type="button" id="wb-download" disabled>下载 TXT</button>
+      </div>
+      <p class="wb-note" id="wb-output-status" role="status"></p>
+    </section>
+    <p class="wb-next">想实际试一次列表与详情怎么联动，可以用<strong>走读活动签到台</strong>核对。<a href="../workbench/index.html#compare">打开签到台</a></p>
+    <p class="wb-note">结构、场景分类与规格方法参考西瓜同学的 Finesse Brief v0.5.0。本页使用《网页表达课》的中文练习。<a href="../../about/index.html">关于、版本与许可</a></p>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

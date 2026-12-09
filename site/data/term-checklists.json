@@ -1,0 +1,37 @@
+[
+  {
+    "terms": ["sticky-footer", "safe-area", "tab-bar"],
+    "title": "底部入口和系统手势区",
+    "instruction": "先让报名栏贴在预览底边，再打开模拟手势区。比较留位前后按钮能不能完整点到，滚到末尾看看最后一行是否还能读全。发布前用目标手机再试一次。",
+    "url": "examples/mobile-footprint/index.html#sticky-footer",
+    "label": "试底部留位"
+  },
+  {
+    "terms": ["modal", "drawer", "bottom-sheet", "action-sheet", "scroll-lock"],
+    "title": "弹层和背景滚动",
+    "instruction": "面板需要先关掉才能回到主页面时，要一起检查滚动。先在背景停在一本书旁边，打开面板滑到底再关掉，背景应还停在那本书。",
+    "url": "terms/entry/index.html?id=scroll-lock#demo",
+    "label": "试背景滚动"
+  },
+  {
+    "terms": ["form-validation", "keyboard-push"],
+    "title": "输入框和手机键盘",
+    "instruction": "点开输入框后，要能看见正在填写的内容和提示，也要能滚到提交按钮。先在示例比较挡住与让位，再拿目标手机实际输入一次。",
+    "url": "terms/entry/index.html?id=keyboard-push#demo",
+    "label": "试键盘遮挡"
+  },
+  {
+    "terms": ["aspect-ratio", "cls", "lazy-load"],
+    "title": "封面占位和加载后的按钮",
+    "instruction": "先找到两张卡片的场次入口，再让封面出现。看哪张卡的入口还留在虚线标出的位置。给图片预留空间时，也要在窄屏看一下封面比例。",
+    "url": "examples/cover-shift/index.html#aspect-ratio",
+    "label": "对照封面加载"
+  },
+  {
+    "terms": ["sticky", "scroll-container", "sticky-footer"],
+    "title": "固定栏和真正滚动的那一块",
+    "instruction": "先在书单框里滚，再从框外滚动页面。观察标题何时贴住、何时被下一组顶走。写需求时说清哪一块滚动、操作栏要贴在哪条边。",
+    "url": "examples/sticky-reading/index.html#scroll-container",
+    "label": "比较两处滚动"
+  }
+]

@@ -8,7 +8,10 @@
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/home.css">
   <link rel="stylesheet" href="../assets/css/course.css">
+  <link rel="stylesheet" href="../assets/css/term-advice.css">
   <script defer src="../assets/js/shell.js"></script>
+  <script defer src="../data/catalog.js"></script>
+  <script defer src="../assets/js/term-advice.js"></script>
 </head>
 <body>
   <header data-site-header data-root="../" data-active="learn"></header>
@@ -47,11 +50,14 @@
       </ol>
     </section>
     <section class="hub-section learning-topics" aria-labelledby="extra-topics">
-      <h2 id="extra-topics">按你想做的网站继续练</h2>
+      <h2 id="extra-topics">按你想做的项目继续练</h2>
       <div class="hub-reading">
-        <a href="#hero-section"><strong>做首页</strong><span>分清主视觉区和首屏，试试矮窗口里还能看见什么。</span><i aria-hidden="true">→</i></a>
-        <a href="workbench/index.html"><strong>做管理后台</strong><span>从名单选一个人，观察详情和签到状态如何跟着换。</span><i aria-hidden="true">→</i></a>
-        <a href="motion/index.html"><strong>做页面动效</strong><span>把一个面板的出现过程拆成三步，练习说清起点和落点。</span><i aria-hidden="true">→</i></a>
+        <a href="interface-cases/index.html"><strong>比较完整页面案例</strong><span>用同一件商品比较品牌、电商、数据看板和 AI 任务页。</span><i aria-hidden="true">→</i></a>
+        <a href="workbench-spec/index.html"><strong>写工作台规格</strong><span>从个人或业务场景出发，写清首屏任务、数据来源和验收条件。</span><i aria-hidden="true">→</i></a>
+        <a href="video-storyboard/index.html"><strong>做视频分镜</strong><span>拖动时间线，观察立方体翻转、主题切换、数据节拍和粒子相册。</span><i aria-hidden="true">→</i></a>
+        <a href="#hero-section"><strong>看主视觉与首屏</strong><span>分清主视觉区和首屏，试试矮窗口里还能看见什么。</span><i aria-hidden="true">→</i></a>
+        <a href="workbench/index.html"><strong>试工作台详情</strong><span>从名单选一个人，观察详情和签到状态如何跟着换。</span><i aria-hidden="true">→</i></a>
+        <a href="motion/index.html"><strong>做网页交互动效</strong><span>把一次点击打开面板的过程拆成三步，说明起点和落点。</span><i aria-hidden="true">→</i></a>
         <a href="../examples/index.html"><strong>看全部动手示例</strong><span>按主题试试筛选、图片占位、取消与撤销等效果。</span><i aria-hidden="true">→</i></a>
       </div>
     </section>
@@ -62,6 +68,7 @@
         <p>在<a href="page-anatomy/index.html#hero">书店活动页</a>，从活动大标题到“查看本周场次”的整块介绍叫<strong>主视觉区（Hero Section）</strong>。读者刚打开网页、还没滚动时能看到的范围叫<strong>首屏</strong>。</p>
         <p>图中的内容始终相同。切换窗口高度，看看“查看本周场次”按钮和下方的场次清单什么时候露出来。</p>
         <details class="hero-answer"><summary>看一种写给 AI 的说法</summary><p>活动页主视觉放读书会的名称和“查看本周场次”按钮。在较矮的手机上缩短标题上下的留白，让读者打开页面就能看到这个按钮。</p></details>
+        <div class="term-advice" id="viewport-advice" data-term-advice="initial-viewport" data-advice-heading="h3" hidden></div>
       </div>
       <figure class="hero-experiment">
         <fieldset>

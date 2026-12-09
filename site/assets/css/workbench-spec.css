@@ -1,0 +1,36 @@
+.wb-intro { max-width: 50rem; margin-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
+.wb-intro h1 { font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.16; margin: 0; text-wrap: balance; }
+.wb-intro h1 span { display: inline-block; max-width: 100%; }
+.wb-intro p { max-width: 38em; margin: 1rem 0 1.25rem; }
+.workbench-spec h2 { margin: 0 0 .65rem; font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.wb-domain { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; border: 1px solid var(--line); padding: .5rem 1rem .65rem; margin: 0; }
+.wb-domain legend { padding-inline: .45rem; font-weight: 700; }
+.wb-domain label { display: flex; align-items: center; gap: .45rem; min-height: 44px; cursor: pointer; }
+.wb-domain input { accent-color: var(--teal); }
+.wb-choices, .wb-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.wb-panel { border: 1px solid var(--line); border-radius: .4rem; padding: clamp(.9rem, 2.5vw, 1.5rem); min-width: 0; }
+.wb-choices .wb-panel { background: #fffdf8; }
+.wb-main, .wb-choices { margin-block: 1.5rem 2rem; }
+.workbench-spec :is(section, fieldset)[id] { scroll-margin-top: 1rem; }
+.workbench-spec :is(select, textarea) { border: 1px solid #8ca99b; border-radius: .25rem; background: #fffefa; display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: .55rem .65rem; margin-block: .25rem .35rem; }
+.workbench-spec select { min-height: 44px; }
+.workbench-spec textarea { resize: vertical; font: inherit; line-height: 1.55; white-space: pre-wrap; }
+.wb-panel label, .wb-guide dt, .wb-modules dt { font-weight: 700; }
+.wb-guide { margin-bottom: 0; }
+.wb-guide div + div { margin-top: .5rem; }
+.wb-guide dd, .wb-modules dd { margin-inline-start: 0; }
+.wb-scenario-note { min-block-size: 2.7em; margin-block: .75rem; }
+.wb-note, .wb-fields p { color: var(--muted); font-size: .92rem; margin-block: .35rem .6rem; }
+.wb-note:empty { margin: 0; }
+.wb-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .65rem; }
+.wb-field-wide { grid-column: 1 / -1; }
+.wb-form > button { margin-top: .5rem; }
+.wb-panel summary { cursor: pointer; color: var(--teal); font-weight: 700; }
+.wb-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin-block: 1rem .8rem; }
+.wb-modules > div { padding: .65rem; background: var(--wash); border-radius: .2rem; }
+.wb-next { margin-block: 1rem; }
+@media (max-width: 700px) {
+  .wb-intro h1 span { display: block; }
+  .wb-choices, .wb-fields { grid-template-columns: minmax(0, 1fr); }
+  .wb-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

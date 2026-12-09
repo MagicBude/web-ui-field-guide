@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="用同一盏灯练习品牌页、购物流程、数据看板与 AI 任务台。">
+  <title>同一件商品，四种页面怎样设计？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/interface-cases.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/interface-cases.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="learn"></header>
+  <main id="main" class="container res-page interface-cases">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">课程路线</a><span aria-hidden="true">/</span><span aria-current="page">界面专题</span></nav>
+    <header class="res-catalog-head">
+      <h1>同一件商品，<span class="case-title-line">四种页面怎样设计？</span></h1>
+      <p class="res-intro">一盏折枝台灯，可以让访客看灯光、让顾客选款下单、让店员读销售数据，也可以让 AI 写商品文案。换一个任务，页面就得换一种安排。</p>
+    </header>
+    <nav class="case-jumps" aria-label="本专题目录">
+      <a href="#brand">看灯光<span>品牌页</span></a>
+      <a href="#commerce">选款下单<span>购物流程</span></a>
+      <a href="#dashboard">读销售数据<span>数据看板</span></a>
+      <a href="#ai-console">委托 AI 写文案<span>任务台</span></a>
+      <a href="#source-cases">看上游案例<span>五组参考</span></a>
+    </nav>
+    <noscript><p>可以直接阅读说明和查阅参考清单。打开 JavaScript 后可试点灯、下单、换图表和运行任务。</p></noscript>
+
+    <section id="brand" class="res-section case-module" aria-labelledby="case-brand-title">
+      <header class="case-module-intro">
+        <h2 id="case-brand-title">品牌页先让人看见灯光</h2>
+        <p>品牌页（Brand Page）介绍东西为什么值得关注。这里让同一个场景熄灯、亮灯，观察主视觉怎样帮助读者判断灯会照到哪里。随后再找规格入口。</p>
+      </header>
+      <div class="case-hero" id="case-hero" data-lit="false">
+        <div class="case-hero-copy">
+          <h3>折枝台灯</h3>
+          <p>低头读书时，灯光落在书页和手边。</p>
+          <div class="case-actions">
+            <button id="case-brand-light" class="button" type="button" aria-pressed="false" data-case-interactive hidden>台灯亮起</button>
+            <a href="#commerce" class="button secondary">查看规格</a>
+          </div>
+        </div>
+        <div class="case-lamp-board" aria-hidden="true"><span class="case-light"></span><span class="case-lamp"></span><span class="case-book"></span></div>
+        <p id="case-brand-status" class="case-hero-status" role="status">台灯关着。桌角、书页和背景同在暗处。</p>
+      </div>
+      <details class="case-sentence"><summary>试着这样写给 AI</summary><p>在商品首屏让读者切换台灯的开关，用同一张桌面呈现照到的范围。启用减少动态效果时直接切换画面，并始终保留查看规格的入口。</p></details>
+    </section>
+
+    <section id="commerce" class="res-section case-module" aria-labelledby="case-commerce-title">
+      <header class="case-module-intro">
+        <h2 id="case-commerce-title">购物页让人从选款走到确认金额</h2>
+        <p>先在商品列表（Product Listing Page）选一款，再在详情（Product Detail Page）改颜色，核对价格和库存。放到购物车（Cart）后改数量，最后在结账（Checkout）选择取货方式。</p>
+      </header>
+      <div class="case-commerce-grid" data-case-interactive hidden>
+        <section class="case-card" aria-labelledby="case-list-title">
+          <h3 id="case-list-title">商品列表</h3>
+          <div class="case-select"><label for="case-product-filter">按用灯位置筛选</label><select id="case-product-filter"><option value="all">所有灯具</option><option value="desk">桌面</option><option value="floor">落地</option><option value="wall">墙上</option></select></div>
+          <ul class="case-products" id="case-products" role="list"></ul>
+        </section>
+        <section class="case-card" id="case-detail" aria-labelledby="case-detail-title">
+          <h3 id="case-detail-title">商品详情</h3>
+          <p id="case-product-name" class="case-product-name" role="status">折枝台灯</p>
+          <p id="case-product-use"></p>
+          <div class="case-select"><label for="case-variant">选择颜色</label><select id="case-variant"></select></div>
+          <p id="case-variant-info" class="case-stock" role="status"></p>
+          <button class="button" type="button" id="case-add">加入购物车</button>
+        </section>
+        <section class="case-card" id="case-cart" aria-labelledby="case-cart-title">
+          <h3 id="case-cart-title">购物车</h3>
+          <p id="case-empty">还没有选灯。</p>
+          <ul id="case-cart-items" role="list"></ul>
+          <p id="case-cart-total" class="case-strong" role="status">商品小计 ¥0</p>
+          <button class="button secondary" type="button" id="case-checkout" aria-expanded="false" aria-controls="case-checkout-panel" disabled>核对结账金额</button>
+        </section>
+        <section class="case-card" id="case-checkout-panel" aria-labelledby="case-checkout-title" hidden>
+          <h3 id="case-checkout-title" tabindex="-1">结账确认</h3>
+          <fieldset class="case-options">
+            <legend>选取货方式</legend>
+            <label><input type="radio" name="case-delivery" value="pickup" checked> 到店自取</label>
+            <label><input type="radio" name="case-delivery" value="courier"> 示例配送 ¥12</label>
+          </fieldset>
+          <dl class="case-price-summary"><dt>商品</dt><dd id="case-subtotal">¥0</dd><dt>配送</dt><dd id="case-shipping">¥0</dd><dt>应付</dt><dd id="case-total">¥0</dd></dl>
+          <button class="button" type="button" id="case-confirm" aria-describedby="case-commerce-note">确认模拟订单</button>
+        </section>
+      </div>
+      <p id="case-commerce-note" class="case-note">本练习使用虚拟订单。金额会随搭配、数量和取货方式更新。</p>
+      <div class="case-actions" data-case-interactive hidden><button class="button secondary" type="button" id="case-commerce-reset">重置购物练习</button><p id="case-commerce-status" role="status"></p></div>
+      <details class="case-sentence"><summary>试着这样写给 AI</summary><p>切换灯具颜色时同时更新价格和库存，购物车按所选颜色分别计价。数量或取货方式改变后，结账金额要用最新的商品小计和配送费重新计算。</p></details>
+    </section>
+
+    <section id="dashboard" class="res-section case-module" aria-labelledby="case-dashboard-title">
+      <header class="case-module-intro">
+        <h2 id="case-dashboard-title">数据看板先挑一个问题回答</h2>
+        <p>想判断哪个门店卖得多，用条形图比较长短。想判断哪一天销量见顶，用折线图按时间看走势。两张图使用折枝台灯同一个星期的销售数据。</p>
+      </header>
+      <div class="case-card">
+        <div class="case-select" data-case-interactive hidden><label for="case-chart-kind">你想知道什么？</label><select id="case-chart-kind"><option value="compare">哪家门店卖得最多？</option><option value="trend">一周中哪天是高点？</option></select></div>
+        <div id="case-chart-compare">
+          <figure class="case-chart">
+            <figcaption>本周按门店汇总 · 销量（盏）</figcaption>
+            <ul class="case-bars" role="list">
+              <li><span>旧城店</span><span class="case-bar-track" aria-hidden="true"><span style="--case-value: 87.5%"></span></span><strong>28</strong></li>
+              <li><span>河街店</span><span class="case-bar-track" aria-hidden="true"><span style="--case-value: 65.625%"></span></span><strong>21</strong></li>
+              <li><span>社区店</span><span class="case-bar-track" aria-hidden="true"><span style="--case-value: 46.875%"></span></span><strong>15</strong></li>
+            </ul>
+          </figure>
+        </div>
+        <div id="case-chart-trend" hidden>
+          <figure class="case-chart">
+            <figcaption>三店每天合计 · 销量（盏）</figcaption>
+            <canvas id="case-trend-canvas" width="720" height="192" aria-hidden="true"></canvas>
+            <p class="case-chart-note">从周一到周日依次为 7、10、8、12、6、13、8 盏。</p>
+          </figure>
+        </div>
+        <p id="case-chart-status" class="case-chart-note" role="status">条形图最上面是旧城店，28 盏。它的条形最长。</p>
+        <details class="case-chart-data"><summary>核对图表的具体数值</summary>
+          <dl class="case-original-data"><dt>门店小计</dt><dd>旧城店 28、河街店 21、社区店 15。</dd><dt>逐日合计</dt><dd>周一 7、周二 10、周三 8、周四 12、周五 6、周六 13、周日 8。</dd><dt>一周总计</dt><dd>64 盏。</dd></dl>
+        </details>
+      </div>
+      <details class="case-sentence"><summary>试着这样写给 AI</summary><p>店员要先比较三家门店本周销量，再找一周的销售高点。前一个问题用按销量排序的横向条形图，后一个用从周一到周日的折线图。两个视图都写出单位和具体数值。</p></details>
+    </section>
+
+    <section id="ai-console" class="res-section case-module" aria-labelledby="case-ai-title">
+      <header class="case-module-intro">
+        <h2 id="case-ai-title">AI 任务台显示进度、决定和结果</h2>
+        <p>把“为折枝台灯写一段商品文案”交给模拟助手。在它等待你确认是否使用示例库存时，试批准或停止，观察进度日志还保留什么。</p>
+      </header>
+      <div class="case-card case-job" data-case-interactive hidden>
+        <div class="case-job-header"><h3>为折枝台灯写一段商品文案</h3><p id="case-ai-status" role="status">待开始</p></div>
+        <ol id="case-ai-log" class="case-job-log" aria-label="任务进度记录"></ol>
+        <section class="case-approval" id="case-ai-review" aria-labelledby="case-approval-title" hidden>
+          <h4 id="case-approval-title">需要你确认</h4>
+          <p>文案可以引用这一批货样：暖砂色 3 盏，石墨色 2 盏。确认后继续生成草稿。</p>
+          <button id="case-ai-approve" class="button" type="button">批准使用示例库存</button>
+        </section>
+        <section id="case-ai-result" aria-labelledby="case-ai-result-title" hidden><h4 id="case-ai-result-title">可用结果</h4><p id="case-ai-output"></p></section>
+        <div class="case-actions">
+          <button id="case-ai-start" class="button" type="button">运行模拟任务</button>
+          <button id="case-ai-stop" class="button secondary" type="button" disabled>停止任务</button>
+          <button id="case-ai-reset" class="button secondary" type="button" disabled>重置任务</button>
+        </div>
+      </div>
+      <details class="case-sentence"><summary>试着这样写给 AI</summary><p>给生成任务显示当前状态。需要引用库存信息时暂停，展示将要使用的数据并请求确认。停止后保留已有文案草稿和日志，明确哪些步骤还未完成。</p></details>
+    </section>
+
+    <section id="source-cases" class="res-section case-module" aria-labelledby="case-source-title">
+      <header class="case-module-intro">
+        <h2 id="case-source-title">带着一个问题看参考案例</h2>
+        <p>五组共 30 个界面案例。链接打开上游固定版本的源文件，旁边的观察题可以用在你自己的页面。</p>
+      </header>
+      <div data-case-interactive hidden>
+        <div class="case-select"><label for="case-source-search">在案例中查找</label><input type="search" id="case-source-search" placeholder="例如：图表、卡片、手机"></div>
+        <p id="case-source-status" class="case-note" role="status">30 个案例 · 5 组</p>
+      </div>
+      <div id="case-sources" class="case-source-list">
+        <details class="case-source-group" id="source-brand">
+          <summary>品牌与作品展示 <span data-case-count>9 个</span></summary>
+          <ul class="case-source-items" role="list">
+            <li data-case-ref="aether-cinematic-tech"><div><strong>空间智能展厅</strong><p>把粒子背景想成静止画面，标题还能说明这里在介绍什么吗？</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/aether-cinematic-tech.html" aria-label="打开空间智能展厅的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="signal-phosphor-terminal"><div><strong>荧光终端</strong><p>从荧光终端里分辨会变化的数据和纯装饰纹理。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/signal-phosphor-terminal.html" aria-label="打开荧光终端的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="flux-fluid-simulation"><div><strong>流体模拟</strong><p>动态背景停下来时，文字与背景的对比还够吗？</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/flux-fluid-simulation.html" aria-label="打开流体模拟的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="nova-brutal-typographic"><div><strong>数字时装周</strong><p>比较轮廓字和实心字，看读者会先读哪一句。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/nova-brutal-typographic.html" aria-label="打开数字时装周的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="offscreen-editorial"><div><strong>影像季刊</strong><p>找出图、图注和下一段正文之间的对应关系。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/offscreen-editorial.html" aria-label="打开影像季刊的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="studio-quiet-luxury"><div><strong>建筑工作室</strong><p>比较照片面积与留白，找出页面留给标题的空间。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/studio-quiet-luxury.html" aria-label="打开建筑工作室的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="sparkcraft-bauhaus-geometric"><div><strong>几何创意工作室</strong><p>找出哪个形状最醒目，哪些形状在陪衬。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/sparkcraft-bauhaus-geometric.html" aria-label="打开几何创意工作室的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="morph-variable-type"><div><strong>可变字形</strong><p>即使字形不再变化，静止的文字仍有主次吗？</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/morph-variable-type.html" aria-label="打开可变字形的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="caliber-precision-horology"><div><strong>机械机芯</strong><p>从表盘找规格，检查数字与标注是否容易对上。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/caliber-precision-horology.html" aria-label="打开机械机芯的上游源文件">源文件 ↗</a></li>
+          </ul>
+        </details>
+        <details class="case-source-group" id="source-dashboard">
+          <summary>读数据的工具页 <span data-case-count>8 个</span></summary>
+          <ul class="case-source-items" role="list">
+            <li data-case-ref="buildly-growth-dashboard"><div><strong>增长数据面板</strong><p>总数、占比、时间趋势各用了哪种图表？</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/buildly-growth-dashboard.html" aria-label="打开增长数据面板的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="stakent-monitoring-dashboard"><div><strong>基础设施监控</strong><p>区分只读趋势线和可以拖动的滑块。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/stakent-monitoring-dashboard.html" aria-label="打开基础设施监控的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="acru-financial-dashboard"><div><strong>团队效率面板</strong><p>指向堆叠柱中的一段，观察提示怎样说清系列和数值。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/acru-financial-dashboard.html" aria-label="打开团队效率面板的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="pawcare-adaptive-health"><div><strong>宠物信息面板</strong><p>切换主题后，检查同一数据还可不可以比较。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/pawcare-adaptive-health.html" aria-label="打开宠物信息面板的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="nodeflux-api-console"><div><strong>邮件投递面板</strong><p>观察投递、用量与趋势三项指标谁占更大面积。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/nodeflux-api-console.html" aria-label="打开邮件投递面板的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="inkline-publishing-cms"><div><strong>知识库管理台</strong><p>从摘要转到网页预览，看看标注和对象怎样对应。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/inkline-publishing-cms.html" aria-label="打开知识库管理台的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="huddle-team-workspace"><div><strong>课程学习面板</strong><p>分别找出组内最高项和整体排名最高项。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/huddle-team-workspace.html" aria-label="打开课程学习面板的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="ledgerio-treasury-console"><div><strong>订阅分析面板</strong><p>比较同一行里的短条和文字数值各能帮忙做什么。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/ledgerio-treasury-console.html" aria-label="打开订阅分析面板的上游源文件">源文件 ↗</a></li>
+          </ul>
+        </details>
+        <details class="case-source-group" id="source-ai">
+          <summary>委托 AI 的任务页 <span data-case-count>1 个</span></summary>
+          <ul class="case-source-items" role="list">
+            <li data-case-ref="relay-agent-console"><div><strong>订单异常处理台</strong><p>找当前步骤、人工决定的位置和已经交付的结果。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/relay-agent-console.html" aria-label="打开订单异常处理台的上游源文件">源文件 ↗</a></li>
+          </ul>
+        </details>
+        <details class="case-source-group" id="source-mobile">
+          <summary>手机网页（H5） <span data-case-count>5 个</span></summary>
+          <ul class="case-source-items" role="list">
+            <li data-case-ref="h5-pawpal-app-shell"><div><strong>宠物养护档案</strong><p>切换宠物档案时，留意哪些栏目入口还在原来的位置。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-pawpal-app-shell.html" aria-label="打开宠物养护档案的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="h5-fern-meal-desk"><div><strong>一日三餐记录</strong><p>从重点读数走到底部记一餐的入口，考虑单手够不够得到。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-fern-meal-desk.html" aria-label="打开一日三餐记录的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="h5-peach-daily-desk"><div><strong>日常习惯记录</strong><p>查同心圆中每条轨道是否有自己的文字说明和数量。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-peach-daily-desk.html" aria-label="打开日常习惯记录的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="h5-sheet-lab"><div><strong>弹层交互实验室</strong><p>慢拖与快速轻甩以后，观察底部面板落在哪一档。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-sheet-lab.html" aria-label="打开弹层交互实验室的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="h5-brew-mobile-pdp"><div><strong>挂耳咖啡商品详情</strong><p>换规格或数量时，找出价格、库存和加购反馈。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/h5-brew-mobile-pdp.html" aria-label="打开挂耳咖啡商品详情的上游源文件">源文件 ↗</a></li>
+          </ul>
+        </details>
+        <details class="case-source-group" id="source-apple">
+          <summary>Apple 风格排版研究 <span data-case-count>7 个</span></summary>
+          <ul class="case-source-items" role="list">
+            <li data-case-ref="apple-overview"><div><strong>卡片比例</strong><p>比较不同卡片面积，判断哪项信息会先被读到。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-overview.html" aria-label="打开卡片比例的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="apple-bento"><div><strong>不等大卡片组合</strong><p>找出不等大卡片共用的对齐线。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-bento.html" aria-label="打开不等大卡片组合的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="apple-contrast"><div><strong>明暗对照</strong><p>在深色和浅色背景上分别找数量和标签。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-contrast.html" aria-label="打开明暗对照的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="apple-layout"><div><strong>间距与放大镜</strong><p>区分卡片内侧的空白与卡片之间的距离。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-layout.html" aria-label="打开间距与放大镜的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="apple-gallery"><div><strong>连续图库</strong><p>检查关闭图库详情后还能不能找到原来那张图。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-gallery.html" aria-label="打开连续图库的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="apple-corners"><div><strong>边角与受光方向</strong><p>并排比较圆角和亮边是否改变卡片的厚度感。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-corners.html" aria-label="打开边角与受光方向的上游源文件">源文件 ↗</a></li>
+            <li data-case-ref="apple-palette"><div><strong>中性表面配色</strong><p>弱化强调色后，试着辨认相邻内容块的边界。</p></div><a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple-palette.html" aria-label="打开中性表面配色的上游源文件">源文件 ↗</a></li>
+          </ul>
+        </details>
+      </div>
+      <p class="case-note">参考文件来自西瓜同学的 finesse-ui。Apple 相关案例的照片与商标权属见上游说明。<a href="https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple/ASSETS.md">上游素材说明</a> · <a href="../../about/index.html">本站关于与致谢</a></p>
+    </section>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

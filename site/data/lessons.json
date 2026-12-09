@@ -10,5 +10,8 @@
   {"id":"initial-viewport","type":"term","group":"base","title":"首屏","en":"Above the Fold","summary":"打开网页还没滚动时，眼前能看见的范围就是首屏。切换书店页面的窗口高度，观察同一个主视觉里的按钮什么时候出现。","url":"learn/index.html#hero-section","action":"切换窗口高度","aliases":["第一屏","折叠线以上"],"phrases":["不滚动的时候能看到哪些","手机一打开能看到哪里"]},
   {"id":"workbench","type":"guide","title":"从名单切到一个人的详情","summary":"名单是入口，详情是上下文。选人以后观察右侧显示谁的信息。","url":"learn/workbench/index.html","aliases":["工作台","名单","主从布局"],"phrases":["点左边换右边的内容"]},
   {"id":"motion","type":"guide","title":"把面板出现的过程讲清楚","summary":"从动作发生之前开始描述，说清起点、移动方向和结束时的样子。","url":"learn/motion/index.html","aliases":["分镜","动效","进场"],"phrases":["怎样讲清面板怎么动"]},
+  {"id":"interface-cases","type":"guide","title":"同一件商品，四种页面怎样设计？","summary":"用同一件商品对照品牌介绍、筛选到结算、数据看板和 AI 任务。附上游界面案例观察索引。","url":"learn/interface-cases/index.html","aliases":["界面案例","完整商品页","电商结账","数据看板","AI控制台","Finesse UI"],"phrases":["怎么做完整商品页","我想做个能选规格结账的页面","AI任务怎么审批和停止"]},
+  {"id":"workbench-spec","type":"guide","title":"从一句想法写出工作台规格","summary":"在个人用途或业务场景中选一个起点，写清首屏任务、数据来源和验收条件，生成可复制的规格。","url":"learn/workbench-spec/index.html","aliases":["工作台规格","后台需求模板","个人工作台","业务工作台","Finesse Brief"],"phrases":["我想给自己做一个记账工作台","从一句话写出后台需求","后台的数据要填到哪里"]},
+  {"id":"video-storyboard","type":"guide","title":"把一段视频动效拆成分镜","summary":"播放和逐段观察四种视频主效果，学习把同一组纸样安排进六秒分镜。","url":"learn/video-storyboard/index.html","aliases":["视频分镜","六秒分镜","短视频动效","帧动画","Frame Smith"],"phrases":["我想给产品做一条短视频","我想拖动时间轴看中间发生了什么","六秒的分镜怎么写"]},
   {"id":"panel-motion","type":"example","title":"同一张票，三种出现方式","summary":"打开同一张票，比较它在屏幕上进入的位置与方式。","url":"examples/panel-motion/index.html","aliases":["弹层实验室","面板动效","弹层进场"],"phrases":["弹窗应该怎么出现","面板如何出现"]}
 ]

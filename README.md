@@ -19,6 +19,8 @@
 
 想单独练一个效果，可以去[看示例](site/examples/index.html)。只知道“点一下从右边滑出来”时，可以去[站内搜索](site/search/index.html)用日常说法查找。静态页面、样式、交互和词典数据都随 `site/` 提供。
 
+跟着自己的项目继续学时，可以[操作四种完整页面案例](site/learn/interface-cases/index.html)、[写一份工作台规格](site/learn/workbench-spec/index.html)，或者[把一段视频动效拆成分镜](site/learn/video-storyboard/index.html)。
+
 比如，拖动[卡片间距的两根滑杆](site/examples/card-spacing/index.html)能看见文字、边框和下一张卡各自怎样变化。打开[响应式书架](site/examples/responsive-shelf/index.html)，把宽度从 540 调到 539 像素，就能看见第三本书换到下一行。
 
 术语选题与设计参考见[关于与致谢](site/about/index.html)。早期资料和阅读版归档在[项目文档](docs/README.md)中。

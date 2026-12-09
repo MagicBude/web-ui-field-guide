@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="用同一组纸样比较四种视频主效果，停在关键画面，再写一份可核对的六秒分镜。">
+  <title>把一段视频动效拆成分镜 · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/video-storyboard.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/video-storyboard.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="learn"></header>
+  <main id="main" class="container video-lesson">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html#extra-topics">课程路线</a><span aria-hidden="true">/</span><span>视频动效</span></nav>
+    <header class="video-intro">
+      <h1>把一段视频动效拆成分镜</h1>
+      <p>“我想让照片像翻一叠纸那样出现。”先用同一组山岚纸样试四种主要动作，再停在中间看。分镜（Storyboard）就是把值得停下来看的一刻画出来，写上它何时发生、观众要看到什么。</p>
+      <nav class="video-jump-links" aria-label="本页内容">
+        <a href="#beats">播放和停帧</a><a href="#storyboard-example">六秒分镜</a><a href="#techniques">查动效说法</a><a href="#video-acceptance">检查成品</a>
+      </nav>
+    </header>
+
+    <section id="beats" class="video-lab" aria-labelledby="video-lab-title">
+      <h2 id="video-lab-title">同一套纸样，四种主要动作</h2>
+      <p>把片子分成几段，每段只让观众注意一件事，这样的一段叫节拍（Beat）。先停在 1.8 秒，再换一种主要动作，比较两种画面在同一时刻各自发生了什么。</p>
+      <fieldset id="video-engines" class="video-engines" hidden>
+        <legend>选择要看的主要动作</legend>
+        <label id="poster-cube" tabindex="-1"><input type="radio" name="video-engine" value="cube" checked>立方体翻面</label>
+        <label id="capsule-mask" tabindex="-1"><input type="radio" name="video-engine" value="capsule">胶囊遮罩</label>
+        <label id="data-pulse" tabindex="-1"><input type="radio" name="video-engine" value="data">数据节拍</label>
+        <label id="particle-album" tabindex="-1"><input type="radio" name="video-engine" value="particles">粒子相册</label>
+      </fieldset>
+      <div class="video-preview-grid">
+        <figure id="video-viewer" class="video-viewer" tabindex="-1" aria-label="纸样动效预览">
+          <div class="video-preview" id="video-preview" data-engine="cube" data-beat="0" aria-hidden="true">
+            <div class="video-ticker"><span>山岚纸样</span><span id="video-scene-label">样品封面</span></div>
+            <div class="video-scene video-cube-stage" data-video-scene="cube">
+              <div class="video-cube">
+                <div class="video-cube-face video-face-front"><i class="video-paper video-paper-1"></i><span>01 岚青</span></div>
+                <div class="video-cube-face video-face-right"><i class="video-paper video-paper-2"></i><span>02 月白</span></div>
+                <div class="video-cube-face video-face-back"><i class="video-paper video-paper-3"></i><span>03 柿红</span></div>
+                <div class="video-cube-face video-face-left"><i class="video-paper video-paper-4"></i><span>04 山蓝</span></div>
+                <div class="video-cube-face video-face-top"><i class="video-paper video-paper-5"></i><span>05 雾灰</span></div>
+                <div class="video-cube-face video-face-bottom"><i class="video-paper video-paper-6"></i><span>06 藤黄</span></div>
+              </div>
+            </div>
+            <div class="video-scene video-theme-stage" data-video-scene="capsule" hidden>
+              <div class="video-theme"><span>昼间纸色</span><div class="video-paper video-paper-2"></div><strong>02 月白</strong></div>
+              <div class="video-theme video-theme-night"><span>夜间纸色</span><div class="video-paper video-paper-2"></div><strong>02 月白</strong></div>
+            </div>
+            <div class="video-scene video-data-stage" data-video-scene="data" hidden>
+              <div class="video-data-paper"><div class="video-crosshair"><i class="video-paper video-paper-2"></i></div><span>纸样 02 · 月白</span></div>
+              <div class="video-data-thread"></div>
+              <div class="video-data-facts">
+                <span>收录 <strong id="video-counter">0</strong> / 06 款</span>
+                <div class="video-ring"><span id="video-percent">0%</span></div>
+              </div>
+            </div>
+            <div class="video-scene video-particle-stage" data-video-scene="particles" hidden>
+              <div class="video-particle-field">
+                <div class="video-album-card"><i class="video-paper video-paper-1"></i><b>01 岚青</b></div>
+                <div class="video-album-card"><i class="video-paper video-paper-2"></i><b>02 月白</b></div>
+                <div class="video-album-card"><i class="video-paper video-paper-3"></i><b>03 柿红</b></div>
+                <div class="video-album-card"><i class="video-paper video-paper-4"></i><b>04 山蓝</b></div>
+                <div class="video-album-card"><i class="video-paper video-paper-5"></i><b>05 雾灰</b></div>
+                <div class="video-album-card"><i class="video-paper video-paper-6"></i><b>06 藤黄</b></div>
+                <i class="video-dust"></i><i class="video-dust"></i><i class="video-dust"></i>
+                <i class="video-dust"></i><i class="video-dust"></i><i class="video-dust"></i>
+              </div>
+            </div>
+            <div class="video-payoff">山岚纸样 · 样册 01</div>
+          </div>
+          <figcaption><span id="video-description">岚青色封面朝前，先认出立方体的正面。</span><span id="video-sync-cue">音画提示 · 1 秒开始转动，同时放一次轻掠声。</span></figcaption>
+        </figure>
+        <section class="video-controls" aria-labelledby="video-rail-title">
+          <h3 id="video-rail-title">停在你想看的一刻</h3>
+          <div id="video-controls" hidden>
+            <div class="video-play-row">
+              <button type="button" class="button" id="video-play">播放六秒</button>
+              <output for="video-time" id="video-time-output" aria-live="off">0.0 / 6.0 秒</output>
+            </div>
+            <p class="video-reduced" id="video-reduced" hidden>浏览器已开启减少动态效果。按关键画面按钮查看，也可以用时间轴调整时刻。</p>
+            <label for="video-time">时间轴 <small>间隔 0.1 秒</small></label>
+            <input type="range" id="video-time" min="0" max="6000" step="100" value="0" aria-valuetext="0.0 秒，开场">
+            <label class="video-audio-choice"><input id="video-audio" type="checkbox">播放时试听一次轻掠声</label>
+            <span id="video-audio-status" role="status"></span>
+            <ol class="video-beat-list" aria-label="可以跳到的关键时刻">
+              <li><button class="video-beat" type="button" data-video-time="0" aria-current="step"><span>0.0 秒</span>开场</button></li>
+              <li><button class="video-beat" type="button" data-video-time="1800"><span>1.8 秒</span>看动作中段</button></li>
+              <li><button class="video-beat" type="button" data-video-time="3000"><span>3.0 秒</span>看纸样就位</button></li>
+              <li><button class="video-beat" type="button" data-video-time="5500"><span>5.5 秒</span>读落点</button></li>
+            </ol>
+            <p id="video-beat-state" class="video-beat-state" role="status">0–1 秒 · 开场</p>
+          </div>
+          <p id="video-static-note">启用 JavaScript 后可以播放、停帧或换一种主要动作。下方各段说明和六秒示例可以直接阅读。</p>
+        </section>
+      </div>
+      <div class="video-observe">
+        <details>
+          <summary>四种主要动作各有什么用途？</summary>
+          <dl>
+            <dt>立方体翻面 <span lang="en">（Poster-cube tumble）</span></dt><dd>三维的六面共用一个中心。停在途中，蓝和白两张封面共享同一条棱，停稳后月白一面朝前。</dd>
+            <dt>胶囊遮罩 <span lang="en">（Capsule theme-flip）</span></dt><dd>圆角形状是显出夜色的窗口。观察圆角边界经过哪一部分，纸样及编号的位置保持一致。</dd>
+            <dt>数据节拍 <span lang="en">（Architecture data-pulse）</span></dt><dd>先认出纸样，再顺着连线读数量和比例。停在中间可比较连线长度、数字和圆环。</dd>
+            <dt>粒子相册 <span lang="en">（Particle-burst album）</span></dt><dd>先聚成一叠，再带着几个小点弹开。停稳后可以逐张识别，把六个编号读一遍。</dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <section id="storyboard-example" class="video-lesson-section" aria-labelledby="video-story-title">
+      <h2 id="video-story-title">把这六秒写给别人看</h2>
+      <p>假设只用一次立方体翻面，把画面、要读的信息和声音写在同一段时间下。影片每秒 30 帧时，六秒对应第 0 到第 179 帧。</p>
+      <div class="video-story-grid">
+        <article><h3>0–1 秒 · 看清封面</h3><p>岚青朝前。给人认出封面和编号的时间。</p></article>
+        <article><h3>1–2.5 秒 · 转过去</h3><p>沿竖轴翻到月白，接近目标时放慢；动作起点配轻掠声。</p></article>
+        <article><h3>2.5–4 秒 · 看停稳的纸</h3><p>月白朝前。读出纸样名和编号 02。</p></article>
+        <article><h3>4–6 秒 · 留下可读画面</h3><p>补上样册名称，留一秒读完，也可用作封面。</p></article>
+      </div>
+      <details class="video-prompt-panel">
+        <summary>展开一条能交给 AI 的需求</summary>
+        <blockquote id="video-prompt">用六张山岚纸样做一段六秒横屏介绍。前一秒让岚青正对镜头；从 1 秒开始沿竖轴翻转，到 2.5 秒月白转正停稳。翻转开始时配一次轻掠声。停稳后读得清纸名和编号 02，最后一秒保留可当封面的完整画面。用 1.8 秒和末帧核对中途与落点。</blockquote>
+        <button type="button" id="video-copy" class="button secondary" hidden>复制需求</button>
+        <span role="status" id="video-copy-status"></span>
+      </details>
+    </section>
+
+    <section id="techniques" class="video-lesson-section" aria-labelledby="video-tech-title">
+      <h2 id="video-tech-title">要找的那个动作叫什么？</h2>
+      <p>展开任意一项，先看它在画面里是什么样子，再读一句可以直接改写的需求。带“看对应画面”的技巧可以跳回纸样预览。声音项还可以对照时间轴上的音画提示。</p>
+      <div class="video-tech-list">
+        <section class="video-tech-group"><h3>内容怎样出现（8 项）</h3>
+        <details class="video-tech-card"><summary>遮罩上升 <span lang="en">Masked line rise</span></summary><p>字往上移动，超出一个固定边框的部分始终藏着，看起来从窗口中升起。</p><blockquote>让『山岚纸样』从题签下边缘向上出现，题签和旁边的图保持原位。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>逐字弹入 <span lang="en">Per-character pop</span></summary><p>短标题中的字依次出现，每个字稍微放大后回落。</p><blockquote>只让封面上『纸样集』三个字依次弹一下，纸张说明一起显示。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>逐词或逐行出现 <span lang="en">Per-word / per-line reveal</span></summary><p>信息按词组或整行依次出现，观众能顺着语句阅读。</p><blockquote>先出现『有纹理』，再出现『也好书写』。下面的两行说明按行出现。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>沿路径描字 <span lang="en">SVG stroke-writing</span></summary><p>一条线从起笔走向收笔，轮廓逐渐完整。</p><blockquote>沿着山形标记的路径画一遍，全部画完再填颜色。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>擦出图片 <span lang="en">Clip-path wipe</span></summary><p>图片本身固定，能看到的区域从窄到宽。</p><blockquote>让一道从左到右的直边揭开纸纹照片，照片上的纤维位置保持不动。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>由虚变实 <span lang="en">Blur-in / focus pull</span></summary><p>轮廓先模糊再清晰，像镜头把焦点移到主体。</p><blockquote>把样纸对焦至能看清纹理，旁边的产品名全程清楚。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>缩放弹入 <span lang="en">Scale-pop</span></summary><p>一个整体先变大，轻轻超过目标尺寸，再缩回稳定。</p><blockquote>确认收样后让勾号弹一下再定住，让结果文字保持平稳。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>错峰入场 <span lang="en">Stagger</span></summary><p>一组同级元素依次启动，可以在短时间里重叠运动。</p><blockquote>三张纸样从左到右依次进场。第二张在第一张快停稳时启动。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="particles" data-video-time="1750">看对应画面 ↑</a></details>
+        </section>
+        <section class="video-tech-group"><h3>画面怎样交接（6 项）</h3>
+        <details class="video-tech-card"><summary>形状扫过 <span lang="en">Mask sweep</span></summary><p>一个实心形状铺开，覆盖范围内露出下个状态。</p><blockquote>从右上角的圆点铺开夜间配色，纸样位置固定。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="capsule" data-video-time="1800">看对应画面 ↑</a></details>
+        <details class="video-tech-card"><summary>擦除转场 <span lang="en">Wipe</span></summary><p>前后两幅画面共享一条移动的分界；直边、中央裂开都可用。</p><blockquote>用从中间往两侧打开的分界，把样纸全貌换成纤维近景。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>聚拢 <span lang="en">Gather</span></summary><p>多个独立物体朝同一处靠拢，最后叠在一起。 在预览中，把时间从 5 秒拖回到 0 秒，就能倒着观察纸样怎样聚到一处。</p><blockquote>选好的三张样纸沿各自路径聚到右下角，叠成一摞。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="particles" data-video-time="5000">看对应画面 ↑</a></details>
+        <details class="video-tech-card"><summary>弹开 <span lang="en">Burst</span></summary><p>一处聚集的物体往各自的位置散开，在终点有轻微回弹。</p><blockquote>把纸堆摊成两行，每张到位后轻轻回弹，最后都停住。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="particles" data-video-time="2000">看对应画面 ↑</a></details>
+        <details class="video-tech-card"><summary>收成胶片条 <span lang="en">Collapse to strip</span></summary><p>大片或成组图像沿同一方向收束，变成一条整齐小图。</p><blockquote>结尾把满屏样纸收成一排缩略图，保留它们原来的阅读顺序。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>有方向的退场 <span lang="en">Choreographed exit</span></summary><p>旧内容依动作离开，给下一段让出位置。</p><blockquote>上一张标签往左退出，下一张从右进来。交接时只留一个能读的主标题。</blockquote><p class="video-tech-note">术语说明</p></details>
+        </section>
+        <section class="video-tech-group"><h3>哪些细节在强调重点（8 项）</h3>
+        <details class="video-tech-card"><summary>数字计数 <span lang="en">Counter</span></summary><p>数字逐步接近目标，单位和标题已经就位。</p><blockquote>样纸数量从 0 走到 20，最后停在整数字，‘张’的位置固定。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="data" data-video-time="1800">看对应画面 ↑</a></details>
+        <details class="video-tech-card"><summary>关系连线 <span lang="en">Network lines</span></summary><p>两个节点之间逐渐长出一条线，表示关联或流向。</p><blockquote>从『抄纸』连到『压平』，再连到『装订』，每一步只新增一条线。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="data" data-video-time="2300">看对应画面 ↑</a></details>
+        <details class="video-tech-card"><summary>环形进度 <span lang="en">Progress ring</span></summary><p>一圈描边沿圆周延长，长度代表比例。</p><blockquote>圆心写 40%，描边走完一圈的五分之二就停。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="data" data-video-time="2800">看对应画面 ↑</a></details>
+        <details class="video-tech-card"><summary>标尺网格 <span lang="en">Ruler grid</span></summary><p>画面上叠有刻度与辅助线，像在读制图纸。</p><blockquote>在样册边缘叠出刻度，产品照片和编号仍要清楚。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="data" data-video-time="0">看对应画面 ↑</a></details>
+        <details class="video-tech-card"><summary>角标信息 <span lang="en">Corner labels</span></summary><p>小号文字固定在边角，提供期号、材料名或日期。</p><blockquote>左下角只写样本编号，换样本时更新，别盖到纹理。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="data" data-video-time="2800">看对应画面 ↑</a></details>
+        <details class="video-tech-card"><summary>十字定位标 <span lang="en">Crosshair</span></summary><p>横线与竖线相交，把目光引向一个点。</p><blockquote>定位标停在纤维交织处，再出现放大细节图。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>收尾强调线 <span lang="en">Accent-line outro</span></summary><p>临近结尾，一条颜色鲜明的线掠过或收束画面。</p><blockquote>封底下方画过一条朱红色细线，线到头后，画面安静下来。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>字标落定 <span lang="en">Wordmark payoff</span></summary><p>品牌或项目名在结尾组成完整字标，留出可辨认的终态。</p><blockquote>最后让工作室名称排成一行，停到能完整读出名字。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="cube" data-video-time="5500">看对应画面 ↑</a></details>
+        </section>
+        <section class="video-tech-group"><h3>三维动作怎么看（4 项）</h3>
+        <details class="video-tech-card"><summary>三维实体编排 <span lang="en">3D cube / ring / card stack</span></summary><p>不同图片像处在同一空间中，形成盒子、圆环或纸堆。</p><blockquote>把六张封面环绕同一中心排列，前方那张正对镜头。</blockquote><a class="video-tech-link" href="#video-viewer" data-video-jump="cube" data-video-time="1700">看对应画面 ↑</a></details>
+        <details class="video-tech-card"><summary>卡片翻面 <span lang="en">Card flip</span></summary><p>看得见正面、变窄的侧面和背面三个过程。</p><blockquote>正面放纸纹，背面放编号，沿竖轴翻到背面后让编号可读。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>景深与镜头轻摆 <span lang="en">Depth of field / camera sway</span></summary><p>前后远近有清晰度差异，视点轻轻移动时层次更明显。</p><blockquote>前面的纸样清楚，后面的稍虚；镜头轻摆时别裁掉主体。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>速度模糊 <span lang="en">Motion blur</span></summary><p>物体快速飞过时，运动方向上出现拖影，停下来就恢复清晰。</p><blockquote>纸样收成一摞时带一点拖影，停下后纹理立刻清楚。</blockquote><p class="video-tech-note">术语说明</p></details>
+        </section>
+        <section class="video-tech-group"><h3>什么声音跟着画面走（6 项）</h3>
+        <details class="video-tech-card"><summary>背景音乐 <span lang="en">Background music / BGM</span></summary><p>一段音乐贯穿多个镜头，建立整体快慢与气氛。</p><blockquote>翻纸样时用轻柔配乐，开始慢慢响起，旁白开口时把音乐压低。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>掠过声 <span lang="en">Whoosh</span></summary><p>一小段空气流动声，对应横移、擦除或转身。</p><blockquote>画面从全貌擦到纹理的起点，配一次短掠过声。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>落点重音 <span lang="en">Impact / boom</span></summary><p>瞬时的低沉重音落在最明确的碰撞或展开时刻。</p><blockquote>所有样纸从一摞摊开的那一下给一记重音。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>轻点声 <span lang="en">Click / tick</span></summary><p>短促清脆，能强调一个确认、跳数或盖章的时刻。</p><blockquote>收样成功，勾号落稳时配一个轻点声。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>渐强铺垫 <span lang="en">Riser</span></summary><p>声音逐步升高或增强，到视觉高潮处结束。</p><blockquote>在最后一叠纸打开前先铺一小段渐强，完全展开时收住。</blockquote><p class="video-tech-note">术语说明</p></details>
+        <details class="video-tech-card"><summary>音画同步 <span lang="en">Audio-visual sync</span></summary><p>某个可看见的动作和可听见的声音在同一时刻发生。</p><blockquote>合上封面的瞬间响一次，单独看和听都能指出是哪一下。</blockquote><p class="video-tech-note">术语说明</p></details>
+        </section>
+      </div>
+    </section>
+
+    <section id="video-acceptance" class="video-lesson-section video-acceptance" aria-labelledby="video-check-title">
+      <h2 id="video-check-title">收到成品后怎样指出问题？</h2>
+      <ol>
+        <li>在 1.8 秒停一帧。两张封面该共享一条棱；若各自乱滑，说明要让它们共同绕一个轴转。</li>
+        <li>在 5.5 秒停一帧。应能完整读到“02 月白”和样册名。字没读完就结束，可以请 AI 多留一秒。</li>
+        <li>把真正的成品静音看一次，再只听声音。静音时也能认出纸名，听到的轻掠声和起转是同一拍。</li>
+      </ol>
+      <details class="video-prompt-panel"><summary>看一句可复查的修改说明</summary><blockquote>我在 5.5 秒暂停时只看见半张月白纸，编号被裁掉了。请等整面转正再留最后一秒，停在 5.5 秒应该能一起读到“02 月白”和样册名。</blockquote></details>
+      <p><a href="../motion/index.html">继续练网页面板动效</a> · <a href="../../about/index.html">关于与致谢</a></p>
+    </section>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

@@ -9,7 +9,10 @@
   <link rel="stylesheet" href="../../assets/css/site.css">
   <link rel="stylesheet" href="../../assets/css/anatomy.css">
   <link rel="stylesheet" href="../../assets/css/course.css">
+  <link rel="stylesheet" href="../../assets/css/term-advice.css">
   <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../data/catalog.js"></script>
+  <script defer src="../../assets/js/term-advice.js"></script>
   <script defer src="../../assets/js/anatomy.js"></script>
 </head>
 <body>
@@ -103,6 +106,7 @@
           <h3>在书店页面里</h3><p id="an-example">从山形标记一直到“到店指南”，整条横带都是页眉。换到另一页，通常还会看到同一套入口。</p>
           <h3>试着这样告诉 AI</h3><blockquote id="an-prompt">每一页顶部沿用同一个页眉。左边放山页书店的名字，右边放读书会和到店指南。</blockquote>
         </div>
+        <div class="term-advice" id="an-advice" data-advice-heading="h3" hidden></div>
         <button class="button secondary" type="button" id="find-region">在图中找到它 ↑</button>
       </aside>
     </section>

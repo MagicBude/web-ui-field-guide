@@ -35,6 +35,7 @@ def main():
         for field in ("url", "media", "demoUrl"):
             if record.get(field):
                 checks.append((SITE / "index.html", record[field]))
+        checks.extend((SITE / "index.html", checklist["url"]) for checklist in record.get("checklists", []))
 
     term_ids = {record["id"] for record in records if record["type"] == "term"}
     problems = []

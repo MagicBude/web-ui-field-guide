@@ -115,6 +115,49 @@ def check_term_routes(page, base):
     open_term(page, base, "鼠标放上去显示一行字", "tooltip")
 
 
+def check_term_advice(page, base):
+    page.goto(base + "index.html")
+    query = page.locator('#home-search-form input[name="q"]')
+    query.fill("从右边滑出来")
+    query.press("Enter")
+    page.locator('#lookup-list [data-id="drawer"]').get_by_role("link", name="读词条").click()
+    advice = page.locator("#drawer-advice")
+    expect(advice.get_by_role("heading", name="容易踩的坑")).to_be_visible()
+    advice.get_by_role("link", name="试背景滚动").click()
+    assert page.url.endswith("id=scroll-lock#demo"), page.url
+    step = page.locator("#demo [data-step]")
+    position = page.locator("#demo .tl-position")
+    for _ in range(10):
+        step.click()
+    expect(position).to_contain_text(re.compile(r"背景已移动 [1-9][0-9]* 像素"))
+    page.locator("#demo [data-reset]").click()
+    page.locator("#demo [data-lock]").check()
+    for _ in range(10):
+        step.click()
+    expect(position).to_contain_text("场次表已到底")
+    expect(position).to_contain_text("背景已移动 0 像素")
+
+    open_term(page, base, "下边那条挡住按钮了", "safe-area")
+    advice = page.locator("#term-advice")
+    expect(advice.get_by_role("heading", name="底部入口和系统手势区")).to_be_visible()
+    advice.get_by_role("link", name="试底部留位").click()
+    assert page.url.endswith("examples/mobile-footprint/index.html#sticky-footer"), page.url
+    page.locator("#mobile-system-band").check()
+    page.locator("#mobile-stick-action").check()
+    page.locator("#mobile-inset-action").check()
+    expect(page.locator("#mobile-footer-phone")).to_have_attribute("data-inset", "true")
+
+    page.goto(base + "learn/page-anatomy/index.html#breadcrumb")
+    advice = page.locator("#an-advice")
+    expect(advice.get_by_role("heading", name="容易踩的坑")).to_be_visible()
+    old_note = advice.locator("p").inner_text()
+    page.locator("#an-jump").select_option("cta")
+    expect(advice.locator("p")).not_to_have_text(old_note)
+    expect(advice.locator("p")).to_contain_text("报名")
+    page.goto(base + "learn/index.html#hero-section")
+    expect(page.locator("#viewport-advice")).to_contain_text("两种窗口高度")
+
+
 def check_home_search(page, base):
     page.goto(base + "index.html")
     query = page.locator('#home-search-form input[name="q"]')
@@ -615,7 +658,9 @@ def check_enlarged_text(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 850}, reduced_motion="reduce")
     try:
         page.goto(base + "examples/visual-style/index.html")
-        page.add_style_tag(content="html { font-size: 200% }")
+        default_size = page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
+        page.add_style_tag(content=":root { font-size: 200% }")
+        assert page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)") == default_size * 2
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
         menu = page.locator(".shell-menu")
         menu.press("Enter")
@@ -625,6 +670,150 @@ def check_enlarged_text(browser, base):
         print(f"{base.split(':', 1)[0]} at 320px: 200% text and menu focus passed.")
     finally:
         page.close()
+
+
+def check_project_topic_routes(page, base):
+    topics = (
+        ("interface-cases", "我想做个能选规格结账的页面", "#commerce"),
+        ("workbench-spec", "我想给自己做一个记账工作台", "#workbench-editor"),
+        ("video-storyboard", "我想给产品做一条短视频", "#beats"),
+    )
+    for slug, query, section in topics:
+        path = slug + "/index.html"
+        page.goto(base + "index.html")
+        page.get_by_role("link", name=re.compile("按项目选专题")).click()
+        expect(page.locator("#extra-topics")).to_be_visible()
+        page.locator(f'.learning-topics a[href="{path}"]').click()
+        assert page.url == base + "learn/" + path, page.url
+        expect(page.locator(section)).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
+        page.goto(base + "search/index.html?" + urlencode({"q": query}))
+        result = page.locator(f'#lookup-list [data-id="{slug}"]')
+        result.get_by_role("link", name="读专题").click()
+        assert page.url == base + "learn/" + path, page.url
+        expect(page.locator(section)).to_be_visible()
+
+    page.goto(base + "examples/index.html")
+    gallery = page.locator(".res-catalog")
+    for slug, _, _ in topics:
+        expect(gallery.locator(f'a[href="../learn/{slug}/index.html"]')).to_be_visible()
+
+
+def check_interface_cases(page, base):
+    page.goto(base + "learn/interface-cases/index.html")
+    light = page.locator("#case-brand-light")
+    light.press("Enter")
+    expect(light).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#case-brand-status")).to_contain_text("书页和桌面中间变亮")
+    filter_select = page.locator("#case-product-filter")
+    filter_select.select_option("wall")
+    expect(page.locator("#case-products button")).to_have_count(1)
+    page.locator("#case-products button").press("Enter")
+    variant = page.locator("#case-variant")
+    expect(variant).to_be_focused()
+    variant.select_option("dew-1")
+    add = page.locator("#case-add")
+    expect(add).to_be_disabled()
+    filter_select.select_option("desk")
+    page.locator("#case-products button").click()
+    variant.select_option("twig-1")
+    add.click()
+    add.click()
+    expect(add).to_be_disabled()
+    page.locator("#case-checkout").click()
+    page.locator('input[name="case-delivery"][value="courier"]').check()
+    expect(page.locator("#case-total")).to_have_text("¥450")
+    page.locator("#case-confirm").click()
+    expect(page.locator("#case-commerce-status")).to_contain_text("共 2 盏")
+    expect(page.locator("#case-commerce-status")).to_contain_text("¥450")
+
+    page.locator("#case-chart-kind").select_option("trend")
+    expect(page.locator("#case-chart-trend")).to_be_visible()
+    expect(page.locator("#case-chart-compare")).not_to_be_visible()
+    expect(page.locator("#case-chart-status")).to_contain_text("13")
+    start = page.locator("#case-ai-start")
+    start.click()
+    expect(page.locator("#case-ai-review")).to_be_visible()
+    page.locator("#case-ai-stop").click()
+    expect(page.locator("#case-ai-status")).to_have_text("已停止")
+    page.locator("#case-ai-reset").click()
+    start.press("Enter")
+    approval = page.locator("#case-ai-approve")
+    expect(approval).to_be_focused()
+    approval.press("Enter")
+    expect(page.locator("#case-ai-result")).to_be_visible()
+    expect(page.locator("#case-ai-status")).to_have_text("已完成")
+    expect(page.locator("#case-ai-reset")).to_be_focused()
+    expect(page.locator("#case-sources details")).to_have_count(5)
+    expect(page.locator("#case-sources li > a")).to_have_count(30)
+
+
+def check_workbench_spec(page, base):
+    page.goto(base + "learn/workbench-spec/index.html")
+    scenarios = page.locator("#wb-scenario")
+    expect(page.locator("#wb-structure option")).to_have_count(11)
+    expect(scenarios.locator("option")).to_have_count(16)
+    topic = page.locator("#wb-first-screen")
+    topic.fill("今天还有三张工单待派。")
+    page.locator("#wb-domain-personal").check()
+    expect(scenarios.locator("option")).to_have_count(12)
+    page.locator("#wb-domain-system").check()
+    expect(scenarios.locator("option")).to_have_count(16)
+    expect(topic).to_have_value("今天还有三张工单待派。")
+    writer = page.locator("#wb-writer")
+    writer.fill("")
+    page.locator("#wb-fill").click()
+    expect(writer).not_to_have_value("")
+    expect(topic).to_have_value("今天还有三张工单待派。")
+    page.locator("#wb-generate").click()
+    result = page.locator("#wb-result")
+    expect(result).to_have_value(re.compile(r"今天还有三张工单待派。.*怎样动手检查", re.S))
+    with page.expect_download() as download:
+        page.locator("#wb-download").click()
+    assert download.value.path().read_text(encoding="utf-8-sig") == result.input_value()
+
+
+def check_video_storyboard(page, base):
+    page.goto(base + "learn/video-storyboard/index.html")
+    preview = page.locator("#video-preview")
+    time_slider = page.locator("#video-time")
+    page.locator('button[data-video-time="1800"]').press("Enter")
+    expect(time_slider).to_have_value("1800")
+    for engine in ("capsule", "data", "particles", "cube"):
+        page.locator(f'input[name="video-engine"][value="{engine}"]').check()
+        expect(preview).to_have_attribute("data-engine", engine)
+        expect(time_slider).to_have_value("1800")
+    page.locator('input[name="video-engine"][value="particles"]').check()
+    time_slider.fill("2500")
+    expect(page.locator("#video-beat-state")).to_contain_text("就位")
+    angles = page.locator(".video-album-card").evaluate_all(
+        "(cards) => cards.map(card => parseFloat(card.style.getPropertyValue('--album-angle')))"
+    )
+    assert angles == [0] * 6, angles
+    mask_link = page.locator('a[data-video-jump="capsule"]')
+    page.locator('details:has(a[data-video-jump="capsule"]) summary').press("Enter")
+    mask_link.press("Enter")
+    expect(page.locator("#video-viewer")).to_be_focused()
+    expect(preview).to_have_attribute("data-engine", "capsule")
+    page.locator('input[name="video-engine"][value="cube"]').check()
+    time_slider.press("End")
+    expect(time_slider).to_have_value("6000")
+    expect(page.locator("#video-time-output")).to_contain_text("6.0")
+    expect(page.locator("#techniques details.video-tech-card")).to_have_count(32)
+    playback = page.locator("#video-play")
+    expect(playback).not_to_be_visible()
+    page.emulate_media(reduced_motion="no-preference")
+    expect(playback).to_be_visible()
+    time_slider.press("Home")
+    expect(time_slider).to_have_value("0")
+    playback.press("Enter")
+    expect(playback).to_have_text("暂停播放")
+    page.wait_for_function("document.getElementById('video-time').valueAsNumber >= 200")
+    playback.press("Enter")
+    expect(playback).to_have_text("继续播放")
+    paused_time = time_slider.input_value()
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    expect(time_slider).to_have_value(paused_time)
 
 
 def check(browser, base, width):
@@ -637,6 +826,7 @@ def check(browser, base, width):
         page.on("response", lambda response: failures.append(response.url) if response.status >= 400 else None)
         check_home_search(page, base)
         check_term_routes(page, base)
+        check_term_advice(page, base)
         check_course(page, base)
         check_controls(page, base)
         check_example_routes(page, base, LAYOUT_EXAMPLES)
@@ -660,6 +850,10 @@ def check(browser, base, width):
         check_search_route(page, base, "扫码进指定页面", "mp-code", "mini-program-services")
         check_mini_program_routes(page, base)
         check_mini_program_services(page, base)
+        check_project_topic_routes(page, base)
+        check_interface_cases(page, base)
+        check_workbench_spec(page, base)
+        check_video_storyboard(page, base)
         assert not failures, failures
         print(f"{base.split(':', 1)[0]} at {width}px: course, search, booking and example journeys passed.")
     finally:
