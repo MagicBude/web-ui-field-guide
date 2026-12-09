@@ -37,3 +37,44 @@
 
 - 阅读 Diátaxis 对教程目标、可见结果和连贯学习步骤的说明。本站围绕同一张报名页安排五次练习，每次留下下一课或最终需求可用的结果。[Diátaxis 教程设计](https://diataxis.fr/tutorials/)
 - 阅读 MDN 对原生展开和模态框的说明，重点查阅摘要控件、键盘操作以及模态框打开后的行为。示例文字、结构和交互设计为本站自编。[MDN 展开控件](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details) · [MDN 对话框](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)
+
+## 草稿与常见控件
+
+2026 年 12 月 9 日查阅以下资料。
+
+- 阅读 MDN 对本地存储、存储受限和文件地址行为的说明，用于第 5 课的草稿及下载退路。[MDN 本地存储](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+- 查阅鼠标移到控件或键盘获得焦点时出现的短提示，重点看怎样继续阅读和收起。本站为同一份书单制作原创练习。[W3C 悬停或聚焦内容](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
+- 查阅标签页、当前面板和键盘移动规则，对照同一本书上的真实操作。[W3C 标签页](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+- 阅读任务完成进度和可访问名称的代码示例。报名练习分别显示当前步骤、已完成步骤和独立的待取书数量。[MDN 进度元素](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress)
+
+## 布局、书单加载与浏览器机制
+
+2026 年 12 月 9 日查阅以下资料。
+
+- 阅读弹性布局中的换行、定位参照和对比度门槛。[活动排版](../../site/examples/layout-board/index.html)使用可换行的按钮、可滚动的小窗口和重新计算对比度的两组文字。[MDN 弹性布局](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts) · [MDN 定位](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position) · [W3C 文字对比度](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- 阅读浏览器复用缓存、过期后核对版本和跨源读取时的许可规则。[长书单加载](../../site/examples/list-loading/index.html)用本地数据展现请求和读取结果，页面会注明模拟环节。[MDN HTTP 缓存](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) · [MDN 跨源资源共享](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
+- 阅读页面区域、事件传播路径以及 Android WebView 的宿主通信文档。[浏览器基础](../../site/examples/browser-basics/index.html)切换真实标签并记录一次点击的处理顺序，App 提供借阅码的情境用本地状态模拟。[W3C 网页区域](https://www.w3.org/WAI/tutorials/page-structure/regions/) · [MDN 事件冒泡](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling) · [Android WebView](https://developer.android.com/develop/ui/views/layout/webapps/webview#BindingJavaScript)
+
+## 移动网页的尺寸、触点与外壳
+
+2026 年 12 月 9 日查阅以下资料。
+
+- 阅读设备宽度、屏幕安全边距和物理像素比的定义。教学画框用可调的尺寸说明视口，把模型里的安全区和像素比例写在预览旁。[MDN 视口设置](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport) · [MDN 安全区变量](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env) · [MDN 设备像素比](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio)
+- 阅读点击目标的尺寸与间隔例外、触摸和鼠标共用的指针事件，以及滚动到边界后的行为。票夹保留可以用键盘执行的入口。[W3C 点击目标最小尺寸](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · [MDN 指针事件](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) · [MDN 滚动边缘行为](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior)
+- 阅读 CSS 视口横竖的判断、振动支持、离线缓存与回退，以及 Open Graph 的标题、配图和网址字段。本站用本地窗口验证排版变化，触感、平台卡片和网络切换用模拟行为讲解。[MDN 视口朝向](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/orientation) · [MDN 振动 API](https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API) · [MDN 离线工作指南](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation) · [Open Graph 协议](https://ogp.me/)
+
+## 动作反馈与视觉对照
+
+2026 年 12 月 9 日查阅以下资料。
+
+- 阅读系统“减少动态效果”的检测方法、交互动效的无障碍要求，以及网页视图切换的工作方式。本站练习可以反复观察操作和结果，操作结果用文字或可查看的终态保留。[MDN 减少动态效果](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) · [W3C 交互动效](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) · [MDN 视图切换](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API)
+- 阅读字重、投影和背景模糊的属性说明。练习同一段文案的一次一项调整，便于观察大小、浓淡、距离感和文字可读性的影响。[MDN 字重](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight) · [MDN 投影](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow) · [MDN 背景滤镜](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter)
+
+## 微信小程序页面与服务
+
+2026 年 12 月 9 日查阅微信开放文档和 CloudBase 文档。例子使用本站原创的通用预览和本地模拟数据，浏览器里的操作结果可以核对。平台实际渲染、授权与消息交付需要在小程序环境中验证。
+
+- 阅读打开下一级页面、返回上一级、加载和显示回调的说明。活动模型显示走过的页面、保留的筛选和触发的事件。[微信开放文档 · 页面路由](https://developers.weixin.qq.com/miniprogram/dev/framework/app-service/route.html) · [微信开放文档 · Page](https://developers.weixin.qq.com/miniprogram/dev/reference/api/Page.html)
+- 阅读分包配置、组件结构和自定义导航样式。用首次和再次进入导览作比较，再观察活动卡传入的数据，以及导航标题旁为系统按钮安排的位置。[微信开放文档 · 分包](https://developers.weixin.qq.com/miniprogram/dev/framework/subpackages/basic.html) · [微信开放文档 · 组件](https://developers.weixin.qq.com/miniprogram/dev/framework/custom-component/) · [微信开放文档 · 页面配置](https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/page.html)
+- 阅读分享内容、登录临时凭证、小程序码入口和订阅结果。模型让读者试出进入的场次以及同意或跳过提醒后的报名记录。[微信开放文档 · 分享回调](https://developers.weixin.qq.com/miniprogram/dev/reference/api/Page.html#onShareAppMessage-Object-object) · [微信开放文档 · 小程序登录](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/login.html) · [微信开放文档 · 获取小程序码](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/qr-code.html) · [微信开放文档 · 订阅消息](https://developers.weixin.qq.com/miniprogram/dev/api/open-api/subscribe-message/wx.requestSubscribeMessage.html)
+- 阅读数据库事务的说明。共享余位练习让两台示意设备尝试同一个名额，用确认结果和余位对照请求前后。[CloudBase · 数据库事务](https://docs.cloudbase.net/database/transaction)

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="用同一张山页书店活动卡，比较字阶、字重、阴影、毛玻璃、噪点、暗角、强调色、圆角和表面明度。">
+  <title>同一张活动卡，怎样让文字和表面分层？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/visual-style.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/visual-style.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container res-page style-lab">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a><span aria-hidden="true">/</span> 活动卡视觉样式</nav>
+    <h1>同一张活动卡，怎样让文字和表面分层？</h1>
+    <p class="res-intro">用山页书店的《林间手记》共读卡做对照。先找第一眼读到的消息，再分开调整字、卡片和封面，观察哪个变化把视线带到了想强调的位置。</p>
+
+    <section class="style-block" aria-labelledby="style-type-heading">
+      <h2 id="style-type-heading">标题先被看见，是因为大还是粗？</h2>
+      <div class="style-terms">
+        <section id="type-scale" aria-labelledby="style-scale-title">
+          <h3 id="style-scale-title">字阶（Type Scale）</h3>
+          <p>把字号分配给标题、正文等用途，读者就能更快找出主次。先看同字号，再切换标题字号，找一眼能认出的书名。</p>
+          <fieldset class="style-options" id="style-scale-options" hidden>
+            <legend>标题字号</legend>
+            <label><input type="radio" name="style-scale" value="flat" checked> 与时间同字号</label>
+            <label><input type="radio" name="style-scale" value="hierarchy"> 放大标题</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>活动名称用 1.75rem，时间和地点用 1rem。比较窄屏和放大页面时的阅读顺序，保证标题可以自然换行。</blockquote></details>
+        </section>
+        <section id="font-weight" aria-labelledby="style-weight-title">
+          <h3 id="style-weight-title">字重张力（Weight Contrast）</h3>
+          <p>字的粗细叫字重。把字号留在相同大小，然后只加粗标题，看看哪个词先被注意到。</p>
+          <fieldset class="style-options" id="style-weight-options" hidden>
+            <legend>标题字重</legend>
+            <label><input type="radio" name="style-weight" value="even" checked> 同样粗细</label>
+            <label><input type="radio" name="style-weight" value="bold"> 加粗标题</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>活动名使用 700 字重，时间和地点用 400 字重。保持选定字号和文字颜色，预览实际字体渲染的粗细区别。</blockquote></details>
+        </section>
+      </div>
+      <div class="style-card style-type-card" id="style-type-sample" data-scale="flat" data-weight="even">
+        <p class="style-card-label">山页书店 · 共读会</p>
+        <h3 id="style-type-title">《林间手记》</h3>
+        <p id="style-type-meta">周六 10:30 · 二楼阅读桌</p>
+      </div>
+      <p class="style-readout" id="style-type-readout" role="status">起始样本的标题与时间使用相同字号和字重。</p>
+    </section>
+
+    <section class="style-block" aria-labelledby="style-surface-heading">
+      <h2 id="style-surface-heading">卡片浮起来，靠阴影还是底色？</h2>
+      <div class="style-terms">
+        <section id="elevation" aria-labelledby="style-shadow-title">
+          <h3 id="style-shadow-title">高度层级（Elevation / Shadow）</h3>
+          <p>视觉上离桌面更远的卡片，阴影常会更大、更散。先打开短影，再换成深影，沿卡片下边看边缘变化。</p>
+          <fieldset class="style-options" id="style-shadow-options" hidden>
+            <legend>活动卡下的阴影</legend>
+            <label><input type="radio" name="style-shadow" value="none" checked> 无影</label>
+            <label><input type="radio" name="style-shadow" value="soft"> 短影</label>
+            <label><input type="radio" name="style-shadow" value="deep"> 深影</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>在可浮起的卡片外侧加柔和投影，普通内容保留平面。说明哪层更突出，用相同背景比较投影范围。</blockquote></details>
+        </section>
+        <section id="surface-hierarchy" aria-labelledby="style-surface-title">
+          <h3 id="style-surface-title">表面明度层级（Surface Hierarchy）</h3>
+          <p>同样明暗的背景、卡片和须知容易连到一起。先把阴影关掉，再给这三层换深浅不同的底色，看边界是否更容易认。</p>
+          <fieldset class="style-options" id="style-surface-options" hidden>
+            <legend>三层底色</legend>
+            <label><input type="radio" name="style-surface" value="uniform" checked> 同底色</label>
+            <label><input type="radio" name="style-surface" value="layered"> 分深浅</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>用三种中性底色区分页面、活动卡和卡内须知。关闭投影后仍能认出各层，且每层文字保持清晰。</blockquote></details>
+        </section>
+      </div>
+      <div class="style-surface-sample" id="style-surface-sample" data-shadow="none" data-surface="uniform">
+        <div class="style-card style-surface-card" id="style-raised-card">
+          <h3>《林间手记》共读会</h3>
+          <p>周六 10:30 · 二楼阅读桌</p>
+          <p id="style-surface-note">报名须知 · 每单 1 至 4 人</p>
+        </div>
+      </div>
+      <p class="style-readout" id="style-surface-readout" role="status">起始状态用同色底和无影卡片。</p>
+    </section>
+
+    <section class="style-block" id="glassmorphism" aria-labelledby="style-glass-title">
+      <h2 id="style-glass-title">毛玻璃（Glassmorphism / Backdrop Blur）</h2>
+      <p>起初能透过报名须知看见书脊纹路。打开背景模糊，再观察纹路边缘和前面的文字。</p>
+      <fieldset class="style-options" id="style-glass-options" hidden>
+        <legend>卡片后的纹路</legend>
+        <label><input type="checkbox" id="style-glass-toggle"> 模糊半透明面板背后的纹路</label>
+      </fieldset>
+      <div class="style-glass-sample" id="style-glass-sample" data-blur="false">
+        <div id="style-glass-panel" class="style-glass-panel">
+          <h3>《林间手记》报名须知</h3>
+          <p>每单 1 至 4 人，带一本书或一张笔记。</p>
+        </div>
+      </div>
+      <p class="style-readout" id="style-glass-readout" role="status">观察面板后的书脊纹理与面板前的文字。</p>
+      <details><summary>写给 AI</summary><blockquote>给浮在封面上的报名须知做浅色半透明底，模糊它背后的背景图案。前景文字保留清晰，不支持背景模糊时使用清晰的浅色实底。</blockquote></details>
+    </section>
+
+    <section class="style-block" aria-labelledby="style-cover-heading">
+      <h2 id="style-cover-heading">封面是多了颗粒，还是边缘变暗？</h2>
+      <div class="style-terms">
+        <section id="grain" aria-labelledby="style-grain-title">
+          <h3 id="style-grain-title">噪点（Grain / Noise）</h3>
+          <p>封面上的细小亮暗变化会形成颗粒感。先关暗角，再开颗粒，顺着书名标签外的底色看。</p>
+          <fieldset class="style-options" id="style-grain-options" hidden>
+            <legend>封面颗粒</legend>
+            <label><input type="checkbox" id="style-grain-toggle"> 叠加细小颗粒</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>给共读会封面加一层轻微颗粒，限制在装饰背景里，书名标签保持纯色底。用开关对照颗粒出现的范围。</blockquote></details>
+        </section>
+        <section id="vignette" aria-labelledby="style-vignette-title">
+          <h3 id="style-vignette-title">暗角（Vignette）</h3>
+          <p>暗角让画面周围比中心更暗。先关颗粒，再开暗角，看焦点是不是更容易停在中央的书名。</p>
+          <fieldset class="style-options" id="style-vignette-options" hidden>
+            <legend>封面边缘</legend>
+            <label><input type="checkbox" id="style-vignette-toggle"> 压暗四周</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>沿封面四周用渐变压暗，保留中心亮度。书名、字号和纯色标签位置保持一致，开关暗角比较焦点变化。</blockquote></details>
+        </section>
+      </div>
+      <div class="style-cover-sample" id="style-cover-sample" data-grain="false" data-vignette="false">
+        <div class="style-cover-label"><span>山页书店 · 共读会</span><strong>《林间手记》</strong></div>
+      </div>
+      <p class="style-readout" id="style-cover-readout" role="status">起始封面关闭颗粒和暗角。</p>
+    </section>
+
+    <section class="style-block" aria-labelledby="style-accent-heading">
+      <h2 id="style-accent-heading">强调色放多少？边角怎样呼应？</h2>
+      <div class="style-terms">
+        <section id="accent-ratio" aria-labelledby="style-accent-title">
+          <h3 id="style-accent-title">强调色占比（Accent Ratio）</h3>
+          <p>报名提示从一格颜色开始。试着加到六格，既看示意色条，又看活动说明也带色时，报名提示有多抢眼。</p>
+          <fieldset class="style-options" id="style-accent-options" hidden>
+            <legend>十格里面给几格着色</legend>
+            <label><input type="radio" name="style-accent" value="1" checked> 1 格</label>
+            <label><input type="radio" name="style-accent" value="3"> 3 格</label>
+            <label><input type="radio" name="style-accent" value="6"> 6 格</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>在共读活动卡里优先用琥珀色强调报名入口。先保留周边浅色，只加一处强调，对照报名提示是否比说明更醒目。</blockquote></details>
+        </section>
+        <section id="radius-consistency" aria-labelledby="style-radius-title">
+          <h3 id="style-radius-title">圆角一致性（Radius Consistency）</h3>
+          <p>外卡、内框和报名提示都有自己的边角。先看内框比外卡更圆，再切换同组圆角，沿卡片左上角比较三条弧线。</p>
+          <fieldset class="style-options" id="style-radius-options" hidden>
+            <legend>外卡、内框和提示的圆角</legend>
+            <label><input type="radio" name="style-radius" value="mixed" checked> 大小混用</label>
+            <label><input type="radio" name="style-radius" value="coherent"> 同组递减</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>以 18、12、8 CSS 像素作为活动卡外框、内框、报名提示的圆角档。按嵌套关系检查，避免内框圆角突兀。</blockquote></details>
+        </section>
+      </div>
+      <div class="style-card style-accent-sample" id="style-accent-sample" data-accent="1" data-radius="mixed">
+        <h3>《林间手记》共读会</h3>
+        <div class="style-accent-inner" id="style-accent-inner"><p>周六 10:30 · 二楼阅读桌</p><strong id="style-accent-action">可报名</strong></div>
+      </div>
+      <div class="style-accent-bar" id="style-accent-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="style-readout" id="style-accent-readout" role="status">十格色条示意强调面积。卡片采用两种不同的圆角与一处直角。</p>
+    </section>
+
+    <p class="style-term-nav"><a href="../../terms/index.html">查找其他术语</a> · <a href="../index.html">返回示例目录</a></p>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

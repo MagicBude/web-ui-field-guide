@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>点进网页后，浏览器在做什么？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/browser-basics.css">
+  <script src="../../assets/js/shell.js" defer></script>
+  <script src="../../assets/js/browser-basics.js" defer></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main class="container res-page browser-basics" id="main">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 网页基础</nav>
+    <header class="basics-intro">
+      <h1>点进网页后，浏览器在做什么？</h1>
+      <p class="res-intro">从一张书店网页出发，看看浏览器如何读懂页面结构、处理点击、记住偏好，以及在 App 里交接一个请求。</p>
+    </header>
+    <div class="basics-grid">
+      <section class="basics-case" id="semantic-html" aria-labelledby="basics-semantic-title">
+        <h2 id="basics-semantic-title">两张片段长一样，结构也一样吗？</h2>
+        <p>给导航、标题和段落使用有意义的名字，叫<a href="../../terms/entry/index.html?id=semantic-html">语义化标签（Semantic HTML）</a>。切换写法，观察下面实际使用了哪些标签。</p>
+        <fieldset id="basics-tags" hidden>
+          <legend>选择片段写法</legend>
+          <label><input type="radio" name="basics-tags" value="plain" checked> 普通容器</label>
+          <label><input type="radio" name="basics-tags" value="semantic"> 有语义的标签</label>
+        </fieldset>
+        <div class="basics-demo">
+          <div id="basics-plain">
+            <div class="basics-mast"><a href="#basics-tags-note">场次</a></div>
+            <div class="basics-book">林间手记</div>
+            <div class="basics-text">周六 10:30 开始</div>
+          </div>
+          <div id="basics-semantic" hidden>
+            <nav class="basics-mast" aria-label="练习中的书店导航"><a href="#basics-tags-note">场次</a></nav>
+            <h3 class="basics-book">林间手记</h3>
+            <p class="basics-text">周六 10:30 开始</p>
+          </div>
+          <p class="basics-log" id="basics-tag-output" aria-live="polite">本片段从上到下使用三个 div。</p>
+        </div>
+        <p id="basics-tags-note">可以请 AI 让场次入口位于导航区，把书名写成这一小节的标题。这样即使用同样一套样式，浏览器和辅助工具也有结构可识别。</p>
+      </section>
+
+      <section class="basics-case" id="event-bubbling" aria-labelledby="basics-event-title">
+        <h2 id="basics-event-title">为什么点星标也会打开详情？</h2>
+        <p>按钮收到点击后，外层的书卡也能收到同一次点击，这叫<a href="../../terms/entry/index.html?id=event-bubbling">事件冒泡（Event Bubbling）</a>。点星标试两次，第二次勾上“收藏时拦住外层点击”。</p>
+        <fieldset id="basics-click-area" hidden>
+          <legend>点一下星标</legend>
+          <label><input type="checkbox" id="basics-stop-bubble"> 收藏时拦住外层点击</label>
+          <div class="basics-preview" id="basics-outer-card">
+            <strong>《林间手记》</strong>
+            <button class="button secondary" type="button" id="basics-star" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+          </div>
+          <p class="basics-log" id="basics-event-log" role="status">还未收到点击。</p>
+        </fieldset>
+        <noscript><p>启用 JavaScript 可以观察真实的点击顺序。一次点击可以先触发星标，再触发它所在的书卡。</p></noscript>
+        <p>可以请 AI 保留整张书卡进入详情的动作，单独点星标时只切换收藏状态。</p>
+      </section>
+
+      <section class="basics-case" id="storage" aria-labelledby="basics-storage-title">
+        <h2 id="basics-storage-title">重新打开，书架还能记住偏好吗？</h2>
+        <p><a href="../../terms/entry/index.html?id=storage">本地存储（Local Storage）</a>让网页在浏览器里留一条记录。选一个偏好保存，再重新打开这页，检查刚才的选择。</p>
+        <fieldset id="basics-pref-area" hidden>
+          <legend>这台浏览器的书架偏好</legend>
+          <label for="basics-pref">先看哪类书</label>
+          <select id="basics-pref"><option value="">请选择</option><option>自然观察</option><option>城市走读</option><option>儿童共读</option></select>
+          <div class="basics-actions">
+            <button class="button" type="button" id="basics-store">保存偏好</button>
+            <button class="button secondary" type="button" id="basics-reopen">重新打开</button>
+            <button class="button secondary" type="button" id="basics-forget">清除本例记录</button>
+          </div>
+          <p class="basics-log" id="basics-storage-status" role="status"></p>
+        </fieldset>
+        <noscript><p>启用 JavaScript 可以试保存和重新打开。示例记录只包含你所选的书目类别。</p></noscript>
+        <p>可以请 AI 在这个浏览器里保存书目类别。刷新后恢复已保存的偏好，清除后回到未选择。</p>
+      </section>
+
+      <section class="basics-case" id="jsbridge" aria-labelledby="basics-bridge-title">
+        <h2 id="basics-bridge-title">网页怎么请 App 打开一个功能？</h2>
+        <p><a href="../../terms/entry/index.html?id=jsbridge">H5 与 Native 通信（JSBridge）</a>把网页发出的请求交给承载它的 App。下方是浏览器内的模拟，请试同一个“打开扫码”请求在两种环境的回执。</p>
+        <fieldset id="basics-host-area" hidden>
+          <legend>选择模拟环境</legend>
+          <label><input type="radio" name="basics-host" value="app" checked> 提供扫码能力的书店 App</label>
+          <label><input type="radio" name="basics-host" value="browser"> 普通浏览器</label>
+          <p><button class="button" type="button" id="basics-send">请求打开扫码</button></p>
+          <p class="basics-log" id="basics-bridge-log" role="status">等待网页发出请求。</p>
+        </fieldset>
+        <noscript><p>启用 JavaScript 可以试两种回执。一般会先由网页发送请求，再由宿主返回结果。</p></noscript>
+        <p>可以请 AI 在书店 App 里处理扫码请求，并把结果还给原页。在普通浏览器里，就显示一个可以手动输入借阅码的入口。</p>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

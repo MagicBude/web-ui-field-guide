@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从小程序入口到报名成功，会经过什么？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/mini-program-services.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/mini-program-services.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container res-page mini-program-services">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a><span aria-hidden="true">/</span><span aria-current="page">小程序活动报名</span></nav>
+    <h1>从小程序入口到报名成功，<span>会经过什么？</span></h1>
+    <p class="res-intro">山页书店的「周末共读」还有一个名额。选一个入口打开场次，模拟登录，然后试试两位访客都想报最后一席时会发生什么。</p>
+    <p class="mps-observe">这是浏览器里的本地模拟。分享卡、小程序码、登录、订阅消息和云端数据都使用虚构样例。</p>
+    <noscript><p>启用 JavaScript 可以操作入口、报名和订阅。下面保留了场次及判断结果的方法。</p></noscript>
+
+    <section class="mps-study" aria-labelledby="mps-entry-title">
+      <header class="mps-study-head">
+        <h2 id="mps-entry-title">从哪里打开，落到哪一场</h2>
+        <p>朋友的转发卡片和书店桌上的小程序码，都可以指向具体场次。试试通过同一个小程序打开两家分店的场次。</p>
+      </header>
+      <div class="mps-grid">
+        <section class="mps-frame" id="mp-share" aria-labelledby="mps-share-title">
+          <h3 id="mps-share-title"><a href="../../terms/entry/index.html?id=mp-share">转发分享（Share / Forward）</a></h3>
+          <p>先选分享卡的目标。改成松林店后，卡片文字会改变。点「模拟打开分享卡」，看实际打开的场次是否一致。</p>
+          <div class="mps-share-preview">
+            <span>山页书店 · 分享卡预览</span>
+            <strong id="mps-share-card-title">周末共读 · 河畔店</strong>
+            <span id="mps-share-card-time">周六 10:30 · 二楼</span>
+          </div>
+          <div class="mps-actions" data-mps-enable hidden>
+            <label for="mps-share-select">分享场次</label>
+            <select id="mps-share-select">
+              <option value="riverside">河畔店 · 周六 10:30</option>
+              <option value="pine">松林店 · 周日 10:30</option>
+            </select>
+            <button type="button" class="button secondary" id="mps-open-share">模拟打开分享卡</button>
+          </div>
+          <blockquote>转发卡片要写清活动、分店和日期。朋友点开后直达卡片上的场次，并看到当前余位。</blockquote>
+        </section>
+
+        <section class="mps-frame" id="mp-code" aria-labelledby="mps-code-title">
+          <h3 id="mps-code-title"><a href="../../terms/entry/index.html?id=mp-code">小程序码（Mini Program Code）</a></h3>
+          <p>真实的小程序码可以带上入口信息。这里用两个按钮代替扫码，请比较河畔店和松林店会打开哪一场。</p>
+          <div class="mps-code-preview">
+            <span class="mps-code-mark" aria-hidden="true">山页</span><strong>码图示意 · 不能扫码</strong>
+          </div>
+          <div class="mps-actions" data-mps-enable hidden>
+            <button type="button" class="button secondary" data-mps-code="riverside">模拟扫河畔店码</button>
+            <button type="button" class="button secondary" data-mps-code="pine">模拟扫松林店码</button>
+          </div>
+          <blockquote>每家分店使用自己的桌牌码。扫河畔店码进入河畔店周六场，扫松林店码直接改看松林店周日场。</blockquote>
+        </section>
+      </div>
+      <div class="mps-destination" aria-live="polite" id="mps-destination">
+        <p id="mps-entry-source">当前通过默认入口打开</p>
+        <h3 id="mps-active-title">周末共读 · 河畔店</h3>
+        <p id="mps-active-time">周六 10:30 · 二楼</p>
+        <p id="mps-active-capacity">当前余位 1 席</p>
+      </div>
+    </section>
+
+    <section class="mps-study" id="mp-login" aria-labelledby="mps-login-title">
+      <header class="mps-study-head">
+        <h2 id="mps-login-title"><a href="../../terms/entry/index.html?id=mp-login">授权登录（WeChat Login / Authorization）</a></h2>
+        <p>你一开始是访客，可以先看场次。点「查看我的报名」时，才需要建立登录会话，让页面认出这是谁的报名。</p>
+      </header>
+      <div class="mps-frame mps-grid">
+        <div>
+          <p id="mps-login-status" role="status">访客模式，可以浏览场次。</p>
+          <div class="mps-actions" data-mps-enable hidden>
+            <button type="button" class="button secondary" id="mps-open-account" aria-expanded="false" aria-controls="mps-account">查看我的报名</button>
+            <button type="button" class="button secondary" id="mps-sign-out" hidden>退出模拟登录</button>
+          </div>
+          <div class="mps-account" id="mps-account" hidden>
+            <div id="mps-login-prompt" hidden>
+              <p>用教学账户「甲访客」继续，可以查看这个账户的报名。</p>
+              <div class="mps-actions">
+                <button class="button" type="button" id="mps-sign-in">模拟登录</button>
+                <button class="button secondary" type="button" id="mps-cancel-login">暂不登录</button>
+              </div>
+            </div>
+            <div id="mps-my-record" tabindex="-1" hidden>
+              <h3>甲访客的报名</h3>
+              <ul id="mps-record-list"></ul>
+              <p id="mps-record-empty">目前没有报名。</p>
+            </div>
+          </div>
+        </div>
+        <dl class="mps-facts">
+          <div><dt>登录会话</dt><dd>认出谁在操作、谁的报名该显示。</dd></div>
+          <div><dt>头像、昵称、手机号</dt><dd>各自有独立的提供或授权步骤。本练习无需填写这些资料。</dd></div>
+        </dl>
+      </div>
+      <blockquote>允许访客浏览活动，打开「我的报名」时再登录。取消登录后仍能看刚才的场次，不把头像或手机号作为查看报名的条件。</blockquote>
+    </section>
+
+    <section class="mps-study" id="mp-cloud" aria-labelledby="mps-cloud-title">
+      <header class="mps-study-head">
+        <h2 id="mps-cloud-title"><a href="../../terms/entry/index.html?id=mp-cloud">云开发（CloudBase / Serverless）</a></h2>
+        <p>当前场次最初只有 1 席。让甲和乙同时报名，他们提交时可能都看到 1 席，最后以共享数据的确认结果为准。甲是上方的教学账户，乙代表另一台设备。</p>
+      </header>
+      <div class="mps-frame">
+        <div class="mps-cloud-head">
+          <strong id="mps-cloud-session">河畔店 · 周六 10:30 · 二楼</strong>
+          <p id="mps-cloud-capacity">共享余位 1 席</p>
+        </div>
+        <div class="mps-client-grid">
+          <div class="mps-client"><h3>甲访客</h3><p id="mps-result-a">尚未提交。</p><button type="button" class="button secondary" id="mps-try-a" data-mps-enable hidden>甲提交报名</button></div>
+          <div class="mps-client"><h3>乙访客</h3><p id="mps-result-b">尚未提交。</p><button type="button" class="button secondary" id="mps-try-b" data-mps-enable hidden>乙提交报名</button></div>
+        </div>
+        <div class="mps-actions" data-mps-enable hidden>
+          <label for="mps-order">同时发送时先确认</label>
+          <select id="mps-order"><option value="a">甲先到</option><option value="b">乙先到</option></select>
+          <button type="button" class="button" id="mps-race">甲乙同时提交</button>
+          <button type="button" class="button secondary" id="mps-alternate">改看松林店场次</button>
+          <button type="button" class="button secondary" id="mps-reset">重置模拟</button>
+        </div>
+        <p id="mps-cloud-status" role="status">两台设备读取同一份余位。</p>
+      </div>
+      <blockquote>让服务端在同一次确认里检查余位并登记报名。两台设备抢最后一席时，只成功一个；另一位看到已满并可换场。同一账号重复提交保留原记录。</blockquote>
+    </section>
+
+    <section class="mps-study" id="mp-subscribe-msg" aria-labelledby="mps-subscribe-title">
+      <header class="mps-study-head">
+        <h2 id="mps-subscribe-title"><a href="../../terms/entry/index.html?id=mp-subscribe-msg">订阅消息（Subscribe Message）</a></h2>
+        <p>在本练习里，订阅与报名分两步。先<a href="#mp-login">用甲访客登录</a>，并<a href="#mp-cloud">让甲在当前场次报名成功</a>，然后比较允许和拒绝会怎样。</p>
+      </header>
+      <div class="mps-frame">
+        <p id="mps-sub-empty">甲访客在当前场次报名成功并登录后，可以在这里选择是否接收到场提醒。</p>
+        <div id="mps-sub-controls" hidden>
+          <h3 id="mps-sub-caption">到场提醒</h3>
+          <p>提醒内容包含开始时间和活动地点。先选允许或拒绝，再打开报名记录对比。</p>
+          <div class="mps-actions">
+            <button type="button" class="button secondary" id="mps-sub-allow" aria-pressed="false">允许到场提醒</button>
+            <button type="button" class="button secondary" id="mps-sub-decline" aria-pressed="false">拒绝到场提醒</button>
+            <button type="button" class="button secondary" id="mps-view-booking" aria-controls="mps-sub-record" aria-expanded="false">查看已有报名</button>
+          </div>
+          <p id="mps-sub-status" role="status">还没有选择是否订阅。</p>
+          <p class="mps-sub-record" id="mps-sub-record" hidden></p>
+        </div>
+      </div>
+      <blockquote>报名成功后让用户选择是否订阅本场到场提醒。选择拒绝时，已有报名和时间地点保持可查。</blockquote>
+    </section>
+    <p><a class="text-link" href="../index.html">查看更多示例 →</a></p>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

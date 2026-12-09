@@ -1,0 +1,27 @@
+{
+  "detail-page": {
+    "title": "进入场次详情页",
+    "url": "learn/compare-product-details/index.html#session-detail-trigger",
+    "instruction": "点“查看场次”打开一张新网页。看看地址栏怎样变化，再回到三种做法。"
+  },
+  "inline-expansion": {
+    "title": "试试在原卡片下展开",
+    "url": "learn/compare-product-details/index.html#session-inline",
+    "instruction": "打开中间卡片的场次，再收起。观察下一张卡是否被往下推，以及网页地址是否改变。"
+  },
+  "visual-hierarchy": {
+    "title": "比较同一份报名信息的两种排法",
+    "url": "learn/interface-design/index.html#compare",
+    "instruction": "用两种排法各找一遍书名、开始时间和报名入口。记下你第一眼先看见了什么。"
+  },
+  "master-detail": {
+    "title": "在签到台切换报名人",
+    "url": "learn/workbench/index.html#compare",
+    "instruction": "先选叶遥，再选另一位报名人。确认选中行和详情里的名字、场次一起更新。"
+  },
+  "bottom-sheet": {
+    "title": "从屏幕底部打开票夹",
+    "url": "examples/panel-motion/index.html#open-ticket",
+    "instruction": "点“查看入场券”，看票夹最后贴住哪条边。关掉后看原来的按钮是否还能继续用。"
+  }
+}

@@ -117,12 +117,27 @@
   background: var(--wash);
 }
 
+.brief-form-tools,
 .brief-copy-row {
   display: flex;
   gap: 7px 12px;
   flex-wrap: wrap;
   align-items: center;
+}
+
+.brief-copy-row {
   margin-top: 8px;
+}
+
+.brief-clear-confirm {
+  margin-top: .7rem;
+  padding: .65rem .75rem;
+  border-inline-start: 2px solid var(--warm);
+  background: var(--wash);
+}
+
+.brief-clear-confirm p {
+  margin: 0 0 .45rem;
 }
 
 .brief-status {

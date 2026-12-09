@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="在山页书店切换书的简介、目录和读者笔记，再筛选读书会场次，练习键盘顺序。">
+  <title>切换标签和筛选条件，有什么区别？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/book-views.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/book-views.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container res-page book-views">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a><span aria-hidden="true">/</span> 切换与键盘</nav>
+    <h1>切换标签和<span class="views-title-word">筛选条件</span>，有什么区别？</h1>
+    <p class="res-intro">在山页书店，同一本书既有简介、目录和读者笔记，也有不同时段的共读场次。先换一栏书的资料，再选一个时段，看看两块区域分别怎样变化。</p>
+    <noscript><p>下方列出书的全部资料和场次。启用 JavaScript 后，可以切换资料和筛选时段。</p></noscript>
+
+    <div class="views-board">
+      <section class="views-case" id="tabs" aria-labelledby="tabs-title">
+        <header>
+          <h2 id="tabs-title">换一栏书的资料</h2>
+          <p>把几组内容放在同一个地方，每次点一个入口换一组，叫<strong>标签页（Tabs）</strong>。从“简介”切到“目录”，看看什么换了、什么还在原处。</p>
+        </header>
+        <div class="views-card">
+          <p class="views-book"><span aria-hidden="true">林</span><strong>《林间手记》</strong></p>
+          <div id="book-view-tabs" class="views-switches" role="tablist" aria-label="《林间手记》的资料" hidden>
+            <button id="book-tab-intro" type="button" role="tab" aria-controls="book-panel-intro" aria-selected="true">简介</button>
+            <button id="book-tab-contents" type="button" role="tab" aria-controls="book-panel-contents" aria-selected="false" tabindex="-1">目录</button>
+            <button id="book-tab-notes" type="button" role="tab" aria-controls="book-panel-notes" aria-selected="false" tabindex="-1">读者笔记</button>
+          </div>
+          <section id="book-panel-intro" class="views-pane"><h3>简介</h3><p>一位自然观察者在四个季节里回到同一片林子，记录树叶、鸟鸣和天色的变化。</p></section>
+          <section id="book-panel-contents" class="views-pane"><h3>目录</h3><ol><li>林子醒来</li><li>沿着落叶走</li><li>等一场霜</li></ol></section>
+          <section id="book-panel-notes" class="views-pane"><h3>读者笔记</h3><p>“下次去公园，我想在同一棵树旁停两次，记下我先听到的声音。”</p></section>
+        </div>
+        <p class="views-note">用键盘时，Tab 进入当前标签，左右方向键在标签间切换，再按 Tab 进入当前内容。</p>
+        <details><summary>看看怎样写给 AI</summary><blockquote>在《林间手记》的书名下放“简介、目录、读者笔记”三个标签。一次只展示所选内容。键盘方向键切换标签，下一次 Tab 进入当前内容。</blockquote></details>
+        <a class="views-term" href="../../terms/entry/index.html?id=tabs">读标签页词条</a>
+      </section>
+
+      <section class="views-case" id="segmented" aria-labelledby="segments-title">
+        <header>
+          <h2 id="segments-title">只看一个时段的场次</h2>
+          <p>将少量互斥的选项并排放在一起，叫<strong>分段控件（Segmented Control）</strong>。先看“上午”，再选“下午”。留意场次变了几条，刚选的书籍标签还在不在。</p>
+        </header>
+        <div class="views-card">
+          <fieldset class="views-time" id="book-view-times" hidden>
+            <legend>《林间手记》共读时段</legend>
+            <div class="views-switches">
+              <label><input type="radio" name="book-time" value="morning" checked> 上午</label>
+              <label><input type="radio" name="book-time" value="afternoon"> 下午</label>
+              <label><input type="radio" name="book-time" value="evening"> 晚上</label>
+            </div>
+          </fieldset>
+          <p id="book-time-status" class="views-readout" role="status">共读场次</p>
+          <ul class="views-sessions" id="book-view-sessions">
+            <li data-time="morning"><strong>周六 10:30</strong><span>二楼阅读桌</span></li>
+            <li data-time="afternoon"><strong>周六 14:00</strong><span>窗边阅览区</span></li>
+            <li data-time="afternoon"><strong>周日 16:00</strong><span>二楼阅读桌</span></li>
+            <li data-time="evening"><strong>周日 19:00</strong><span>一楼活动室</span></li>
+          </ul>
+        </div>
+        <p class="views-note">这里改变的是同一份场次列表的筛选条件。切到“下午”会显示两场，书籍资料仍留在原先选中的一栏。</p>
+        <details><summary>看看怎样写给 AI</summary><blockquote>把“上午、下午、晚上”放在同一组单选控件里。选中“下午”后，只保留下午的场次并显示共有两场，书籍资料的标签保持原样。</blockquote></details>
+        <a class="views-term" href="../../terms/entry/index.html?id=segmented">读分段控件词条</a>
+      </section>
+    </div>
+
+    <section id="tab-order" class="views-focus" aria-labelledby="focus-title">
+      <h2 id="focus-title">按 Tab，下一站在哪里？</h2>
+      <p>按 Tab 时，操作位置从一个控件移到下一个控件。这个先后叫<strong>键盘顺序（Tab Order）</strong>。点“从昵称开始”，然后按两次 Tab，看看高亮的项目怎样变化。</p>
+      <div class="views-focus-grid">
+        <div class="views-focus-plan" id="book-focus-guide" hidden>
+          <button type="button" id="book-focus-start" class="button secondary">从昵称开始</button>
+          <ol aria-label="预约座位的键盘顺序">
+            <li data-focus-for="book-seat-name">填写昵称</li>
+            <li data-focus-for="book-seat-place">选择座位</li>
+            <li data-focus-for="book-seat-submit">确认选择</li>
+          </ol>
+          <p id="book-focus-position" class="views-readout" aria-hidden="true">还未进入表单。</p>
+        </div>
+        <form class="views-seat-form" id="book-seat-form" hidden aria-label="预约座位练习">
+          <label for="book-seat-name">昵称</label>
+          <input id="book-seat-name" value="小山" required>
+          <label for="book-seat-place">座位</label>
+          <select id="book-seat-place"><option>靠窗</option><option>靠过道</option></select>
+          <button id="book-seat-submit" type="submit" class="button">确认选择</button>
+          <p id="book-seat-result" role="status"></p>
+        </form>
+      </div>
+      <noscript><p>座位练习的顺序是填写昵称、选择座位、确认选择。启用 JavaScript 后可用 Tab 实际走一遍。</p></noscript>
+      <p class="views-note">在“确认选择”上按 Shift+Tab，会退回座位选单。再往下按 Tab，可以离开表单，继续浏览本页。</p>
+      <details><summary>看看怎样写给 AI</summary><blockquote>让座位表单按“昵称、座位、确认”的阅读顺序接收 Tab 焦点。每个位置都有可见外框，Shift+Tab 能返回上一步，确认之后可继续用 Tab 浏览页面。</blockquote></details>
+      <a class="views-term" href="../../terms/entry/index.html?id=tab-order">读键盘顺序词条</a>
+    </section>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="用同一份山页书店活动资料，练习不同的布局、横向浏览、标题、对比度和定位。">
+  <title>同一份活动资料，可以怎样排？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/layout-board.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/layout-board.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container res-page layout-board">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a><span aria-hidden="true">/</span> 活动排版</nav>
+    <h1>同一份活动资料，可以怎样排？</h1>
+    <p class="res-intro">用山页书店的《林间手记》共读活动试几种排法。先看四块同样的资料移到哪里，再挑一个细节调整，观察页面具体变了什么。</p>
+
+    <section class="layout-block" aria-labelledby="layout-pattern-title">
+      <h2 id="layout-pattern-title">重排四块活动资料</h2>
+      <p>试着让访客先看见书名，或沿着页面边缘找更多内容。切换排法时，书名、时间、地点和人数始终一样。</p>
+      <fieldset class="layout-choices" id="layout-patterns" hidden>
+        <legend>选择排法</legend>
+        <label id="hero-module"><input type="radio" name="layout-pattern" value="hero-module" checked> 主次布局</label>
+        <label id="stacked-bands"><input type="radio" name="layout-pattern" value="stacked-bands"> 通栏横带</label>
+        <label id="full-bleed-canvas"><input type="radio" name="layout-pattern" value="full-bleed-canvas"> 全幅画布</label>
+        <label id="bento-grid"><input type="radio" name="layout-pattern" value="bento-grid"> 便当盒布局</label>
+      </fieldset>
+      <div class="layout-preview" id="layout-preview" data-layout="hero-module">
+        <div class="layout-preview-bar"><strong>山页书店</strong><span>活动页预览边缘</span></div>
+        <div class="layout-tiles">
+          <div class="layout-tile layout-feature"><span>本周共读</span><strong>林间手记</strong></div>
+          <div class="layout-tile"><span>时间</span><strong>周六 10:30</strong></div>
+          <div class="layout-tile"><span>地点</span><strong>山页书店二楼</strong></div>
+          <div class="layout-tile"><span>人数</span><strong>每单 1 至 4 人</strong></div>
+        </div>
+      </div>
+      <p id="layout-observation" role="status">把最重要的一块做得更大，叫主次布局（Hero Module）。先找书名，再看哪几项信息挨着它。</p>
+      <noscript><p>当前显示主次布局。启用 JavaScript 后可以切换四种排法。</p></noscript>
+      <details><summary>看看怎样写给 AI</summary><blockquote id="layout-prompt">报名页优先展示书名。宽窗口把书名做成一张大卡，时间、地点和人数放到右侧小卡里。窄屏依次往下排。</blockquote></details>
+    </section>
+
+    <section class="layout-block" id="horizontal-gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">沿着一排回顾卡片继续看</h2>
+      <p>把图或卡片横着排，在同一块区域里向左右浏览，叫<strong>横向图库（Horizontal Gallery）</strong>。从“会前选书”看到“留下书签”，页面的其他部分仍然可以上下滚动。</p>
+      <div class="layout-gallery-actions" id="gallery-actions" hidden>
+        <button class="button secondary" type="button" id="gallery-prev" aria-controls="layout-gallery">← 上一张</button>
+        <button class="button secondary" type="button" id="gallery-next" aria-controls="layout-gallery">下一张 →</button>
+      </div>
+      <div class="layout-gallery" id="layout-gallery" role="region" aria-label="共读回顾图集" tabindex="0">
+        <ul>
+          <li data-scene="book"><span aria-hidden="true">林</span><strong>会前选书</strong></li>
+          <li data-scene="light"><span aria-hidden="true">光</span><strong>窗边开读</strong></li>
+          <li data-scene="note"><span aria-hidden="true">页</span><strong>交流笔记</strong></li>
+          <li data-scene="book"><span aria-hidden="true">签</span><strong>留下书签</strong></li>
+        </ul>
+      </div>
+      <p>可用按钮或手指横滑。用 Tab 选中图集，再试左右方向键。</p>
+      <details><summary>看看怎样写给 AI</summary><blockquote>把四张回顾卡片放在横向可滚动的图集里，露出下一张的一部分。支持前后按钮和键盘方向键，横向滚动只发生在图集内。</blockquote></details>
+    </section>
+
+    <div class="layout-paired">
+      <section class="layout-block" id="page-title" aria-labelledby="page-title-heading">
+        <h2 id="page-title-heading">一抬头，能认出在哪一页吗？</h2>
+        <p>页面上告诉你正在看什么、要做什么的大字，叫<strong>页面大标题（Page Title）</strong>。把“活动”换成活动名，先观察页面顶部。</p>
+        <fieldset class="layout-choices" id="title-options" hidden>
+          <legend>标题写法</legend>
+          <label><input type="radio" name="title-option" value="general" checked> 只说栏目</label>
+          <label><input type="radio" name="title-option" value="specific"> 写明活动</label>
+        </fieldset>
+        <div class="layout-text-sample">
+          <span>山页书店　/　活动</span>
+          <h3 class="layout-page-title" id="page-title-preview" aria-live="polite">活动</h3>
+          <p>周六 10:30 · 二楼阅读桌</p>
+        </div>
+        <details><summary>看看怎样写给 AI</summary><blockquote>把活动详情页的主标题写成“《林间手记》共读会”，放在时间和地点上面，让打开页面的人能认出是哪场活动。</blockquote></details>
+      </section>
+
+      <section class="layout-block" id="contrast-ratio" aria-labelledby="contrast-title">
+        <h2 id="contrast-title">同一行时间，换一种字色</h2>
+        <p>文字和背景之间的明暗差距可以算成<strong>对比度（Contrast Ratio）</strong>。换字色后，文字大小和背景保持原样。比较哪种更容易认出时间。</p>
+        <fieldset class="layout-choices" id="contrast-options" hidden>
+          <legend>文字颜色</legend>
+          <label><input type="radio" name="contrast-color" value="#41594d" checked> 深色字</label>
+          <label><input type="radio" name="contrast-color" value="#a9b6aa"> 浅色字</label>
+        </fieldset>
+        <div class="layout-text-sample layout-contrast-sample" id="layout-contrast-sample" aria-hidden="true">周六 10:30 · 二楼阅读桌</div>
+        <p id="layout-contrast-score" role="status">试读文字是“周六 10:30 · 二楼阅读桌”。</p>
+        <details><summary>看看怎样写给 AI</summary><blockquote>保持正文的字号和浅色背景，改用深色文字。用实际文字与背景色计算对比度，再在页面上检查时间和地点能否读清。</blockquote></details>
+      </section>
+    </div>
+
+    <section class="layout-block" id="flexbox" aria-labelledby="flex-title">
+      <h2 id="flex-title">窗口变窄，三项内容怎么排？</h2>
+      <p>让一行或一列里的东西分配空余位置、互相对齐或换行，叫<strong>Flex 布局（Flexbox）</strong>。比较窄条和宽条，看看位置不够时哪一项会移到下一行。</p>
+      <fieldset class="layout-choices" id="flex-options" hidden>
+        <legend>操作栏的宽度</legend>
+        <label><input type="radio" name="flex-width" value="wide" checked> 宽条</label>
+        <label><input type="radio" name="flex-width" value="narrow"> 窄条</label>
+      </fieldset>
+      <div id="layout-flex-row" class="layout-flex-row" data-width="wide">
+        <span>周六 10:30</span><span>二楼阅读桌</span><span>报名参加</span>
+      </div>
+      <p id="layout-flex-status" role="status"></p>
+      <details><summary>看看怎样写给 AI</summary><blockquote>宽窗口里把时间、地点和报名入口排在一行，空余间距由浏览器分配。空间变小时按原顺序换行，保留每项内容。</blockquote></details>
+    </section>
+
+    <section class="layout-block" id="position-types" aria-labelledby="position-title">
+      <h2 id="position-title">滚动时，提醒跟着谁？</h2>
+      <p>标记可以留在原来的内容里，也可以贴在某个边缘，这些放置规则叫<strong>定位方式（CSS Position）</strong>。选一种，再滚动下方的小窗口，看“每单限 4 人”在不在眼前。用键盘时，按 Tab 进入窗口，再按 Page Down 往下滚。</p>
+      <fieldset class="layout-choices" id="position-options" hidden>
+        <legend>提醒的放法</legend>
+        <label><input type="radio" name="position-choice" value="relative" checked> 在原位旁（relative）</label>
+        <label><input type="radio" name="position-choice" value="absolute"> 贴活动卡（absolute）</label>
+        <label><input type="radio" name="position-choice" value="fixed"> 固定在窗口（fixed）</label>
+        <label><input type="radio" name="position-choice" value="sticky"> 滚到上沿才贴住（sticky）</label>
+      </fieldset>
+      <iframe id="layout-position-frame" title="定位练习的小窗口" hidden></iframe>
+      <p id="layout-position-status" role="status">相对定位会保留原来的位置，再把看到的标记挪一点。</p>
+      <noscript><p>启用 JavaScript 后可以滚动四种定位的小窗口。贴住活动卡时提醒会与卡片一起离开，固定在窗口时它仍停在窗口边缘。</p></noscript>
+      <details><summary>看看怎样写给 AI</summary><blockquote>将“每单限 4 人”贴在《林间手记》的活动卡右上角。滚到其他活动后，这条提醒也离开。每张卡定位各自的提醒。</blockquote></details>
+    </section>
+
+    <p class="layout-term-nav"><a href="../../terms/index.html">查找其他术语</a> · <a href="../index.html">返回示例目录</a></p>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

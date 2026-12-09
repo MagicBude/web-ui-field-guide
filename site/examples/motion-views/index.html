@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>翻活动页时，哪些东西在动？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/motion-views.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/motion-views.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container motion-lab">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 活动页动效</nav>
+    <h1>翻活动页时，<span class="motion-keep">哪些东西在动？</span></h1>
+    <p class="motion-intro">打开《林间手记》的活动详情，往下看当天的安排，再翻一翻活动票夹。每次选一个东西盯着看，你就能说清是整页在换、封面在移，还是面板跟着手指走。</p>
+    <nav class="motion-jumps" aria-label="示例分组">
+      <a href="#book-motion">从书单进详情</a><a href="#reading-motion">往下读和等加载</a><a href="#ticket-motion">翻活动票夹</a>
+    </nav>
+    <label class="motion-choice motion-quiet-choice" data-motion-demo hidden><input type="checkbox" id="motion-quiet"> 只看结果，减少动效</label>
+    <noscript><p class="motion-stage">启用 JavaScript 后可以重放交互。下面的起始状态、结果和验收例句可以直接阅读。</p></noscript>
+
+    <section id="book-motion" class="motion-chapter" aria-labelledby="book-motion-title">
+      <h2 id="book-motion-title">从书单进详情</h2>
+      <div class="motion-pair">
+        <section id="page-transition" class="motion-topic" aria-labelledby="transition-title">
+          <h3 id="transition-title">整块页面换过去</h3>
+          <p><strong>转场（Page Transition）</strong>发生在两个页面状态切换时。选“淡入整页”，点开详情，观察整块新内容怎样一起出现。</p>
+          <p class="motion-prompt"><strong>给 AI 的验收句</strong> 点书单进入详情时，整块详情一起淡入。返回后还能看到刚才那本书。</p>
+        </section>
+        <section id="shared-element" class="motion-topic" aria-labelledby="shared-title">
+          <h3 id="shared-title">同一本封面从原地移过去</h3>
+          <p><strong>元素接续（Shared Element Transition）</strong>让读者一路认出同一个元素。返回列表后选“封面接过去”，再打开详情，盯住画着山形的封面。</p>
+          <p class="motion-prompt"><strong>给 AI 的验收句</strong> 把刚点的封面从列表的小框移到详情的大框，图案维持一致。返回时沿反方向缩回。</p>
+        </section>
+      </div>
+      <div class="motion-stage motion-book-stage" data-motion-demo hidden>
+        <fieldset class="motion-options">
+          <legend>进出详情时怎么动？</legend>
+          <label class="motion-choice"><input id="transition-mode-page" name="transition-mode" type="radio" value="page" checked> 淡入整页</label>
+          <label class="motion-choice"><input id="transition-mode-shared" name="transition-mode" type="radio" value="shared"> 封面接过去</label>
+        </fieldset>
+        <button type="button" id="motion-book-toggle" class="button secondary" aria-controls="motion-book-frame">查看详情</button>
+        <div id="motion-book-frame" class="motion-book-frame" data-view="list">
+          <div id="motion-book-cover" class="motion-art motion-book-cover" aria-hidden="true"><span>山</span></div>
+          <div class="motion-book-copy"><small id="motion-book-view-label">书单</small><strong>《林间手记》</strong><span id="motion-book-detail" hidden>周六 10:30 · 二楼阅读桌<br>带一本喜欢的书，一起读一段。</span></div>
+        </div>
+        <p id="motion-book-status" class="motion-live" role="status">书单已打开，封面在左边。</p>
+      </div>
+    </section>
+
+    <section id="reading-motion" class="motion-chapter" aria-labelledby="reading-motion-title">
+      <h2 id="reading-motion-title">往下读和等加载</h2>
+      <div class="motion-grid">
+        <section id="stagger" class="motion-topic" aria-labelledby="stagger-title">
+          <h3 id="stagger-title">三条安排依次出现</h3>
+          <p><strong>错峰入场（Stagger）</strong>让一组东西隔一点时间再出现。安排列表先空着，点播放，注意三条的出现顺序。</p>
+          <div class="motion-stage" data-motion-demo hidden>
+            <button type="button" id="stagger-play" class="button secondary">播放当天安排</button>
+            <ol id="stagger-list" class="motion-agenda" data-visible="false" aria-label="当天安排">
+              <li><time>10:30</time><span>选一小段喜欢的文字</span></li>
+              <li><time>10:45</time><span>轮流朗读</span></li>
+              <li><time>11:15</time><span>在书签上写下书名</span></li>
+            </ol>
+            <p id="stagger-status" class="motion-live" role="status">等你播放。</p>
+          </div>
+          <p class="motion-prompt"><strong>给 AI 的验收句</strong> 三条活动安排从上到下，隔 100 毫秒依次入场。减少动效时直接显示全部。</p>
+        </section>
+
+        <div class="motion-box">
+          <section id="scroll-reveal" class="motion-topic" aria-labelledby="reveal-title">
+            <h3 id="reveal-title">滚到下一段，那段才揭示出来</h3>
+            <p><strong>滚动揭示（Scroll Reveal）</strong>在内容接近可见区域时触发。框里先看到书店封面，滚下去看“当天怎么读”怎样出现。</p>
+            <p class="motion-prompt"><strong>给 AI 的验收句</strong> 活动步骤滚进窗口时淡入一次。滚回去再来，步骤一直可读。</p>
+          </section>
+          <section id="parallax" class="motion-topic" aria-labelledby="parallax-title">
+            <h3 id="parallax-title">后面的山形滚得更慢</h3>
+            <p><strong>视差（Parallax）</strong>让前后的图层移动不同距离。滚动同一个窗口时，对比山形和前面的活动标题。</p>
+            <p class="motion-prompt"><strong>给 AI 的验收句</strong> 活动页往上滚 100 像素时，背景山形只往上移动 45 像素。</p>
+          </section>
+          <div class="motion-stage" data-motion-demo hidden>
+            <div id="motion-scroll-viewport" class="motion-scroll" tabindex="0" role="region" aria-label="可滚动的活动介绍">
+              <div class="motion-scroll-poster">
+                <div class="motion-art motion-parallax-layer" id="motion-parallax-layer" aria-hidden="true"></div>
+                <div class="motion-scroll-title"><span>山页书店</span><strong>《林间手记》</strong><span>滚动查看当天安排</span></div>
+              </div>
+              <div id="motion-scroll-reveal" class="motion-scroll-story" data-revealed="false"><strong>当天怎么读？</strong><p>先选一段喜欢的文字，再轮流读给大家听。</p><span>周六 10:30 · 二楼阅读桌</span></div>
+            </div>
+            <div class="motion-actions">
+              <button type="button" id="motion-scroll-next" class="button secondary">看下一段</button>
+              <button type="button" id="motion-scroll-reset" class="button secondary">回到开头</button>
+            </div>
+            <p id="motion-scroll-status" class="motion-live" role="status">活动步骤还在窗口下方。</p>
+            <p id="motion-parallax-distance" class="motion-live">内容 0 px · 背景 0 px</p>
+          </div>
+        </div>
+
+        <div class="motion-box">
+          <section id="shimmer" class="motion-topic" aria-labelledby="shimmer-title">
+            <h3 id="shimmer-title">等资料时，灰块上扫一道微光</h3>
+            <p><strong>微光（Shimmer）</strong>是在占位块上滑过一条亮带。勾选微光后重放加载，亮带扫一次就结束。</p>
+            <p class="motion-prompt"><strong>给 AI 的验收句</strong> 等活动内容时让微光扫过一次。减少动效时保留静态占位。</p>
+          </section>
+          <section id="skeleton-handoff" class="motion-topic" aria-labelledby="handoff-title">
+            <h3 id="handoff-title">资料到了，沿着原来的位置落下</h3>
+            <p><strong>骨架落位（Skeleton Handoff）</strong>是占位和真实内容在同一区域接替。播放时盯住“场次摘要”上方的虚线，观察它是否移动。</p>
+            <p class="motion-prompt"><strong>给 AI 的验收句</strong> 封面和两行文字沿用占位尺寸。加载完成后，下面的场次摘要和虚线仍在同一处。</p>
+          </section>
+          <div class="motion-stage" data-motion-demo hidden>
+            <label class="motion-choice"><input id="motion-shimmer-toggle" type="checkbox" checked> 播放一次微光</label>
+            <button type="button" id="motion-wait-start" class="button secondary">模拟加载活动</button>
+            <div id="motion-wait-stage" class="motion-wait-stage" data-state="ready">
+              <div class="motion-wait-card">
+                <div class="motion-wait-ghost" aria-hidden="true" hidden><span></span><span></span><span></span></div>
+                <div class="motion-wait-content"><div class="motion-art" aria-hidden="true"></div><div><strong>林间手记读书会</strong><span>周六 10:30 · 二楼阅读桌</span></div></div>
+              </div>
+              <div id="motion-wait-reference" class="motion-wait-reference">场次摘要</div>
+            </div>
+            <p id="motion-wait-status" class="motion-live" role="status">现在显示活动内容，可以重放。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ticket-motion" class="motion-chapter" aria-labelledby="ticket-motion-title">
+      <h2 id="ticket-motion-title">翻活动票夹</h2>
+      <div class="motion-grid motion-ticket-grid">
+        <section id="card-flip-3d" class="motion-topic" aria-labelledby="flip-title">
+          <h3 id="flip-title">翻面，查看同一张票的背面</h3>
+          <p><strong>卡片翻面（3D Card Flip）</strong>让同一张卡像纸票那样转过去。正面是场次，点“翻看背面”找到入场提示。</p>
+          <div class="motion-stage" data-motion-demo hidden>
+            <div id="motion-flip-card" class="motion-flip-card" data-face="front">
+              <div class="motion-flip-inner">
+                <div class="motion-face motion-front" aria-hidden="false"><span>活动票 · 正面</span><strong>《林间手记》</strong><span>周六 10:30</span></div>
+                <div class="motion-face motion-back" aria-hidden="true"><span>活动票 · 背面</span><strong>提前 10 分钟到店</strong><span>在二楼阅读桌签到</span></div>
+              </div>
+            </div>
+            <button type="button" id="motion-flip" class="button secondary">翻看背面</button>
+            <p id="motion-flip-status" class="motion-live" role="status">正面 · 活动场次</p>
+          </div>
+          <p class="motion-prompt"><strong>给 AI 的验收句</strong> 翻面后显示签到地点，再按按钮可以翻回来。减少动效时直接切换可见的一面。</p>
+        </section>
+
+        <section id="card-stack-swipe" class="motion-topic" aria-labelledby="stack-title">
+          <h3 id="stack-title">抽走最前面一张，露出下一张</h3>
+          <p><strong>卡片抽走（Card Stack Swipe）</strong>把最上面的卡移开。向左或右拖最前面的票，或直接点下一张。</p>
+          <div class="motion-stage" data-motion-demo hidden>
+            <div class="motion-stack">
+              <div id="motion-stack-card" class="motion-stack-card"><span>下一场读书会</span><strong id="motion-stack-title">《林间手记》</strong><span id="motion-stack-time">周六 10:30</span></div>
+            </div>
+            <div class="motion-actions">
+              <button type="button" id="motion-stack-next" class="button secondary">露出下一张</button>
+              <button type="button" id="motion-stack-reset" class="button secondary">回到第一张</button>
+            </div>
+            <p id="motion-stack-status" class="motion-live" role="status">第 1 / 3 张 · 林间手记</p>
+          </div>
+          <p class="motion-prompt"><strong>给 AI 的验收句</strong> 拖过约三分之一时，松手就露出下一张。短拖松手时返回原位，键盘能用按钮切换。</p>
+        </section>
+
+        <section id="sheet-hold" class="motion-topic" aria-labelledby="sheet-title">
+          <h3 id="sheet-title">拉到一半，<span class="motion-keep">面板能停住吗？</span></h3>
+          <p><strong>底部抽屉停留（Sheet Hold）</strong>指面板展开后停在可读的位置。拖底部把手往上，或点击“半开”，松手后继续看提示。</p>
+          <div class="motion-stage" data-motion-demo hidden>
+            <div class="motion-sheet-stage">
+              <div class="motion-sheet-preview"><span>周六 10:30</span><strong>《林间手记》</strong><span>入场信息在下方</span></div>
+              <div id="motion-sheet" class="motion-sheet" data-stop="closed">
+                <div id="motion-sheet-handle" class="motion-sheet-handle" aria-hidden="true"></div>
+                <div id="motion-sheet-content" class="motion-sheet-content" hidden><strong>入场提示</strong><p>提前 10 分钟到店，在二楼阅读桌签到。</p><p id="motion-sheet-extra" hidden>带一本想与大家分享的书。</p></div>
+              </div>
+            </div>
+            <div class="motion-actions">
+              <button type="button" id="motion-sheet-peek" class="button secondary" aria-pressed="false">半开</button>
+              <button type="button" id="motion-sheet-full" class="button secondary" aria-pressed="false">展开</button>
+              <button type="button" id="motion-sheet-close" class="button secondary" aria-pressed="true">收起</button>
+            </div>
+            <p id="motion-sheet-status" class="motion-live" role="status">面板已收起。</p>
+          </div>
+          <p class="motion-prompt"><strong>给 AI 的验收句</strong> 面板松手后停在最接近的位置，半开时能读完签到提示。读者主动操作后再改变位置。</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

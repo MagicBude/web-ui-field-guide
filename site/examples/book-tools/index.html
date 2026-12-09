@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>这三个按钮，点开有什么不同？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/book-tools.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/book-tools.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container res-page book-tools">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a><span aria-hidden="true">/</span><span aria-current="page">书单工具栏</span></nav>
+    <header class="book-tools-intro">
+      <h1>这三个按钮，<br class="book-tools-break">点开有什么不同？</h1>
+      <p class="res-intro">在山页书店的书单里，想弄懂一颗星、看借阅规则、再按到馆时间找书。试试这三个入口各给你什么。</p>
+      <p class="book-tools-static">启用 JavaScript 后，可以收藏这本书、打开借阅须知或改变书单顺序。这里也列出了按钮名称、规则和书目。</p>
+    </header>
+
+    <div class="book-tools-board">
+      <section class="book-tools-card" id="tooltip" aria-labelledby="book-tools-tip-title">
+        <h2 id="book-tools-tip-title">先看懂星标</h2>
+        <p>鼠标停在星标上，或用 Tab 移到星标。看见简短的<a href="../../terms/entry/index.html?id=tooltip">文字提示（Tooltip）</a>后，按 Esc 收起。点星标或按 Enter 收藏《林间手记》。</p>
+        <div class="book-tools-tray">
+          <strong>林间手记</strong>
+          <div class="book-tools-tip-target" id="book-tools-tip-target" hidden>
+            <button type="button" id="book-tools-save" class="button secondary book-tools-star" aria-label="收藏《林间手记》" aria-describedby="book-tools-tip" aria-pressed="false"><span aria-hidden="true">☆</span></button>
+            <span id="book-tools-tip" class="book-tools-tip" role="tooltip" hidden>想读书单里会显示这本书</span>
+          </div>
+          <span class="book-tools-static"><span aria-hidden="true">☆</span> 收藏图标</span>
+        </div>
+        <blockquote>给星标加上“想读书单里会显示这本书”的提示。鼠标停住或键盘聚焦时显示，按 Esc 时收起，焦点留在星标上。</blockquote>
+        <section class="book-tools-label" id="a11y-label" aria-labelledby="book-tools-label-title">
+          <h3 id="book-tools-label-title">星标也有名字</h3>
+          <p><a href="../../terms/entry/index.html?id=a11y-label">无障碍标注（Accessible Label）</a>给只有图标的按钮一个可读的名称。切换收藏状态时，下方会显示按钮的名称和最新状态。</p>
+          <p id="book-tools-save-link" hidden><a href="#book-tools-save">试着按一下星标</a></p>
+          <dl class="book-tools-facts">
+            <div><dt>按钮名称</dt><dd id="book-tools-accessible-name">收藏《林间手记》</dd></div>
+            <div><dt>收藏状态</dt><dd id="book-tools-saved-state">未收藏</dd></div>
+          </dl>
+          <blockquote>把星标的可访问名称写成“收藏《林间手记》”。再次按下可以取消收藏，并同步报告按钮的按下状态。</blockquote>
+        </section>
+      </section>
+
+      <section class="book-tools-card" id="popover" aria-labelledby="book-tools-popover-title">
+        <h2 id="book-tools-popover-title">点开借阅须知</h2>
+        <p>按一下“借阅须知”，看看规则出现在哪儿。这个贴近按钮、临时展开的信息区叫<a href="../../terms/entry/index.html?id=popover">气泡卡片（Popover）</a>。</p>
+        <div class="book-tools-tray book-tools-loan-control" id="book-tools-popover-control" hidden>
+          <button type="button" class="button secondary" aria-controls="book-tools-loan" aria-expanded="false" id="book-tools-rules">借阅须知 <span aria-hidden="true">⌄</span></button>
+          <div class="book-tools-popover" id="book-tools-loan" hidden>
+            <h3>本店借阅规则</h3>
+            <ul>
+              <li>每次可借 2 本，借期 14 天。</li>
+              <li>到一楼服务台凭借阅卡办理。</li>
+            </ul>
+          </div>
+        </div>
+        <p class="book-tools-static">本店每次可借 2 本，借期 14 天。到一楼服务台凭借阅卡办理。</p>
+        <blockquote>点“借阅须知”时，在按钮下方打开规则卡片。再点按钮、点卡片外或按 Esc，都可以收起。</blockquote>
+      </section>
+
+      <section class="book-tools-card" id="dropdown" aria-labelledby="book-tools-sort-title">
+        <h2 id="book-tools-sort-title">选一种书单顺序</h2>
+        <p>打开“排序方式”，从<a href="../../terms/entry/index.html?id=dropdown">下拉菜单（Dropdown Menu）</a>里选“最早到馆”。看看三本书怎样重排，哪一本来到最上面。</p>
+        <div class="book-tools-tray book-tools-sort" id="book-tools-sort-control" hidden>
+          <label for="book-tools-sort">排序方式</label>
+          <select id="book-tools-sort">
+            <option value="recent">最近到馆</option>
+            <option value="earliest">最早到馆</option>
+          </select>
+        </div>
+        <ol class="book-tools-list" aria-label="到馆书目" id="book-tools-list">
+          <li><strong>林间手记</strong><time datetime="2026-12-06">12 月 6 日</time></li>
+          <li><strong>河流来信</strong><time datetime="2026-11-29">11 月 29 日</time></li>
+          <li><strong>窗外的鸟鸣</strong><time datetime="2026-11-18">11 月 18 日</time></li>
+        </ol>
+        <p class="book-tools-sort-status" id="book-tools-sort-status" role="status">最近到馆 · 首本是《林间手记》</p>
+        <blockquote>把两种到馆排序放进一个下拉控件。选中“最早到馆”时按日期从早到晚重排，并保留当前选择。</blockquote>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

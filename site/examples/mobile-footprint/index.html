@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="在山页书店的手机报名页里，亲手试视口、像素、点击热区、拇指区、吸底栏和安全区。">
+  <title>手机里的报名页，哪里能点到？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/mobile-footprint.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/mobile-footprint.js"></script>
+</head>
+<body class="mobile-footprint-page">
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container res-page mobile-lab">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a><span aria-hidden="true">/</span> 手机报名页</nav>
+    <h1>手机里的报名页，哪里能点到？</h1>
+    <p class="res-intro">山页书店的《林间手记》共读会要开放报名。先看报名页在窗口里怎么排，再检查加人按钮和底部报名栏。控件旁会说明哪些数值来自浏览器，哪些是帮助你比较的示意。</p>
+
+    <section class="mobile-block" aria-labelledby="mobile-sizing-title">
+      <h2 id="mobile-sizing-title">报名页装进多宽的窗口？</h2>
+      <div class="mobile-terms">
+        <section id="desktop-frame" aria-labelledby="mobile-frame-title">
+          <h3 id="mobile-frame-title">桌面手机画框（Desktop Phone Frame）</h3>
+          <p>预览起初限制为 390 CSS 像素并居中。切到“铺满容器”，看电脑上两边的留空和内容行长怎么变。</p>
+          <fieldset class="mobile-options" id="mobile-frame-options" hidden>
+            <legend>画框宽度</legend>
+            <label><input type="radio" name="phone-frame" value="framed" checked> 居中窄框</label>
+            <label><input type="radio" name="phone-frame" value="fluid"> 铺满容器</label>
+            <label><input type="radio" name="phone-frame" value="compact"> 220 像素窄窗</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>报名页在桌面居中，内容最多 390 CSS 像素。容器小于这个宽度时，内容跟容器一样宽。</blockquote></details>
+        </section>
+        <section id="viewport-meta" aria-labelledby="mobile-viewport-title">
+          <h3 id="mobile-viewport-title">视口设置（Viewport Meta）</h3>
+          <p>视口是网页排内容所用的窗口。先按框宽排，再试“宽稿缩进去”，比较同一本书的字号。980 是示意数值，部分浏览器会用类似的较宽布局来显示旧网页。</p>
+          <fieldset class="mobile-options" id="mobile-viewport-options" hidden>
+            <legend>内容怎样进入窗口</legend>
+            <label><input type="radio" name="viewport-model" value="fit" checked> 按框宽排</label>
+            <label><input type="radio" name="viewport-model" value="legacy"> 980 像素宽稿缩进去</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>移动报名页使用 <code>width=device-width, initial-scale=1</code>，保留浏览器的缩放能力，并在窄设备上检查文字和内容宽度。</blockquote></details>
+        </section>
+        <section id="rem-vw-adapt" aria-labelledby="mobile-units-title">
+          <h3 id="mobile-units-title">尺寸适配（Responsive Sizing）</h3>
+          <p>在下方对照两条间距。<code>rem</code> 跟随页面根字号，<code>vw</code> 跟随视口宽度。选“按框宽排”，再在“220 像素窄窗”和“铺满容器”之间切换，哪条跟着变？</p>
+          <details><summary>写给 AI</summary><blockquote>正文和固定间隔用 rem 保留阅读节奏，随窗口变化的装饰间距可用 vw。分别在窄屏和宽屏确认，给变化幅度设上下限。</blockquote></details>
+        </section>
+      </div>
+      <div class="mobile-sizing" id="mobile-sizing" data-frame="framed">
+        <iframe id="mobile-sizing-frame" title="报名页宽度的示意窗" tabindex="-1" hidden></iframe>
+        <noscript><div class="mobile-static"><strong>山页书店 · 《林间手记》共读会</strong><p>周六 10:30 · 二楼阅读桌</p></div></noscript>
+      </div>
+      <p id="mobile-sizing-readout" role="status">示意窗缩小时，视口单位会变化，根字号单位仍跟随根字号。</p>
+    </section>
+
+    <section class="mobile-block" aria-labelledby="mobile-density-title">
+      <h2 id="mobile-density-title">同一根分隔线有多厚？</h2>
+      <div class="mobile-terms mobile-terms-pair">
+        <section id="dpr" aria-labelledby="mobile-dpr-title">
+          <h3 id="mobile-dpr-title">像素比（Device Pixel Ratio）</h3>
+          <p>像素比说的是一个 CSS 像素对应多少屏幕像素。先选示意的 1 倍，再选 3 倍，看“一 CSS 像素”占了几行小格。</p>
+          <fieldset class="mobile-options" id="mobile-dpr-options" hidden>
+            <legend>像素比示意</legend>
+            <label><input type="radio" name="density" value="1"> 1 倍</label>
+            <label><input type="radio" name="density" value="2" checked> 2 倍</label>
+            <label><input type="radio" name="density" value="3"> 3 倍</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>报名页图标在高像素比屏幕上要清楚。位图提供合适的高密度资源，同时维持原来的 CSS 显示尺寸。</blockquote></details>
+        </section>
+        <section id="hairline" aria-labelledby="mobile-hairline-title">
+          <h3 id="mobile-hairline-title">细边框（Hairline / 1px Border）</h3>
+          <p>把密度留在 2 倍或 3 倍，然后切换细线。对照普通 1 CSS 像素线的粗细，再用放大的方格理解差距。</p>
+          <fieldset class="mobile-options" id="mobile-hairline-options" hidden>
+            <legend>报名信息分隔线</legend>
+            <label><input type="radio" name="hairline-mode" value="standard" checked> 1 CSS 像素</label>
+            <label><input type="radio" name="hairline-mode" value="thin"> 按示意像素比变细</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>活动时间和地点之间用一条细分隔线。比较普通 1 CSS 像素和高密度屏上的细线效果，保留足够色差，在实机看线条清不清楚。</blockquote></details>
+        </section>
+      </div>
+      <div class="mobile-density" id="mobile-density" aria-hidden="true">
+        <span>周六 10:30</span><div id="mobile-ruler-line" class="mobile-ruler-line"></div><span>二楼阅读桌</span>
+      </div>
+      <div class="mobile-pixels" id="mobile-pixels" aria-hidden="true" hidden></div>
+      <p id="mobile-density-readout" role="status">普通分隔线宽 1 CSS 像素，设备像素比会改变它占用的物理像素数量。</p>
+      <p id="mobile-actual-dpr">当前浏览器报告的像素比会随设备和页面缩放变化。</p>
+    </section>
+
+    <section class="mobile-block" aria-labelledby="mobile-touch-title">
+      <h2 id="mobile-touch-title">图标有多小？手指实际能点多大？</h2>
+      <div class="mobile-terms mobile-terms-pair">
+        <section id="touch-target" aria-labelledby="mobile-target-title">
+          <h3 id="mobile-target-title">点击热区（Touch Target）</h3>
+          <p>人数起初是 1，按钮边框圈出可点的区域。先点图标旁边，再把边框加大，点原来够不到的空白处。键盘可以用 Tab 选中，再按空格。</p>
+          <fieldset class="mobile-options" id="mobile-hotspot-options" hidden>
+            <legend>同一个加人按钮</legend>
+            <label><input type="radio" name="hotspot" value="small" checked> 24 CSS 像素</label>
+            <label><input type="radio" name="hotspot" value="large"> 44 CSS 像素</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>把加人按钮的实际可点区域做成至少 44 × 44 CSS 像素，“+”图标保持大小。用点按和键盘检查人数能加到 4，给旁边的控件留空。</blockquote></details>
+        </section>
+        <section id="thumb-zone" aria-labelledby="mobile-thumb-title">
+          <h3 id="mobile-thumb-title">拇指区（Thumb Zone）</h3>
+          <p>单手拿手机时，拇指能舒适够到的地方会随手和握法变。把同一个加人按钮从上面移到下方，再比较握在左手或右手时的示意。</p>
+          <fieldset class="mobile-options" id="mobile-thumb-options" hidden>
+            <legend>按钮位置和握法</legend>
+            <label><input type="radio" name="thumb-location" value="top" checked> 上方</label>
+            <label><input type="radio" name="thumb-location" value="bottom"> 下方</label>
+            <label><input type="checkbox" id="mobile-left-hand"> 左手示意</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>把主要操作放在单手容易点到的位置。用左右手各试一次，再决定是否放在下方居中，保证键盘也能操作。</blockquote></details>
+        </section>
+      </div>
+      <div class="mobile-thumb-map" id="mobile-thumb-map" data-location="top" data-hand="right" data-target="small">
+        <span class="mobile-activity-label">加人练习 · 《林间手记》</span>
+        <span class="mobile-hand-shape" aria-hidden="true"></span>
+        <button type="button" id="mobile-add-guest" class="mobile-add-guest" aria-label="增加一位报名人数" hidden><span aria-hidden="true">+</span></button>
+        <p id="mobile-guest-count" role="status">当前 1 人 · 最多 4 人</p>
+      </div>
+      <p id="mobile-target-readout" role="status">边框是点击范围。弧形标出一种握法下较容易够到的大致方向，位置需要自己持机试。</p>
+      <p>WCAG 2.2 的目标尺寸最低成功标准通常使用 24 × 24 CSS 像素，同时列有间距等例外。这里用 44 × 44 比较变大的操作空间。</p>
+    </section>
+
+    <section class="mobile-block" aria-labelledby="mobile-footer-title">
+      <h2 id="mobile-footer-title">吸底报名栏，会挡到哪一行？</h2>
+      <div class="mobile-terms mobile-terms-pair">
+        <section id="sticky-footer" aria-labelledby="mobile-sticky-title">
+          <h3 id="mobile-sticky-title">吸底操作栏（Sticky Footer Bar）</h3>
+          <p>预览的报名栏起初跟在正文后面。启用吸底后，在小窗里向下滚，留意按钮何时可见，以及限额文字能否在结尾完整露出。</p>
+          <fieldset class="mobile-options" id="mobile-sticky-options" hidden>
+            <legend>报名栏位置</legend>
+            <label><input type="checkbox" id="mobile-stick-action"> 把报名栏停在预览底部</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>滚动活动正文时让报名栏留在屏幕底部。滚到最后一行时正文能完整露出，键盘焦点也不会被底栏遮住。</blockquote></details>
+        </section>
+        <section id="safe-area" aria-labelledby="mobile-safe-title">
+          <h3 id="mobile-safe-title">安全区（Safe Area）</h3>
+          <p>有些手机底边有系统手势区。先让报名栏吸底，再打开模拟区，比较留位前后按钮与条纹的位置。24 CSS 像素是示意，实机由浏览器报告。</p>
+          <fieldset class="mobile-options" id="mobile-safe-options" hidden>
+            <legend>模拟手机的系统手势区</legend>
+            <label><input type="checkbox" id="mobile-system-band"> 显示模拟系统区</label>
+            <label><input type="checkbox" id="mobile-inset-action"> 给系统区留位</label>
+          </fieldset>
+          <details><summary>写给 AI</summary><blockquote>吸底报名栏保留原来的上下间距，再用 <code>env(safe-area-inset-bottom)</code> 给系统手势区留位。在带底部手势条的手机上确认按钮完整露出。</blockquote></details>
+        </section>
+      </div>
+      <div class="mobile-footer-phone" id="mobile-footer-phone" data-sticky="false" data-band="false" data-inset="false">
+        <div id="mobile-footer-scroll" class="mobile-footer-scroll" role="region" aria-label="滚动报名页预览" tabindex="0">
+          <div class="mobile-footer-content">
+            <p class="mobile-activity-label">山页书店 · 报名预览</p>
+            <h3>《林间手记》共读会</h3>
+            <p>周六 10:30 · 二楼阅读桌</p>
+            <p>每人带上一本书或一张读书笔记，我们会从各自喜欢的一页读起。</p>
+            <p>活动分为选书、朗读和交流三个环节，结束后可以互换一张书签。</p>
+            <p id="mobile-footer-last">报名前请确认：每单限 4 人。</p>
+          </div>
+          <div class="mobile-footer-bar" id="mobile-footer-bar">
+            <button class="button" type="button" id="mobile-try-signup" hidden>试点报名</button>
+            <noscript><span>报名入口</span></noscript>
+          </div>
+        </div>
+        <div class="mobile-system-band" id="mobile-system-region" aria-hidden="true"></div>
+        <div class="mobile-real-inset" id="mobile-real-inset" aria-hidden="true"></div>
+      </div>
+      <p>在预览里滚动，或按 Tab 进入预览后用 Page Down。再按 Tab 可以试点报名。</p>
+      <p id="mobile-footer-readout" role="status">报名栏在正文之后。</p>
+      <p id="mobile-signup-confirmation" role="status"></p>
+    </section>
+
+    <p class="mobile-term-nav"><a href="../../terms/index.html">查找其他术语</a> · <a href="../index.html">返回示例目录</a></p>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

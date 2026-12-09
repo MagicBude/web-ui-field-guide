@@ -57,8 +57,19 @@
         <h2 id="builder-title">写你自己的网页需求</h2>
         <p>每项先写一句。你也可以填入书店示例，再把店名、按钮和检查步骤换成自己的。</p>
         <form id="brief-form" hidden>
-          <button class="button secondary" id="brief-fill" type="button">把示例填入空白项</button>
+          <div class="brief-form-tools">
+            <button class="button secondary" id="brief-fill" type="button">把示例填入空白项</button>
+            <button class="button secondary" id="brief-clear" type="button" aria-expanded="false" aria-controls="brief-clear-confirm" disabled>清空草稿</button>
+          </div>
           <p id="brief-fill-status" class="brief-status" role="status"></p>
+          <p id="brief-draft-status" class="brief-status" role="status"></p>
+          <div id="brief-clear-confirm" class="brief-clear-confirm" role="group" aria-labelledby="brief-clear-question" hidden>
+            <p id="brief-clear-question">清空当前五项草稿和生成的需求？</p>
+            <div class="brief-form-tools">
+              <button class="button secondary" id="brief-keep" type="button">继续填写</button>
+              <button class="button secondary" id="brief-confirm-clear" type="button">确认清空</button>
+            </div>
+          </div>
           <div class="brief-fields">
             <label for="brief-purpose">访客和目标</label>
             <textarea id="brief-purpose" rows="2" required aria-describedby="brief-purpose-hint"></textarea>
@@ -87,6 +98,7 @@
           <textarea id="brief-output" rows="10" readonly></textarea>
           <div class="brief-copy-row">
             <button class="button" id="brief-copy" type="button">复制需求</button>
+            <button class="button secondary" id="brief-download" type="button">下载 TXT</button>
             <p id="brief-copy-status" class="brief-status" role="status"></p>
           </div>
         </div>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>同一个报名页，放在哪种手机窗口里？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/mobile-containers.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/mobile-containers.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container mobile-lab">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 手机窗口</nav>
+    <h1>同一个报名页，放在哪种手机窗口里？</h1>
+    <p class="mobile-intro">你在聊天里点开山页书店的报名链接，顶上多了一个返回入口。转一下手机，图片跑到了左边。试着改变打开方式，分别观察手机系统、App 外框和书店页面各自做了什么。</p>
+    <nav class="mobile-jumps" aria-label="选择一个问题">
+      <a href="#webview">哪一层属于网页？</a>
+      <a href="#haptic">点完怎么知道？</a>
+      <a href="#orientation">手机横过来呢？</a>
+      <a href="#share-preview">转发出去是什么样？</a>
+      <a href="#offline-state">断网还能做什么？</a>
+    </nav>
+    <noscript><p class="mobile-fallback">启用 JavaScript 后可以切换演示，下面的解释和验收例句可以直接阅读。</p></noscript>
+
+    <div class="mobile-shell-lab">
+      <div class="mobile-shell-controls">
+        <section id="webview" class="mobile-topic" aria-labelledby="webview-title">
+          <h2 id="webview-title">在浏览器里看，<span class="mobile-keep">还是在 App 里看？</span></h2>
+          <p><strong>WebView（网页容器）</strong>让 App 在自身的窗口里显示网页。把下面的打开方式从浏览器切到 App，观察网页上方那一栏。</p>
+          <fieldset class="mobile-options" data-mobile-demo hidden>
+            <legend>打开方式</legend>
+            <label><input id="mobile-host-browser" type="radio" name="mobile-host" value="browser" checked> 浏览器</label>
+            <label><input id="mobile-host-app" type="radio" name="mobile-host" value="app"> App 内打开</label>
+          </fieldset>
+        </section>
+        <section id="status-bar" class="mobile-topic" aria-labelledby="status-title">
+          <h2 id="status-title">顶上的时间和<span class="mobile-keep">返回入口</span>是谁加的？</h2>
+          <p>时间和电量通常属于系统<strong>状态栏（Status Bar）</strong>。App 可以加自己的<strong>导航栏（Navigation Bar）</strong>。切到 App 后，试着收起网页自己加的返回入口。</p>
+          <label class="mobile-check" data-mobile-demo hidden><input id="mobile-hide-page-back" type="checkbox"> 隐藏网页自带的返回</label>
+        </section>
+        <section id="immersive" class="mobile-topic" aria-labelledby="immersive-title">
+          <h2 id="immersive-title">背景伸到边缘，或暂时隐藏系统栏</h2>
+          <p><strong>边到边（Edge-to-Edge）</strong>让背景铺到系统栏背后。某些宿主也提供隐藏系统栏的<strong>沉浸模式（Immersive Mode）</strong>。</p>
+          <fieldset class="mobile-options" data-mobile-demo hidden>
+            <legend>系统栏与背景</legend>
+            <label><input id="mobile-screen-normal" type="radio" name="mobile-screen" value="normal" checked> 常规</label>
+            <label><input id="mobile-screen-edge" type="radio" name="mobile-screen" value="edge"> 背景延伸</label>
+            <label><input id="mobile-screen-immersive" type="radio" name="mobile-screen" value="immersive"> 隐藏系统栏</label>
+          </fieldset>
+        </section>
+      </div>
+
+      <figure class="mobile-shell-display" data-mobile-demo hidden>
+        <figcaption>同一张报名页 · 手机窗口模拟</figcaption>
+        <div class="mobile-device" id="mobile-preview" data-host="browser" data-screen="normal">
+          <div id="mobile-system-bar" class="mobile-system"><span>系统状态栏</span><span>09:41 · 电量 82%</span></div>
+          <div class="mobile-host" id="mobile-host-bar">浏览器栏 · shan.example</div>
+          <div class="mobile-page-content">
+            <div class="mobile-page-bar"><span>山页书店</span><span id="mobile-page-back">网页返回</span></div>
+            <div class="mobile-cover">
+              <span>本周活动</span>
+              <strong>林间手记读书会</strong>
+              <small>周六 10:30 · 二楼阅读桌</small>
+            </div>
+          </div>
+          <div id="mobile-system-bottom" class="mobile-system-bottom"><span>系统手势区</span></div>
+        </div>
+        <p class="mobile-live" id="mobile-shell-status" role="status"></p>
+        <p class="mobile-prompt"><strong>给 AI 的验收句</strong> App 已经提供返回时，网页收起自己的返回。背景铺到顶部，但活动文字仍从系统栏下方开始。</p>
+      </figure>
+    </div>
+
+    <div class="mobile-more">
+      <section id="haptic" class="mobile-topic mobile-card" aria-labelledby="haptic-title">
+        <h2 id="haptic-title">点收藏，手上也能感觉到吗？</h2>
+        <p><strong>触感反馈（Haptic Feedback）</strong>是触碰后产生的物理提示，例如轻振。下方用亮起的脉冲条模拟这种提示，并在两种模式里都显示收藏结果。</p>
+        <div class="mobile-controls" data-mobile-demo hidden>
+          <label class="mobile-check"><input id="haptic-enable" type="checkbox" checked> 模拟一次轻振</label>
+          <button class="button secondary" id="haptic-tap" type="button" aria-pressed="false">收藏读书会</button>
+          <div class="mobile-pulse-row">
+            <span id="haptic-pulse" class="mobile-pulse" data-pulse="off" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <p class="mobile-live" id="haptic-status" role="status">还未操作 · 未收藏</p>
+          </div>
+        </div>
+        <p class="mobile-prompt"><strong>给 AI 的验收句</strong> 点收藏后总要能看见文字结果。设备支持触感时，再补一次轻提示。</p>
+      </section>
+
+      <section id="orientation" class="mobile-topic mobile-card" aria-labelledby="orientation-title">
+        <h2 id="orientation-title">转到横屏，<span class="mobile-keep">刚选的场次</span>去哪了？</h2>
+        <p><strong>横竖屏（Orientation）</strong>改变窗口的宽高关系。先改选周日，再把示例窗口横过来，照片和场次会重新排布。</p>
+        <div class="mobile-controls" data-mobile-demo hidden>
+          <fieldset class="mobile-options">
+            <legend>示例窗口方向</legend>
+            <label><input id="orientation-portrait" type="radio" name="mobile-orientation" value="portrait" checked> 竖向窗口</label>
+            <label><input id="orientation-landscape" type="radio" name="mobile-orientation" value="landscape"> 横向窗口</label>
+          </fieldset>
+          <div id="orientation-window" class="mobile-orientation-window" data-orientation="portrait">
+            <div id="orientation-layout" class="mobile-orientation-layout">
+              <div class="mobile-cover mobile-orientation-cover"><span>山页书店</span><strong>林间手记</strong></div>
+              <div class="mobile-session">
+                <label for="orientation-session">报名场次</label>
+                <select id="orientation-session">
+                  <option value="saturday">周六 10:30</option>
+                  <option value="sunday">周日 14:00</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p id="orientation-status" class="mobile-live" role="status">竖向窗口 · 活动图在场次上方</p>
+        </div>
+        <p class="mobile-prompt"><strong>给 AI 的验收句</strong> 宽而矮时把活动图放到场次左侧，转回竖屏又恢复上下排列。已选场次一直保留。</p>
+      </section>
+
+      <section id="share-preview" class="mobile-topic mobile-card" aria-labelledby="share-title">
+        <h2 id="share-title">发给朋友，只出现一串网址？</h2>
+        <p><strong>分享卡片（Link Preview）</strong>是链接发出去后显示的预览。这里用一张聊天气泡模拟对方能看到的内容，下面列出这个例子提供的预览信息。</p>
+        <div class="mobile-controls" data-mobile-demo hidden>
+          <fieldset class="mobile-options">
+            <legend>给预览提供的信息</legend>
+            <label><input id="share-basic" type="radio" name="mobile-share" value="basic" checked> 只给链接</label>
+            <label><input id="share-complete" type="radio" name="mobile-share" value="complete"> 提供预览资料</label>
+          </fieldset>
+          <div class="mobile-message" aria-label="模拟收到的链接">
+            <div id="share-art" class="mobile-cover" aria-hidden="true" hidden><span>山页书店</span><strong>林间手记</strong></div>
+            <div class="mobile-message-copy">
+              <strong id="share-card-title" hidden>林间手记读书会 · 山页书店</strong>
+              <span id="share-card-summary" hidden>带一本书来，周末一起聊聊。</span>
+              <code>shan.example/reading</code>
+            </div>
+          </div>
+          <dl class="mobile-meta" id="share-metadata"></dl>
+          <p class="mobile-live" id="share-status" role="status"></p>
+        </div>
+        <p class="mobile-prompt"><strong>给 AI 的验收句</strong> 给报名页提供分享标题、图片和摘要。发到我们实际使用的聊天软件里，核对显示结果。</p>
+      </section>
+
+      <section id="offline-state" class="mobile-topic mobile-card" aria-labelledby="offline-title">
+        <h2 id="offline-title">断网时，活动能看，报名呢？</h2>
+        <p><strong>断网态（Offline State）</strong>告诉读者现在还能做哪些事。先保存一份活动说明，再打开下方的断网开关，试着提交报名。这个开关只改变此演示的连接状态。</p>
+        <div class="mobile-controls" data-mobile-demo hidden>
+          <label class="mobile-check"><input id="offline-disconnect" type="checkbox"> 模拟断网</label>
+          <span id="offline-connection" class="mobile-connection">模拟在线</span>
+          <p id="offline-info" class="mobile-info">活动说明 · 林间手记读书会，周六 10:30，二楼阅读桌。</p>
+          <div class="mobile-actions">
+            <button class="button secondary" id="offline-save" type="button">保存活动说明</button>
+            <button class="button secondary" id="offline-submit" type="button">提交模拟报名</button>
+          </div>
+          <p class="mobile-live" id="offline-result" role="status">等待报名。</p>
+        </div>
+        <p class="mobile-prompt"><strong>给 AI 的验收句</strong> 离线时显示事先保存的活动说明。报名未提交时说清楚，恢复连接后让读者主动再试。</p>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

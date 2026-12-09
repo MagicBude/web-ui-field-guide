@@ -57,7 +57,7 @@ img { max-width: 100%; height: auto; }
 .shell-foot a { color: var(--muted); }
 @media (max-width: 700px) {
   .container, .shell-inner { width: calc(100% - 36px); }
-  .shell-bar { gap: 12px; min-height: 58px; }
+  .shell-bar { flex-wrap: wrap; gap: 0 12px; min-height: 58px; }
   .shell-brand { gap: 7px; font-size: 1.05rem; }
   .shell-mark { transform: scale(.85) skewY(-7deg); transform-origin: left; width: 20px; }
   .shell-menu { display: inline-flex; }
@@ -69,5 +69,5 @@ img { max-width: 100%; height: auto; }
   [data-site-footer] { margin-top: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: 0s !important; }
 }

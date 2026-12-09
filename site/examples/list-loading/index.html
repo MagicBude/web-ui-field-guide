@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>翻一份长书单，页面在忙什么？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/list-loading.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/list-loading.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container loading-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 长书单</nav>
+    <h1>翻一份长书单，页面在忙什么？</h1>
+    <p class="loading-intro">从山页书店的书单里挑一本想读的书。先往下找，再试试收藏或打几个字，看看页面什么时候追加内容、什么时候先给你反馈。</p>
+    <nav class="loading-jumps" aria-label="选择一个问题">
+      <a href="#infinite-scroll">长书单怎么滚？</a>
+      <a href="#optimistic-update">点击和输入怎么回应？</a>
+      <a href="#lazy-load">哪些内容先出现？</a>
+      <a href="#http-cache">数据从哪里来？</a>
+    </nav>
+    <noscript><p class="loading-callout">启用 JavaScript 后可操作演示。各节说明和验收例句可以直接阅读。</p></noscript>
+
+    <div class="loading-grid">
+      <section class="loading-panel" id="infinite-scroll" aria-labelledby="infinite-title">
+        <h2 id="infinite-title">滚到底，自动接上几本书</h2>
+        <p class="loading-definition"><strong>无限滚动（Infinite Scroll）</strong>是在列表快到底时自动追加一批内容，已经出现的书还留在上方。</p>
+        <div class="loading-demo" data-loading-demo hidden>
+          <p class="loading-instruction" id="infinite-instructions">框里起初有 5 本书。滚到底，或点“滑到这批末尾”，留意本数怎么变。</p>
+          <p class="loading-status" id="infinite-status" role="status">已接入 5 / 15 本</p>
+          <div class="loading-scroll loading-infinite" id="infinite-viewport" tabindex="0" role="region" aria-label="自动追加书单" aria-describedby="infinite-instructions">
+            <ol class="loading-books" id="infinite-books" role="list"></ol>
+          </div>
+          <div class="loading-actions">
+            <button class="button secondary" id="infinite-next" type="button">滑到这批末尾</button>
+            <button class="button secondary" id="infinite-reset" type="button">回到最初 5 本</button>
+          </div>
+        </div>
+        <p class="loading-prompt"><strong>给 AI 的验收句</strong> 接近底部就加 5 本，保留当前位置。最后一批显示“已经到底”。</p>
+      </section>
+
+      <section class="loading-panel" id="virtual-list" aria-labelledby="virtual-title">
+        <h2 id="virtual-title">一千本书，只画眼前几行</h2>
+        <p class="loading-definition"><strong>虚拟列表（Virtualized List）</strong>保留整张书单的滚动高度，只把窗口内和旁边几行放进网页。</p>
+        <div class="loading-demo" data-loading-demo hidden>
+          <p class="loading-instruction" id="virtual-instructions">整份书单已有 1,000 本。把框内滚动条拖到底，或直接跳到末尾，留意页上实际画出的行数。</p>
+          <p class="loading-status" id="virtual-status" role="status"></p>
+          <div class="loading-scroll" id="virtual-viewport" tabindex="0" role="region" aria-label="虚拟书单" aria-describedby="virtual-instructions">
+            <div class="loading-virtual-height" id="virtual-height">
+              <ol class="loading-books loading-virtual-books" id="virtual-books" role="list"></ol>
+            </div>
+          </div>
+          <div class="loading-actions">
+            <button class="button secondary" id="virtual-end" type="button">跳到末尾</button>
+            <button class="button secondary" id="virtual-start" type="button">回到开头</button>
+          </div>
+        </div>
+        <p class="loading-prompt"><strong>给 AI 的验收句</strong> 拖到第 1,000 本时，页面仍只绘制窗口附近几行，书的序号正确。</p>
+      </section>
+
+      <section class="loading-panel" id="optimistic-update" aria-labelledby="optimistic-title">
+        <h2 id="optimistic-title">点收藏马上变，失败了还能退回</h2>
+        <p class="loading-definition"><strong>乐观更新（Optimistic Update）</strong>先显示操作预计成功后的样子，等服务端确认。保存失败就恢复原状，并告诉读者原因。</p>
+        <div class="loading-demo" data-loading-demo hidden>
+          <p class="loading-instruction">先勾选“让这次保存失败”，再点收藏，观察页面与模拟服务端的状态。</p>
+          <div class="loading-record">
+            <strong>《林间手记》</strong>
+            <button class="button secondary" id="optimistic-save" type="button" aria-pressed="false">收藏《林间手记》</button>
+          </div>
+          <label class="loading-choice"><input type="checkbox" id="optimistic-fail"> 让这次保存失败</label>
+          <dl class="loading-facts">
+            <div><dt>页面显示</dt><dd id="optimistic-shown">未收藏</dd></div>
+            <div><dt>模拟服务端</dt><dd id="optimistic-confirmed">未收藏</dd></div>
+          </dl>
+          <p class="loading-status" id="optimistic-status" role="status">等待操作</p>
+        </div>
+        <p class="loading-prompt"><strong>给 AI 的验收句</strong> 点收藏就显示“已收藏”。保存失败时恢复成“未收藏”，并提示可以重试。</p>
+      </section>
+
+      <section class="loading-panel" id="debounce-throttle" aria-labelledby="timing-title">
+        <h2 id="timing-title">一串输入，要反应几次？</h2>
+        <p class="loading-definition"><strong>防抖（Debounce）</strong>等输入停一会儿再执行。<strong>节流（Throttle）</strong>控制执行频率，输入持续时仍会隔一段时间执行。</p>
+        <div class="loading-demo" data-loading-demo hidden>
+          <p class="loading-instruction" id="timing-instructions">自己打字，或点“连打 7 个字”。三栏收到同一组输入，比较最终的执行次数。</p>
+          <div class="loading-input-row">
+            <label for="timing-input">书单关键词</label>
+            <input type="text" id="timing-input" maxlength="32" aria-describedby="timing-instructions" placeholder="河边的故事">
+          </div>
+          <div class="loading-actions">
+            <button class="button secondary" id="timing-burst" type="button">连打 7 个字</button>
+            <button class="button secondary" id="timing-reset" type="button">清空计数</button>
+          </div>
+          <dl class="loading-facts loading-timing-facts">
+            <div><dt>每次输入</dt><dd id="timing-raw">0 次</dd><dd id="timing-raw-value">尚未执行</dd></div>
+            <div><dt>防抖</dt><dd id="timing-debounce">0 次</dd><dd id="timing-debounce-value">尚未执行</dd></div>
+            <div><dt>节流</dt><dd id="timing-throttle">0 次</dd><dd id="timing-throttle-value">尚未执行</dd></div>
+          </dl>
+          <p class="loading-status" id="timing-status" role="status">两种做法都用 320 毫秒来比较。</p>
+        </div>
+        <p class="loading-prompt"><strong>给 AI 的验收句</strong> 关键词停输 320 毫秒后再搜索，只用最后一次输入的完整内容。</p>
+      </section>
+
+      <section class="loading-panel" id="lazy-load" aria-labelledby="lazy-title">
+        <h2 id="lazy-title">快看到封面，再准备它</h2>
+        <p class="loading-definition"><strong>懒加载（Lazy Loading）</strong>把暂时用不到的资源留到需要时再加载。这里用 CSS 绘制的封面模拟图片准备的时机。</p>
+        <div class="loading-demo" data-loading-demo hidden>
+          <p class="loading-instruction" id="lazy-instructions">起初只有第一排封面亮起来。往下看一排，再和“一次准备全部封面”比较。</p>
+          <label class="loading-choice"><input id="lazy-eager" type="checkbox"> 一次准备全部封面</label>
+          <p class="loading-status" id="lazy-status" role="status"></p>
+          <div class="loading-scroll loading-lazy" id="lazy-viewport" tabindex="0" role="region" aria-label="封面橱窗" aria-describedby="lazy-instructions">
+            <ul class="loading-gallery" id="lazy-gallery" role="list"></ul>
+          </div>
+          <div class="loading-actions">
+            <button class="button secondary" id="lazy-next" type="button">看下一排</button>
+            <button class="button secondary" id="lazy-reset" type="button">重新打开橱窗</button>
+          </div>
+        </div>
+        <p class="loading-prompt"><strong>给 AI 的验收句</strong> 给封面预留固定空间，滚近时再加载。加载完以后，书名和当前滚动位置保持原样。</p>
+      </section>
+
+      <section class="loading-panel" id="first-screen" aria-labelledby="first-title">
+        <h2 id="first-title">打开书店，什么时候有东西可看？</h2>
+        <p class="loading-definition"><strong>首屏（First Screen）</strong>是刚打开时眼前那一块。<strong>首次内容绘制（FCP）</strong>记录第一批文字或图形出现的时间，报名入口可能还得晚一点才可用。</p>
+        <div class="loading-demo" data-loading-demo hidden>
+          <p class="loading-instruction">在这条模拟时间线里切换显示顺序，再播放一次。</p>
+          <div class="loading-input-row">
+            <label for="first-mode">书店首页先显示什么？</label>
+            <select id="first-mode">
+              <option value="text">先显示文字，封面稍后到</option>
+              <option value="together">等封面准备好再一起显示</option>
+            </select>
+          </div>
+          <button class="button secondary" id="first-run" type="button">重放打开首页</button>
+          <div class="loading-first-preview" id="first-preview" aria-hidden="true" data-stage="3">
+            <div class="loading-first-copy"><strong>山页书店</strong><span>周末读书会</span><span class="loading-first-entry">查看报名场次</span></div>
+            <span class="loading-first-cover"></span>
+          </div>
+          <ol class="loading-timeline" id="first-timeline" aria-label="模拟加载时间线"></ol>
+          <p class="loading-status" id="first-status" role="status">可以重放首页加载过程。</p>
+        </div>
+        <p class="loading-prompt"><strong>给 AI 的验收句</strong> 封面还在加载时，首屏已经有活动标题。场次准备好就能打开报名入口。</p>
+      </section>
+
+      <section class="loading-panel" id="http-cache" aria-labelledby="cache-title">
+        <h2 id="cache-title">又读同一份书单，还要重新下载？</h2>
+        <p class="loading-definition"><strong>强缓存</strong>直接用还有效的副本。<strong>协商缓存</strong>会先问服务器版本有没有变，没变就沿用副本。两者都属于 HTTP 缓存。</p>
+        <div class="loading-demo" data-loading-demo hidden>
+          <p class="loading-instruction">本地模拟。读两次，再让副本过期、读第三次，对照服务器请求数和下载正文的次数。</p>
+          <dl class="loading-facts">
+            <div><dt>浏览器副本</dt><dd id="cache-copy">尚未保存</dd></div>
+            <div><dt>服务器书单</dt><dd id="cache-source">第 1 版</dd></div>
+          </dl>
+          <div class="loading-actions">
+            <button class="button secondary" id="cache-read" type="button">读取书单</button>
+            <button class="button secondary" id="cache-expire" type="button">让副本过期</button>
+            <button class="button secondary" id="cache-publish" type="button">服务器更新一版</button>
+          </div>
+          <p class="loading-route" id="cache-route">浏览器 → 还未读取</p>
+          <p class="loading-status" id="cache-status" role="status">已请求 0 次，已下载正文 0 次。</p>
+        </div>
+        <p class="loading-prompt"><strong>给 AI 的验收句</strong> 书单版本没变时允许复用副本。过期后向服务端核对版本，有新版就下载新版。</p>
+      </section>
+
+      <section class="loading-panel" id="cors" aria-labelledby="cors-title">
+        <h2 id="cors-title">邻站有书单，我的网页读得到吗？</h2>
+        <p class="loading-definition"><strong>跨源资源共享（CORS）</strong>让服务器声明哪些来源可以读取响应。来源由协议、主机与端口决定。</p>
+        <div class="loading-demo" data-loading-demo hidden>
+          <p class="loading-instruction">本地模拟一次普通 GET。网页来自 <code>shop.example</code>。用邻站接口时，试着切换服务端的许可。</p>
+          <div class="loading-input-row">
+            <label for="cors-origin">书单接口位置</label>
+            <select id="cors-origin">
+              <option value="cross">邻站接口 · catalog.example</option>
+              <option value="same">自家接口 · shop.example</option>
+            </select>
+          </div>
+          <div class="loading-input-row">
+            <label for="cors-policy">服务端响应头</label>
+            <select id="cors-policy">
+              <option value="missing">没有给出许可</option>
+              <option value="allow">允许 shop.example</option>
+              <option value="other">只允许另一个网站</option>
+            </select>
+          </div>
+          <ol class="loading-route loading-cors-route" aria-label="模拟请求路径">
+            <li id="cors-request"></li>
+            <li id="cors-response"></li>
+            <li><span id="cors-status" role="status"></span></li>
+          </ol>
+        </div>
+        <p class="loading-prompt"><strong>给 AI 的验收句</strong> 和接口维护者确认许可来源。浏览器无法读取书单时，给读者一个清楚的错误提示。</p>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

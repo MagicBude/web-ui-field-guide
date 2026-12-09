@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>点一下收藏，页面怎样回答？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
+  <link rel="stylesheet" href="../../assets/css/motion-feedback.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/motion-feedback.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container res-page motion-feedback">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a><span aria-hidden="true">/</span><span aria-current="page">收藏与报名反馈</span></nav>
+    <h1>点一下收藏，<span>页面怎样回答？</span></h1>
+    <p class="res-intro">在山页书店的「周末共读」活动上，试着收藏、打开到场提醒，再登记几位同行者。观察手刚按下、操作成功和数字更新时，页面分别给了什么提示。</p>
+    <p class="mf-observe" data-mf-enable hidden>可以重播或停掉动效。开启系统的「减少动态效果」后，按钮、图标和人数直接显示最终结果。</p>
+    <noscript><p>这里保留了各种反馈的操作说明。启用 JavaScript 后可以比较、重播和停止动效。</p></noscript>
+
+    <section class="mf-study" aria-labelledby="mf-press-title">
+      <header class="mf-study-head">
+        <h2 id="mf-press-title">按下和松手，发生什么</h2>
+        <p>用同一个预览按钮比较四种反馈。可以按住再松手，也可以用键盘激活。这里的预览不会改变收藏状态。</p>
+      </header>
+      <div class="mf-frame" data-mf-enable hidden>
+        <fieldset class="mf-choices" id="mf-press-choices">
+          <legend>选择按压反馈</legend>
+          <label><input type="radio" name="mf-press-mode" value="scale-feedback" checked> 轻轻缩小</label>
+          <label><input type="radio" name="mf-press-mode" value="press-rebound"> 松手回弹</label>
+          <label><input type="radio" name="mf-press-mode" value="spring"> 弹簧归位</label>
+          <label><input type="radio" name="mf-press-mode" value="tap-ripple"> 触点水波</label>
+        </fieldset>
+        <div class="mf-press-stage" id="mf-press-stage" data-effect="scale-feedback">
+          <span>周末共读</span>
+          <div class="mf-press-target"><button type="button" id="mf-press" class="button"><span class="mf-press-label">试按收藏</span><span class="mf-ripple" id="mf-ripple" aria-hidden="true"></span></button></div>
+        </div>
+        <div class="mf-actions">
+          <button type="button" class="button secondary" id="mf-stop-press" data-mf-stop>停止动效</button>
+          <p id="mf-press-status" role="status">等待试按。</p>
+        </div>
+      </div>
+      <div class="mf-notes">
+        <section id="scale-feedback">
+          <h3><a href="../../terms/entry/index.html?id=scale-feedback">缩放反馈（Scale Feedback）</a></h3>
+          <p>选择「轻轻缩小」，按住按钮。它会缩小一点，松手时回到原尺寸。旁边的活动名一直留在原地。</p>
+          <blockquote>按住收藏时，让按钮轻微缩小。松手恢复原尺寸，周围布局保持稳定。</blockquote>
+          <a href="#mf-press-choices" data-mf-mode="scale-feedback" data-mf-enable hidden>比较缩放反馈 ↑</a>
+        </section>
+        <section id="press-rebound">
+          <h3><a href="../../terms/entry/index.html?id=press-rebound">按压回弹（Overshoot Press）</a></h3>
+          <p>换成「松手回弹」。按下时仍然缩小，松手时会略大过原尺寸一次，再停回正常大小。</p>
+          <blockquote>松开收藏按钮时让它略微变大一次，再回到原尺寸。按钮文字始终清楚。</blockquote>
+          <a href="#mf-press-choices" data-mf-mode="press-rebound" data-mf-enable hidden>比较按压回弹 ↑</a>
+        </section>
+        <section id="spring">
+          <h3><a href="../../terms/entry/index.html?id=spring">弹簧动效（Spring Animation）</a></h3>
+          <p>换成「弹簧归位」。按住时按钮向下走，松手时参考虚线看它越过原位，再小幅摆动并停稳。这里用几帧模拟弹簧的收敛过程。</p>
+          <blockquote>松手后让按钮回到原位。允许稍微越过终点，再把摆动幅度减小到停稳。</blockquote>
+          <a href="#mf-press-choices" data-mf-mode="spring" data-mf-enable hidden>比较弹簧归位 ↑</a>
+        </section>
+        <section id="tap-ripple">
+          <h3><a href="../../terms/entry/index.html?id=tap-ripple">水波按钮（Tap Ripple）</a></h3>
+          <p>换成「触点水波」，分别点按钮左边和右边。水波从落点扩散，到按钮边缘就截住。用键盘会从中心开始。</p>
+          <blockquote>从点击的位置扩散一圈浅色水波，把波纹限制在按钮内部。键盘触发时从中心扩散。</blockquote>
+          <a href="#mf-press-choices" data-mf-mode="tap-ripple" data-mf-enable hidden>比较触点水波 ↑</a>
+        </section>
+      </div>
+    </section>
+
+    <section class="mf-study" aria-labelledby="mf-save-title">
+      <header class="mf-study-head">
+        <h2 id="mf-save-title">收藏成功，状态怎么留下</h2>
+        <p>收藏同一场读书会，比较文字和图标的变化。重播只重复反馈，取消收藏则会还原收藏状态。</p>
+      </header>
+      <div class="mf-grid">
+        <div class="mf-frame">
+          <h3>周末共读</h3>
+          <p>山页书店二楼 · 周六 14:00</p>
+          <fieldset class="mf-choices" id="mf-save-choices" data-mf-enable hidden>
+            <legend>选择成功反馈</legend>
+            <label><input type="radio" name="mf-save-mode" value="micro-interaction" checked> 图标和文字</label>
+            <label><input type="radio" name="mf-save-mode" value="like-burst"> 收藏爆散</label>
+            <label><input type="radio" name="mf-save-mode" value="checkmark-draw"> 逐笔画勾</label>
+          </fieldset>
+          <div class="mf-save-feedback" data-mf-enable hidden>
+            <button class="button secondary mf-save" type="button" id="mf-save" aria-pressed="false">
+              <span class="mf-save-icon" aria-hidden="true"><span id="mf-star">☆</span><span class="mf-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+              <span>收藏活动</span>
+            </button>
+            <div class="mf-save-result" role="status">
+              <span id="mf-checkmark" class="mf-checkmark" aria-hidden="true" hidden><i></i><i></i></span>
+              <span id="mf-save-status">未收藏</span>
+            </div>
+          </div>
+          <div class="mf-actions" data-mf-enable hidden>
+            <button type="button" class="button secondary" id="mf-replay-save" aria-disabled="true">重播收藏反馈</button>
+            <button type="button" class="button secondary" id="mf-stop-save" data-mf-stop>停止动效</button>
+          </div>
+        </div>
+        <div class="mf-frame">
+          <section id="elastic-toggle">
+            <h3><a href="../../terms/entry/index.html?id=elastic-toggle">弹性开关（Squash Toggle）</a></h3>
+            <p>当前到场提醒关闭。打开开关时，滑钮轻微拉长向右移动，停住又变成圆形。关掉时滑回左边，文字也随之更新。</p>
+            <button type="button" class="button secondary mf-switch" role="switch" aria-checked="false" id="mf-toggle" aria-label="到场提醒" data-mf-enable hidden>
+              <span class="mf-switch-track" aria-hidden="true"><span id="mf-thumb"></span></span><span id="mf-toggle-label">提醒已关闭</span>
+            </button>
+            <blockquote>切换到场提醒时让滑钮轻微拉长，停住后回到圆形，并用文字标明开或关。</blockquote>
+          </section>
+          <section id="icon-morph" class="mf-secondary-note">
+            <h3><a href="../../terms/entry/index.html?id=icon-morph">图标变形（Icon Morph）</a></h3>
+            <p>从关闭状态打开收藏选项。原来的两条横线就地转成交叉线，按钮名称随操作变成「关闭收藏选项」。</p>
+            <button type="button" class="button secondary mf-morph" id="mf-morph" aria-controls="mf-options" aria-expanded="false" data-mf-enable hidden>
+              <span class="mf-morph-icon" aria-hidden="true"><i></i><i></i></span><span id="mf-morph-label">打开收藏选项</span>
+            </button>
+            <p id="mf-options" hidden>在「我的票」可以查看已收藏的活动。</p>
+            <blockquote>把菜单的两条横线转成交叉线，同时改写按钮名称并展开收藏说明。</blockquote>
+          </section>
+        </div>
+      </div>
+      <div class="mf-notes mf-three">
+        <section id="micro-interaction">
+          <h3><a href="../../terms/entry/index.html?id=micro-interaction">微交互（Micro-interaction）</a></h3>
+          <p>选择「图标和文字」再收藏。星标填满，旁边写「已收藏」。取消后星标回到空心，状态改回「未收藏」。</p>
+          <blockquote>收藏成功时填满星标并写「已收藏」，取消时还原图标和文字。</blockquote>
+          <a href="#mf-save-choices" data-mf-mode="micro-interaction" data-mf-enable hidden>试试收藏状态 ↑</a>
+        </section>
+        <section id="like-burst">
+          <h3><a href="../../terms/entry/index.html?id=like-burst">点击爆散（Like Burst）</a></h3>
+          <p>选择「收藏爆散」并收藏，星标附近的几个小点向外散开又消失。已收藏时可直接重播，也可以先取消再收藏。</p>
+          <blockquote>收藏成功时从星标旁散出几个小点。动效结束后保留填满的星标，取消收藏时直接恢复空心。</blockquote>
+          <a href="#mf-save-choices" data-mf-mode="like-burst" data-mf-enable hidden>试试收藏爆散 ↑</a>
+        </section>
+        <section id="checkmark-draw">
+          <h3><a href="../../terms/entry/index.html?id=checkmark-draw">成功勾选（Checkmark Draw）</a></h3>
+          <p>选择「逐笔画勾」并收藏。看短笔画先出现，接着是长笔画，最后留下一个完整的勾和「已收藏」。</p>
+          <blockquote>收藏状态更新为成功时，在结果文字旁依次画出对勾的两笔，画完后保留完整标记。</blockquote>
+          <a href="#mf-save-choices" data-mf-mode="checkmark-draw" data-mf-enable hidden>试试逐笔画勾 ↑</a>
+        </section>
+      </div>
+    </section>
+
+    <section class="mf-study" aria-labelledby="mf-count-title">
+      <header class="mf-study-head">
+        <h2 id="mf-count-title">人数变化，数字怎么跟上</h2>
+        <p>活动已有 19 人报名。先调整一起报名的人数，再确认登记，比较预览数字和报名总数什么时候变化。</p>
+      </header>
+      <div class="mf-grid">
+        <section id="synced-slider" class="mf-frame">
+          <h3><a href="../../terms/entry/index.html?id=synced-slider">液态滑块（Synced Slider）</a></h3>
+          <p>从 1 人拖到 3 人，滑钮、填色和上方数字一起走。用方向键也能调人数。</p>
+          <div class="mf-range-control" data-mf-enable hidden>
+            <label for="mf-range">本次报名人数</label>
+            <div class="mf-range" id="mf-range-wrap">
+              <span id="mf-range-value" aria-hidden="true">1</span>
+              <input id="mf-range" type="range" min="1" max="6" value="1" aria-valuetext="1 人">
+            </div>
+          </div>
+          <blockquote>拖动报名人数时，同步更新滑钮、已填轨道和数字气泡。按方向键调整时也保持同步。</blockquote>
+        </section>
+        <section id="number-roll" class="mf-frame">
+          <h3><a href="../../terms/entry/index.html?id=number-roll">数字滚动（Number Roll-up）</a></h3>
+          <p>选 3 人再确认，报名总数从 19 经过中间数字变成 22。重播只看数字变化，可随时停止并读到总数。</p>
+          <div class="mf-count"><span>已报名</span><strong id="mf-count" aria-hidden="true">19</strong><span>人</span></div>
+          <div class="mf-actions" data-mf-enable hidden>
+            <button type="button" class="button" id="mf-submit">确认登记</button>
+            <button type="button" class="button secondary" aria-disabled="true" id="mf-replay-count">重播数字</button>
+            <button type="button" class="button secondary" id="mf-stop-count" data-mf-stop>停止动效</button>
+            <button type="button" class="button secondary" id="mf-reset-count">还原人数</button>
+          </div>
+          <p id="mf-count-status" role="status">目前 19 人。</p>
+          <blockquote>登记成功后让总人数从旧值短暂过渡到实际新值。动效停下或减少动态效果时，直接显示准确人数。</blockquote>
+        </section>
+      </div>
+    </section>
+    <p><a class="text-link" href="../../learn/motion/index.html">回到动效与分镜课 →</a></p>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

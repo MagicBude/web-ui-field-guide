@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>报名分三步，怎样知道走到哪里？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/booking-steps.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/booking-steps.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container steps-page" tabindex="-1">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 报名进度</nav>
+    <header class="steps-intro">
+      <h1>报名分三步，怎样知道走到哪里？</h1>
+      <p>在山页书店选一场读书会，到第 3 步后再返回改人数。留意写着“当前”的步骤和已经填满的进度条。再试取完两本书，看看入口上的小数字什么时候消失。</p>
+    </header>
+
+    <div class="steps-desk">
+      <section class="steps-card" id="stepper" aria-labelledby="stepper-heading">
+        <header class="steps-card-heading">
+          <p>山页书店 · 读书会</p>
+          <h2 id="stepper-heading">报名走到哪一步？</h2>
+          <p><strong>步骤条（Stepper）</strong>列出任务的顺序，标明当前在做哪一步。</p>
+        </header>
+        <ol class="steps-tracker" id="steps-tracker" role="list" aria-label="报名步骤">
+          <li aria-current="step"><span aria-hidden="true">1</span><strong>选场次</strong><small>当前</small></li>
+          <li><span aria-hidden="true">2</span><strong>填人数</strong><small>待完成</small></li>
+          <li><span aria-hidden="true">3</span><strong>核对信息</strong><small>待完成</small></li>
+        </ol>
+        <section class="steps-progress" id="progress" aria-labelledby="progress-heading">
+          <h3 id="progress-heading">已经做完多少？</h3>
+          <p><strong>进度指示（Progress Indicator）</strong>展示完成的份额。刚进入第 3 步时，已完成前两项，核对还在进行中。</p>
+          <label for="booking-progress">已完成 <strong id="booking-progress-count">0 / 3</strong> 项</label>
+          <progress value="0" max="3" id="booking-progress"></progress>
+        </section>
+
+        <form id="booking-steps-form" hidden>
+          <fieldset class="steps-panel" data-step-panel>
+            <legend tabindex="-1">选一个场次</legend>
+            <label class="session-choice"><input type="radio" name="booking-session" value="《林间手记》 · 周六 10:30" required> <span>《林间手记》<small>周六 10:30</small></span></label>
+            <label class="session-choice"><input type="radio" name="booking-session" value="《河流来信》 · 周日 14:00"> <span>《河流来信》<small>周日 14:00</small></span></label>
+          </fieldset>
+          <fieldset class="steps-panel" data-step-panel hidden disabled>
+            <legend tabindex="-1">填写报名人数</legend>
+            <label class="steps-party" for="booking-party">报名人数</label>
+            <input type="number" id="booking-party" name="booking-party" min="1" max="4" step="1" value="1" required aria-describedby="booking-party-help">
+            <p id="booking-party-help">请填 1 至 4 的整数。</p>
+          </fieldset>
+          <fieldset class="steps-panel" data-step-panel hidden disabled>
+            <legend tabindex="-1">核对这份报名</legend>
+            <dl class="steps-summary">
+              <div><dt>场次</dt><dd id="booking-review-session"></dd></div>
+              <div><dt>人数</dt><dd id="booking-review-party"></dd></div>
+            </dl>
+          </fieldset>
+          <div class="steps-actions">
+            <button class="button secondary" type="button" id="booking-previous" hidden>上一步</button>
+            <button class="button" type="submit" id="booking-next">下一步</button>
+          </div>
+        </form>
+        <section id="booking-finished" class="steps-finished" hidden aria-labelledby="booking-finished-heading">
+          <h3 tabindex="-1" id="booking-finished-heading">报名演示完成</h3>
+          <p id="booking-finished-summary"></p>
+          <button class="button secondary" type="button" id="booking-restart">再练一次</button>
+        </section>
+        <noscript><p class="steps-fallback">报名依次选场次、填人数、核对信息。启用 JavaScript 后可以在原页切换步骤并看到完成数改变。</p></noscript>
+      </section>
+
+      <section class="steps-card pickup-card" id="badge" aria-labelledby="badge-heading">
+        <header class="steps-card-heading">
+          <p>山页书店 · 借阅服务</p>
+          <h2 id="badge-heading">还有几本书等你来取？</h2>
+          <p>贴在入口旁的小标记叫<strong>角标（Badge）</strong>。先点“取走一本”两次，观察最后一本取走以后入口怎么显示。</p>
+        </header>
+        <div class="pickup-body">
+          <a class="pickup-entry" href="#pickup-list" aria-describedby="pickup-status">待取书 <span class="pickup-count" id="pickup-count" aria-hidden="true">2</span></a>
+          <div id="pickup-list" tabindex="-1">
+            <p id="pickup-status" role="status">还有 2 本待取。</p>
+            <ul id="pickup-items" role="list">
+              <li>《河流来信》</li>
+              <li>《夜读地图》</li>
+            </ul>
+          </div>
+          <div class="steps-actions" id="pickup-actions" hidden>
+            <button class="button" type="button" id="pickup-one">取走一本</button>
+            <button class="button secondary" type="button" id="pickup-reset">恢复两本</button>
+          </div>
+          <noscript><p>已有两本待取书。启用 JavaScript 后可模拟取书，看到角标改变。</p></noscript>
+        </div>
+      </section>
+    </div>
+
+    <div class="steps-notes">
+      <section>
+        <h2>怎么写给 AI？</h2>
+        <blockquote>把报名分为选场次、填人数、核对信息三步，标出当前步骤和已完成项。进入第 3 步时显示已完成 2 / 3；确认后显示 3 / 3。从第 3 步返回改人数时，保留已选场次。</blockquote>
+        <p>如果是待取书入口，请让角标跟随真实待取数量，取完后收起角标。入口名称和清单中的“没有待取书”还要读得到。</p>
+      </section>
+      <section>
+        <h2>再检查一次</h2>
+        <ul>
+          <li>到核对步骤后，按“上一步”改为另外一个人数，再回到核对。场次、人数和完成数对得上吗？</li>
+          <li>取完两本书，点“待取书”仍能到达清单。再恢复两本，确认角标和清单都回来了。</li>
+        </ul>
+        <p><a href="../../terms/entry/index.html?id=stepper">读步骤条词条</a> · <a href="../../terms/entry/index.html?id=progress">读进度指示词条</a> · <a href="../../terms/entry/index.html?id=badge">读角标词条</a></p>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

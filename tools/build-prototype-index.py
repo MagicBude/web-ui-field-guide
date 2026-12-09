@@ -30,6 +30,8 @@ def dictionary(visual_terms):
         raise ValueError("Overlapping editorial entries")
     writing.update(supplement)
     term_ids = {item["id"] for item in vocabulary}
+    if len(term_ids) != len(vocabulary):
+        raise ValueError("Duplicate vocabulary term ID")
     if visual_terms.keys() - term_ids:
         raise ValueError(f"Unknown terms in visual examples: {visual_terms.keys() - term_ids}")
     if writing.keys() != term_ids:
@@ -55,7 +57,10 @@ def dictionary(visual_terms):
 
 def main():
     examples = []
-    visual_terms = {}
+    visual_terms = {
+        term_id: dict(demo=record["instruction"], demoTitle=record["title"], demoUrl=record["url"])
+        for term_id, record in load("linked-demos.json").items()
+    }
     for example in load("visual-examples.json"):
         url = f"examples/{example['id']}/index.html"
         for term_id, observation in example.pop("terms").items():
@@ -64,6 +69,11 @@ def main():
             visual_terms[term_id] = dict(demo=observation, demoTitle=example["title"],
                                          demoUrl=f"{url}#{term_id}")
         examples.append(dict(example, type="example", url=url))
+    if visual_terms.keys() & (LABS.keys() | {"drawer"}):
+        raise ValueError("A dedicated term lab is also registered as a linked demo")
+    for term_id, record in visual_terms.items():
+        if not all(value.strip() for value in record.values()):
+            raise ValueError(f"Incomplete linked demo for {term_id}")
     terms = {item["id"]: item for item in dictionary(visual_terms)}
     regions = []
     for area in load("areas.json"):
@@ -89,6 +99,9 @@ def main():
     (DATA / "catalog.js").write_text(output + "window.FIELD_GUIDE_CATALOG = [\n" + rows +
                                      "\n];\n", encoding="utf-8", newline="\n")
     print(f"{len(records)} website entries, including {len(regions)} page regions.")
+    term_records = [item for item in records if item["type"] == "term"]
+    observed = sum(bool(item.get("demo") or item.get("action")) for item in term_records)
+    print(f"{observed}/{len(term_records)} terms have a demo or annotated activity.")
 
 
 if __name__ == "__main__":

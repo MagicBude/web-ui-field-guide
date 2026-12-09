@@ -1,0 +1,103 @@
+.book-tools-intro { padding-block: clamp(1.35rem, 4vw, 3.5rem) .65rem; }
+.book-tools-intro h1 { font-size: clamp(2rem, 1.35rem + 3.9vw, 4.65rem); text-wrap: balance; }
+.book-tools-break { display: none; }
+.book-tools-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.8rem, 2vw, 1.5rem);
+}
+.book-tools-card {
+  min-width: 0;
+  padding: clamp(.85rem, 2.1vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-block-start: 3px solid var(--teal);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.book-tools-card h2 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.9rem); }
+.book-tools-card h3 { margin: 0; font-size: 1.1rem; }
+.book-tools-card p { margin: .55rem 0 .85rem; }
+.book-tools-card blockquote {
+  margin: .8rem 0 0;
+  padding: .5rem .7rem;
+  background: var(--wash);
+  color: var(--ink);
+}
+.book-tools-tray {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  min-height: 3.8rem;
+  padding: .45rem .7rem;
+  background: var(--wash);
+}
+.book-tools-tip-target { position: relative; display: inline-flex; margin-inline-start: auto; }
+.book-tools-star {
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  color: var(--teal);
+  font-size: 1.65rem;
+  line-height: 1;
+}
+.book-tools-star[aria-pressed="true"] { color: var(--warm); border-color: var(--warm); }
+.book-tools-tip {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  width: max-content;
+  max-width: 12rem;
+  padding: .35rem .6rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.book-tools-label {
+  margin-top: 1.15rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-block-start: 1.2rem;
+}
+.book-tools-facts { display: grid; gap: .4rem; margin: .6rem 0 0; }
+.book-tools-facts div { display: flex; flex-wrap: wrap; gap: .25rem .7rem; }
+.book-tools-facts dt { color: var(--muted); }
+.book-tools-facts dd { margin: 0; font-weight: 650; }
+.book-tools-popover {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 100%;
+  inset-inline-start: .7rem;
+  width: min(20rem, calc(100% - 1.4rem));
+  padding: .7rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 5px 16px #17322f22;
+}
+.book-tools-popover ul { margin: .3rem 0 0; padding-inline-start: 1.25rem; }
+.book-tools-sort select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .3em .65em;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+}
+.book-tools-list { margin: .6rem 0 0; padding-inline-start: 1.55rem; }
+.book-tools-list li { padding: .35rem 0; border-block-end: 1px solid var(--line); }
+.book-tools-list time { display: block; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.book-tools-card .book-tools-sort-status { color: var(--muted); font-size: .875rem; }
+
+@media (max-width: 920px) {
+  .book-tools-board { grid-template-columns: minmax(0, 1fr); }
+  .book-tools-card { max-width: 42rem; }
+}
+@media (max-width: 470px) {
+  .book-tools-break { display: initial; }
+}
