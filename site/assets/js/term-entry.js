@@ -92,7 +92,16 @@
   }
   if (entry.demo) {
     const host = get("demo-host");
-    if (["hover-state", "focus-visible", "active-state", "disabled-state"].includes(id)) {
+    if (entry.demoTitle) {
+      get("demo-heading").textContent = "动手比较";
+      const instruction = document.createElement("p");
+      instruction.textContent = entry.demo;
+      const action = document.createElement("a");
+      action.className = "button";
+      action.href = "../../" + entry.demoUrl;
+      action.textContent = entry.demoTitle + " →";
+      host.append(instruction, action);
+    } else if (["hover-state", "focus-visible", "active-state", "disabled-state"].includes(id)) {
       basicLab(host);
     } else if (window.renderTermLab) {
       window.renderTermLab(host, id);

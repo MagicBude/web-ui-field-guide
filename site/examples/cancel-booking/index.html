@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>取消预约，要先问一次吗？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/cancel-booking.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/cancel-booking.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container booking-lab">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 操作反馈</nav>
+    <h1>取消预约，要先问一次吗？</h1>
+    <p class="booking-intro">你有一张「林间手记」读书会的入场券。用下面两种做法各取消一次，看看哪一步才真正释放名额，以及点错之后怎样回来。</p>
+    <div class="booking-controls">
+      <fieldset><legend>选择取消方式</legend>
+        <label><input type="radio" name="policy" value="confirm" checked> 先问我，再取消</label>
+        <label><input type="radio" name="policy" value="undo"> 直接取消，可以撤销</label>
+      </fieldset>
+      <button type="button" class="booking-quiet" id="reset-booking">恢复起始预约</button>
+    </div>
+    <div class="booking-board">
+      <section class="booking-counter" aria-label="我的读书会预约">
+        <header><span>山页书店</span><span>我的预约</span></header>
+        <div class="booking-ticket">
+          <div class="booking-spine" aria-hidden="true">山页 · 周末共读</div>
+          <div class="booking-details">
+            <p>周六 · 10:30</p><h2>林间手记</h2>
+            <span>一楼共读桌 · 1 人</span>
+            <strong id="reservation-status">已预约</strong>
+          </div>
+        </div>
+        <div class="booking-actions">
+          <button class="button secondary" type="button" id="cancel-ticket">取消这次预约</button>
+          <button class="button secondary" type="button" id="undo-ticket" hidden>撤销取消</button>
+        </div>
+        <div class="booking-toast" id="booking-toast" hidden>
+          <span>预约已取消</span><button type="button" id="dismiss-toast" aria-label="收起轻提示">收起</button>
+        </div>
+      </section>
+      <section class="booking-observer" aria-labelledby="observer-title">
+        <h2 id="observer-title">名额什么时候变？</h2>
+        <ol id="booking-steps">
+          <li aria-current="step">已预约</li>
+          <li id="middle-step">询问是否取消</li>
+          <li id="last-step">确认后释放名额</li>
+        </ol>
+        <p role="status" id="booking-note">先点“取消这次预约”，留意预约在你作决定之前是什么状态。</p>
+      </section>
+    </div>
+    <noscript><p>启用 JavaScript 可比较两种取消流程。下方例句可直接阅读。</p></noscript>
+    <section class="booking-concepts" aria-labelledby="terms-heading">
+      <h2 id="terms-heading">你刚看到的效果叫什么？</h2>
+      <p>选一个词，让入场券回到它的起始场景。</p>
+      <nav aria-label="选择观察角度">
+        <a id="confirm-dialog" href="#confirm-dialog">二次确认</a><a id="modal" href="#modal">模态框</a>
+        <a id="undo" href="#undo">撤销</a><a id="toast" href="#toast">轻提示</a>
+      </nav>
+      <div class="booking-teaching" aria-live="polite">
+        <div><h3 id="concept-name">二次确认 · Confirmation Dialog</h3>
+          <p id="concept-text">把决定放在操作之前。试着先选“保留预约”，名额会留在你手里。只有明确点了“确认取消”，预约才会改变。</p></div>
+        <div><h3>可以这样告诉 AI</h3><blockquote id="concept-prompt">点“取消这次预约”后，先显示场次和两个选择。让键盘焦点停在“保留预约”按钮上，只有确认取消才释放名额。</blockquote></div>
+      </div>
+      <a class="text-link" id="go-to-ticket" href="#cancel-ticket">回到入场券动手试 ↑</a>
+    </section>
+    <p class="booking-related"><a href="../../terms/entry/index.html?id=confirm-dialog">读二次确认词条</a> · <a href="../../terms/entry/index.html?id=undo">读撤销词条</a></p>
+  </main>
+  <dialog id="confirm-booking" aria-labelledby="confirm-title" aria-describedby="confirm-copy">
+    <h2 id="confirm-title">取消这场读书会？</h2>
+    <p id="confirm-copy">周六 10:30 的《林间手记》为你留了 1 个位置。确认取消后，这个名额将释放。</p>
+    <form method="dialog"><button class="button" value="keep" autofocus>保留预约</button><button class="button secondary" value="cancel">确认取消</button></form>
+  </dialog>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

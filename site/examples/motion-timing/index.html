@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>同样一段路，怎么动起来 · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/motion-timing.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/motion-timing.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container mt-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a><span aria-hidden="true">/</span><span>书单动效</span></nav>
+    <header class="mt-heading">
+      <p>“我想让它滑过去，快到的时候慢一点。”</p>
+      <h1>同样一段路，怎么动起来</h1>
+      <p>山页书店要在读者点“归架”后把书移入书架。两行放的是同一本书，你可以同时回放两种做法，也可以停在半途看差别。</p>
+    </header>
+    <nav class="mt-topics" aria-label="选择要比较的动效">
+      <a href="#transition" id="transition" aria-current="true">过渡</a>
+      <a href="#duration" id="duration">时长</a>
+      <a href="#easing" id="easing">缓动</a>
+      <a href="#reduced-motion" id="reduced-motion">减弱动效</a>
+    </nav>
+    <section class="mt-lab" aria-labelledby="topic-title">
+      <header class="mt-lab-head">
+        <h2 id="topic-title">能看见它移过去吗？</h2>
+        <p id="topic-definition">从开始的样子逐渐变到结束的样子，叫过渡（Transition）。留意上下两行的书分别怎样到达右端。</p>
+      </header>
+      <div class="mt-sheet">
+        <div class="mt-lane">
+          <div class="mt-label"><strong id="label-a">直接归架</strong><span id="position-a">起点</span></div>
+          <div class="mt-track" aria-hidden="true"><div class="mt-runway"><div class="mt-book"><b>山野志</b></div></div></div>
+        </div>
+        <div class="mt-lane">
+          <div class="mt-label"><strong id="label-b">滑动归架</strong><span id="position-b">起点</span></div>
+          <div class="mt-track" aria-hidden="true"><div class="mt-runway"><div class="mt-book"><b>山野志</b></div></div></div>
+        </div>
+        <div class="mt-ends" aria-hidden="true"><span>待归架</span><span>已归架</span></div>
+      </div>
+      <div class="mt-controls">
+        <div class="mt-buttons">
+          <button type="button" class="button" id="play-motion">重播归架</button>
+          <button type="button" class="button secondary" id="half-time">停在 400 毫秒</button>
+        </div>
+        <div class="mt-time">
+          <div><label for="motion-time">逐帧看位置</label><output for="motion-time" id="time-readout" aria-live="off">0 / 800 毫秒</output></div>
+          <input id="motion-time" type="range" min="0" max="800" step="10" value="0" aria-valuetext="0 毫秒，起点">
+        </div>
+      </div>
+      <p class="mt-status" id="motion-status" role="status">从起点开始。点“重播归架”，两行会同时出发。</p>
+      <noscript><p>启用 JavaScript 可回放并拖动时间尺。直接归架会立刻到达右端；滑动归架能看到途中经过的位置。</p></noscript>
+    </section>
+    <div class="mt-notes">
+      <section>
+        <h2>停下来，比一比</h2>
+        <p id="observation">停在 400 毫秒，看哪本书已经到达终点，哪本还在途中。</p>
+        <details id="answer"><summary>对照观察结果</summary><p id="answer-text">直接归架的书已经在右端。用 800 毫秒匀速滑动的书刚走了一半。</p></details>
+      </section>
+      <section>
+        <h2>试着说给 AI</h2>
+        <blockquote id="ai-prompt">点“归架”后，把书从待归架的位置平滑移到右端书架，在途中能看见同一张书封。</blockquote>
+      </section>
+    </div>
+    <p class="mt-related"><a id="term-link" href="../../terms/entry/index.html?id=transition">读“过渡”的词条 →</a> · <a href="../../assets/previews/easing.gif">单独看缓动对照动图（GIF）</a></p>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+.shelf-page { padding-block: 24px; }
+.shelf-page h1 { font: 700 clamp(2.1rem, 4.8vw, 4rem)/1.16 var(--serif); letter-spacing: -.045em; text-wrap: balance; margin: .65em 0 .3em; }
+.shelf-intro, .shelf-lab header p { max-width: 43em; margin: 0; }
+.shelf-topics { display: flex; gap: 6px; margin: 21px 0 12px; }
+.shelf-topics a, .shelf-presets button { display: inline-flex; align-items: center; justify-content: center; padding: 5px 13px; min-height: 42px; background: var(--paper); color: var(--teal); border: 1px solid var(--line); border-radius: 4px; text-decoration: none; }
+.shelf-topics a[aria-current], .shelf-presets button[aria-pressed="true"] { color: #fff; background: var(--teal); border-color: var(--teal); }
+.shelf-lab { border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+.shelf-lab > header, .shelf-controls, .shelf-lab figcaption { padding: 14px clamp(14px, 3vw, 34px); }
+.shelf-lab h2, .shelf-notes h2 { font: 700 clamp(1.3rem, 2.5vw, 1.95rem)/1.35 var(--serif); margin: 0 0 5px; }
+.shelf-controls { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); }
+.shelf-slider { flex: 1 1 220px; max-width: 490px; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.shelf-slider label, .shelf-presets legend { font-size: .9rem; font-weight: 650; }
+.shelf-slider output { color: var(--teal); font-variant-numeric: tabular-nums; }
+.shelf-slider input { grid-column: 1/-1; width: 100%; margin: 0; height: 32px; accent-color: var(--teal); }
+.shelf-presets { margin: 0; border: none; padding: 0; }
+.shelf-presets legend { padding: 0; margin-bottom: 2px; }
+.shelf-presets button { min-width: 43px; font-size: .86rem; padding-inline: 9px; }
+.shelf-lab figure { margin: 0; padding-top: 18px; background: #eaece2; border-top: 1px solid var(--line); }
+.shelf-frame { position: relative; margin-inline: 14px; }
+.shelf-screen { container: bookshop / inline-size; width: min(100%, 540px); margin-inline: auto; color: #293d32; background: #fcfaec; outline: 1px solid #a4b0a1; }
+.shelf-frame.measured .shelf-screen { position: absolute; top: 0; left: 50%; transform: translateX(-50%) scale(var(--shelf-scale)); transform-origin: top center; }
+.shelf-store { padding: 8px 16px; background: #35533e; color: #fff7da; display: flex; justify-content: space-between; align-items: center; }
+.shelf-store strong { font: 700 22px var(--serif); }
+.shelf-store span { font-size: 16px; }
+.shelf-plot { --columns: 1; margin: 14px 16px; }
+.shelf-screen { display: flow-root; }
+.shelf-plot.marked { --column-width: calc((100% + 12px) / var(--columns)); background: repeating-linear-gradient(to right, #d8e7cf 0 calc(var(--column-width) - 12px), transparent calc(var(--column-width) - 12px) var(--column-width)); }
+.shelf-list { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.shelf-list li { display: flex; align-items: center; gap: 8px; padding: 8px; min-width: 0; border: 1px solid #b6bda4; background: #fff9e9da; }
+.shelf-cover { display: grid; flex: none; place-items: center; width: 40px; height: 52px; color: #fff8dc; border-left: 3px double #abc0ab; font: 650 21px var(--serif); }
+.shelf-forest { background: repeating-linear-gradient(150deg, transparent 0 12px, #517855 12px 13px) #354e42; }
+.shelf-river { background: repeating-linear-gradient(-30deg, transparent 0 12px, #83afab 12px 13px) #4c7779; }
+.shelf-night { background: radial-gradient(circle at 75% 16%,#d8b578 0 3px,transparent 4px) #654a58; }
+.shelf-list li strong { font: 700 19px/1.3 var(--serif); }
+@container bookshop (min-width: 360px) { .shelf-plot { --columns: 2; } }
+@container bookshop (min-width: 540px) { .shelf-plot { --columns: 3; } }
+.shelf-lab figcaption { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; color: var(--ink); font-size: .9rem; }
+.shelf-lab figcaption label { cursor: pointer; padding-block: 5px; }
+.shelf-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 34px; margin-top: 28px; }
+.shelf-notes p, .shelf-notes blockquote { margin: 6px 0 12px; }
+.shelf-notes blockquote { padding-left: 12px; border-left: 2px solid var(--warm); }
+.shelf-notes summary { color: var(--teal); cursor: pointer; }
+@media (max-width: 640px) { .shelf-notes { grid-template-columns: 1fr; } }

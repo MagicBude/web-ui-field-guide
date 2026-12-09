@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>卡片里面和外面的空白 · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/card-spacing.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/card-spacing.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main class="container spacing-page" id="main">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a><span aria-hidden="true">/</span><span>卡片间距</span></nav>
+    <header class="spacing-intro">
+      <p>“这两张卡片看着有点挤。”</p>
+      <h1>卡片里面和外面的空白</h1>
+      <p>是书名贴着卡片边缘，还是两场活动挨得太近？在山页书店的场次表上，各改一次。</p>
+    </header>
+
+    <section id="box-model" aria-labelledby="box-heading">
+      <h2 id="box-heading">边框里面，还是边框外面？</h2>
+      <p class="spacing-lead">一张卡片由内容区、内边距和边框组成，外面还能留出外边距。这种分层叫<strong>盒模型（Box Model）</strong>。先只调一个滑杆，看图中哪一层变宽。</p>
+      <div class="spacing-board">
+        <figure class="spacing-figure">
+          <figcaption><span>山页书店</span>本周读书会</figcaption>
+          <div class="spacing-stack" id="spacing-stack" data-marked="true">
+            <div class="spacing-card" id="first-card">
+              <div class="spacing-content">
+                <span class="spacing-cover cover-forest" aria-hidden="true"></span>
+                <span><strong>林间手记</strong><small>周六 · 10:30</small></span>
+              </div>
+            </div>
+            <div class="spacing-card">
+              <div class="spacing-content">
+                <span class="spacing-cover cover-river" aria-hidden="true"></span>
+                <span><strong>河流来信</strong><small>周日 · 14:00</small></span>
+              </div>
+            </div>
+          </div>
+          <ul class="spacing-key" aria-label="图层图例">
+            <li><i class="key-content" aria-hidden="true"></i>内容区</li>
+            <li><i class="key-inset" aria-hidden="true"></i>内边距</li>
+            <li><i class="key-line" aria-hidden="true"></i>边框</li>
+            <li><i class="key-outside" aria-hidden="true"></i>外边距</li>
+          </ul>
+        </figure>
+        <form class="spacing-controls" id="spacing-controls">
+          <div class="spacing-slider">
+            <label for="spacing-inset">卡片内边距 <small lang="en">Padding</small></label>
+            <output for="spacing-inset" id="inset-reading">12 px</output>
+            <input type="range" id="spacing-inset" min="0" max="32" step="4" value="12" aria-describedby="inset-hint">
+            <p id="inset-hint">从虚线标出的内容区到自己边框的距离。调大后，每张卡片都会变高。</p>
+          </div>
+          <div class="spacing-slider">
+            <label for="spacing-outside">第一张卡下外边距 <small lang="en">Margin</small></label>
+            <output for="spacing-outside" id="outside-reading">8 px</output>
+            <input type="range" id="spacing-outside" min="0" max="40" step="4" value="8" aria-describedby="outside-hint">
+            <p id="outside-hint">从第一张卡的下边框到第二张卡的上边框。调到零，两条边框就会相接。</p>
+          </div>
+          <div class="spacing-actions">
+            <label><input type="checkbox" id="spacing-marked" checked> 显示图层颜色</label>
+            <button type="reset" class="button secondary">恢复初始值</button>
+          </div>
+          <noscript><p>启用 JavaScript 可调节两段距离。图中内边距为 12 像素，外边距为 8 像素。</p></noscript>
+        </form>
+      </div>
+      <details class="spacing-check"><summary>试一题：把两场活动拉开，又让每张卡保持原来的高度。</summary>
+        <p>用上面的滑杆，把两张卡之间的距离调到 24 像素，卡片本身与初始时一样高。</p>
+        <button type="button" class="button secondary" id="check-spacing">检查我的排法</button>
+        <p id="spacing-verdict" role="status"></p>
+        <details><summary>对照一种给 AI 的说法</summary><p>请把两张卡之间的距离调到 24 像素，保留书名到边框原来的 12 像素，这样每张卡本身的高度不变。</p></details>
+      </details>
+    </section>
+
+    <section id="whitespace" aria-labelledby="space-heading">
+      <h2 id="space-heading">同样多的空白，怎么让书名和时间看起来是一组？</h2>
+      <p class="spacing-lead">把书封、边框都拿掉，只留下两场活动的四行字。文字之间空出来的地方叫<strong>留白（Whitespace）</strong>。这次可分配的空白一共 36 像素，试着让人一眼认出周日是哪场。</p>
+      <div class="spacing-board group-board">
+        <figure class="spacing-program">
+          <figcaption>周末场次</figcaption>
+          <div class="spacing-lines" id="spacing-lines">
+            <div><strong>林间手记</strong><span>周六 · 10:30</span></div>
+            <div><strong>河流来信</strong><span>周日 · 14:00</span></div>
+          </div>
+        </figure>
+        <div class="spacing-group-controls">
+          <fieldset><legend>三段空白怎么分？</legend>
+            <label><input type="radio" name="space-group" value="even" checked> 每一行之间一样远</label>
+            <label><input type="radio" name="space-group" value="paired"> 书名与时间靠近，两场分开</label>
+          </fieldset>
+          <p id="spacing-group-result" role="status">三段空白都是 12 像素，周六的时间和下一场的书名也隔得一样远。</p>
+          <details><summary>看看可以怎么告诉 AI</summary><p>每场读书会的书名下方紧跟时间，两场之间留出更宽的空白。保留原来的字号和列表总高度。</p></details>
+        </div>
+      </div>
+    </section>
+    <nav class="spacing-next" aria-label="相关内容"><a href="../../terms/entry/index.html?id=box-model">读盒模型词条</a><a href="../../terms/entry/index.html?id=whitespace">读留白词条</a><a href="../index.html">返回示例目录 →</a></nav>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

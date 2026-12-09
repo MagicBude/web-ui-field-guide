@@ -22,7 +22,7 @@ def load(filename):
     return json.loads((DATA / filename).read_text(encoding="utf-8-sig"))
 
 
-def dictionary():
+def dictionary(visual_terms):
     vocabulary = load("vocabulary.json")
     writing = load("terms-web.json")
     supplement = load("terms-supplement.json")
@@ -30,6 +30,8 @@ def dictionary():
         raise ValueError("Overlapping editorial entries")
     writing.update(supplement)
     term_ids = {item["id"] for item in vocabulary}
+    if visual_terms.keys() - term_ids:
+        raise ValueError(f"Unknown terms in visual examples: {visual_terms.keys() - term_ids}")
     if writing.keys() != term_ids:
         raise ValueError(f"Unmatched vocabulary or manuscript IDs: {writing.keys() ^ term_ids}")
     for item in vocabulary:
@@ -43,6 +45,8 @@ def dictionary():
         record = dict(item, type="term", summary=summary, prompt=prompt, url=url)
         if term_id in LABS:
             record.update(demo=LABS[term_id], media=url + "#demo")
+        if term_id in visual_terms:
+            record.update(visual_terms[term_id])
         if term_id == "drawer":
             record.update(figure=True, media=url + "#diagram", demoUrl=url + "#try",
                           demo="选一款型号打开侧面板，关闭后接着看下一款。")
@@ -50,7 +54,17 @@ def dictionary():
 
 
 def main():
-    terms = {item["id"]: item for item in dictionary()}
+    examples = []
+    visual_terms = {}
+    for example in load("visual-examples.json"):
+        url = f"examples/{example['id']}/index.html"
+        for term_id, observation in example.pop("terms").items():
+            if term_id in visual_terms:
+                raise ValueError(f"Multiple primary visual examples for {term_id}")
+            visual_terms[term_id] = dict(demo=observation, demoTitle=example["title"],
+                                         demoUrl=f"{url}#{term_id}")
+        examples.append(dict(example, type="example", url=url))
+    terms = {item["id"]: item for item in dictionary(visual_terms)}
     regions = []
     for area in load("areas.json"):
         region = dict(area, type="term", group="structure",
@@ -60,7 +74,7 @@ def main():
             region["aliases"] = list(dict.fromkeys(region["aliases"] + existing["aliases"]))
             region["phrases"] = list(dict.fromkeys(region["phrases"] + existing["phrases"]))
         regions.append(region)
-    records = load("lessons.json") + regions + list(terms.values())
+    records = load("lessons.json") + examples + regions + list(terms.values())
     keys = [(item["type"], item["id"]) for item in records]
     if len(keys) != len(set(keys)):
         raise ValueError("Duplicate catalog identity")

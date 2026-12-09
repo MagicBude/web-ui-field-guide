@@ -19,7 +19,18 @@
 
 想动手比较做法，可以去[学做网页](site/learn/index.html)或[看示例](site/examples/index.html)。只知道“点一下从右边滑出来”时，可以去[站内搜索](site/search/index.html)用日常说法查找。静态页面、样式、交互和词典数据都随 `site/` 提供。
 
+比如，拖动[卡片间距的两根滑杆](site/examples/card-spacing/index.html)能看见文字、边框和下一张卡各自怎样变化。打开[响应式书架](site/examples/responsive-shelf/index.html)，把宽度从 540 调到 539 像素，就能看见第三本书换到下一行。
+
 术语选题与设计参考见[关于与致谢](site/about/index.html)。早期资料和阅读版归档在[项目文档](docs/README.md)中。
+
+## 用 GitHub Pages 托管
+
+1. **把本地版本推到 GitHub。** 如果使用 GitHub Desktop，打开本仓库，确认 **Current branch** 显示 `main`，在 **Changes** 中确认网站、工具和[发布工作流](.github/workflows/pages.yml)都已选中。填写提交说明，点 **Commit to main**，再点 **Push origin**。
+2. **选择发布方式。** 打开仓库的 **Settings → Pages**，在 **Build and deployment → Source** 选择 **GitHub Actions**。分支发布只提供仓库根目录和 `/docs` 两种目录，选择 `main /docs` 时展示的是调研阅读版。[GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+3. **运行第一次发布。** 打开仓库的 **Actions**，在左侧选择 **发布网页表达课**。点 **Run workflow**，选择 `main` 并运行。打开这次运行记录，等 `build` 和 `deploy` 都显示绿色对勾。
+4. **检查访客看到的首页。** 从 **Settings → Pages → Visit site** 进入，点“看示例”，打开“同一排书，手机上怎么摆？”。切换发布方式后网址保持不变。[网页表达课的 Pages 地址](https://magicbude.github.io/web-ui-field-guide/)
+
+以后将网站更新推到 `main`，工作流会自动生成搜索索引、检查站内链接，并把 `site/` 的内容发布到同一个网址。
 
 ## 项目进度
 

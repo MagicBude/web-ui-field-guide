@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>同一排书，手机上怎么摆？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/responsive-shelf.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/responsive-shelf.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main class="container shelf-page" id="main">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html">看示例</a> / 响应式排版</nav>
+    <h1>同一排书，手机上怎么摆？</h1>
+    <p class="shelf-intro">山页书店有三本新书。试着把书架缩窄，看看哪本书先换到下一行，以及换行后该从哪里继续读。</p>
+    <nav class="shelf-topics" aria-label="选择观察主题">
+      <a href="#responsive-breakpoint" id="responsive-breakpoint">断点</a>
+      <a href="#grid-layout" id="grid-layout">栅格</a>
+    </nav>
+    <section class="shelf-lab" aria-labelledby="shelf-question">
+      <header><h2 id="shelf-question">只差一个像素，排法会变吗？</h2>
+        <p id="shelf-hint">排版规则随可用宽度发生切换的位置，叫断点（Breakpoint）。先比较 540 和 539 像素，留意第三本书。</p>
+      </header>
+      <div class="shelf-controls" hidden>
+        <div class="shelf-slider"><label for="shelf-width">书架的可用宽度</label><output id="width-reading" for="shelf-width">540 像素</output>
+          <input type="range" id="shelf-width" min="260" max="660" value="540" step="1">
+        </div>
+        <fieldset class="shelf-presets"><legend>对照边界值（像素）</legend>
+          <button type="button" data-width="359">359</button><button type="button" data-width="360">360</button>
+          <button type="button" data-width="539">539</button><button type="button" data-width="540">540</button>
+        </fieldset>
+      </div>
+      <figure>
+        <div class="shelf-frame">
+          <div class="shelf-screen">
+            <header class="shelf-store"><strong>山页书店</strong><span>本周新书</span></header>
+            <div class="shelf-plot">
+              <ol class="shelf-list">
+                <li><span aria-hidden="true" class="shelf-cover shelf-forest">林</span><strong>林间手记</strong></li>
+                <li><span aria-hidden="true" class="shelf-cover shelf-river">河</span><strong>河流来信</strong></li>
+                <li><span aria-hidden="true" class="shelf-cover shelf-night">夜</span><strong>夜读地图</strong></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong id="shelf-result" role="status"></strong>
+          <label hidden id="guide-control"><input type="checkbox" id="shelf-marks"> 显示列底色</label></figcaption>
+      </figure>
+      <noscript><p>启用 JavaScript 可调节书架宽度。你也可以缩放浏览器窗口，观察书目如何换行。</p></noscript>
+    </section>
+    <div class="shelf-notes">
+      <section><h2>看第三本书</h2><p>本例把书架宽度分成三段。小于 360 像素排一列，从 360 像素起排两列，从 540 像素起排三列。它们是这组书卡采用的两个断点。</p>
+        <details><summary>只有两列时，第三本放在哪儿？</summary><p>《夜读地图》从第二行的第一列开始，第二列留空。书从左到右、从上到下依次排列，顺序始终相同。</p></details>
+      </section>
+      <section><h2>试着说给 AI</h2>
+        <blockquote id="shelf-prompt">请按书架能用的宽度排新书。宽度达到 540 像素时每行三本，缩到 539 像素时第三本换到下一行，保留原来的书目顺序。</blockquote>
+        <a id="shelf-term" href="../../terms/entry/index.html?id=responsive-breakpoint">读断点词条 →</a>
+      </section>
+    </div>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>
