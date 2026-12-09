@@ -89,3 +89,41 @@ html:has(.ticket-dialog[open]) { overflow: hidden; }
   .poster-spine { font-size: .85rem; padding-inline: 3px; }
   .guide-head { padding-top: 22px; }
 }
+
+.session-layout { margin-block-start: clamp(24px, 4vw, 44px); }
+.session-layout-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+  width: min(calc(100% - 32px), 42rem);
+  margin: 16px auto;
+  padding: 0;
+  list-style: none;
+}
+.session-layout:has([name="session-layout-width"][value="narrow"]:checked) .session-layout-list {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(calc(100% - 32px), 20rem);
+}
+.session-layout-list > li {
+  min-inline-size: 0;
+  padding: clamp(10px, 2.4vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.session-layout-list h3 {
+  margin: 0;
+  font: 700 clamp(1.1rem, 2.2vw, 1.55rem)/1.35 var(--serif);
+}
+.session-layout-list p { margin: .4em 0; }
+.session-layout-list summary {
+  align-content: center;
+  min-block-size: 44px;
+  color: var(--teal);
+  cursor: pointer;
+}
+.session-layout-note { padding: 0 clamp(16px, 3vw, 33px) 16px; }
+.session-layout-note > p { max-width: 43em; }
+.session-layout-note .guide-assignment { border: 0; padding: 0; }

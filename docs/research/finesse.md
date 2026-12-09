@@ -37,6 +37,8 @@
 
 **可以怎样教。** 录制一个原创筛选抽屉的演示，把它停在手指点下按钮、面板移入一半、最终停稳三个时刻。标出谁在动、谁留在原位，让静音观看的人也能理解。关闭面板之后焦点回到哪个按钮，则适合由读者在可操作示例中亲手检查。具体视频制作工具待样章确定后再选。
 
+2026 年 12 月 9 日补读了竖屏留边、分句字幕与片尾定格的参考说明。正式教材沿用“山岚纸样”，绘制了教学用的播放界面，便于读者比较控件出现前后，字幕和片尾提示是否还能读全。练习中的边界是可观察的示意。发布前应拿成片在目标平台的当前版本中，无声检查开场、字幕和片尾。[竖屏字幕练习](../../site/learn/vertical-video/index.html) · [竖屏版面参考](https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/skills/frame-smith/references/motion-floor.md)
+
 ## 来源和素材
 
 四个快照的仓库根目录都附有 MIT 许可证，署名为“西瓜同学”。其中 UI 仓库给 Apple 示例另列了素材说明，指出图像和商标的权利归属。课程可链接上游示例供对照，公开练习优先采用自行撰写的介绍和制作的图像。[UI 许可](https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/LICENSE) · [工作台许可](https://github.com/mouse-lin/finesse-brief/blob/d1f45618b605587b882a20d72eb0d8ec666990bd/LICENSE) · [视频许可](https://github.com/mouse-lin/frame-smith/blob/44b7e716971b46ab801f302d3ba34c5b61442e9f/LICENSE) · [术语许可](https://github.com/mouse-lin/finesse-term/blob/e5abc56382ab0c393aa11f9d877c6db91d9956c0/LICENSE) · [Apple 示例素材说明](https://github.com/mouse-lin/finesse-skill/blob/c7a91448baf6e98fecf542915cdb7e3155bddc45/skills/finesse-ui/examples/apple/ASSETS.md)

@@ -62,6 +62,36 @@
         </details>
       </section>
     </div>
+    <section class="guide-demo session-layout" id="layout-width" aria-labelledby="layout-width-title">
+      <header>
+        <h2 id="layout-width-title">同一组场次，换到窄屏怎么排？</h2>
+        <p>这里用开关模拟两种窗口宽度。先展开《林间手记》的“阅读安排”，再切到窄屏。读出两场的开始时间，并检查展开的说明还在不在。</p>
+        <fieldset class="study-options">
+          <legend>切换列表排法</legend>
+          <label><input type="radio" name="session-layout-width" value="wide" checked> 宽屏 · 两列并排</label>
+          <label><input type="radio" name="session-layout-width" value="narrow"> 窄屏 · 一列向下</label>
+        </fieldset>
+      </header>
+      <ul class="session-layout-list" aria-label="本周读书会场次">
+        <li>
+          <h3>林间手记</h3>
+          <p>周六 10:30</p>
+          <details><summary>阅读安排</summary><p>带来一页自然笔记，围桌读三段描写树木的文字。</p></details>
+        </li>
+        <li>
+          <h3>河流来信</h3>
+          <p>周日 14:00</p>
+          <details><summary>阅读安排</summary><p>共读一封旅行书信，再用几句话写下你记得的一条河。</p></details>
+        </li>
+      </ul>
+      <div class="session-layout-note">
+        <p>列表会随可用宽度换列，这叫<strong>响应式布局（Responsive Layout）</strong>。在窄屏上，第二张卡片移到下面，两个时间和“阅读安排”入口都保留。刚刚打开的说明也还在。</p>
+        <details class="guide-assignment">
+          <summary>把“手机上也好看”写成一条能验收的需求</summary>
+          <blockquote>活动列表在宽屏时一行放两张场次卡片，窄屏时一行放一张。卡片保持周六在前、周日在后，始终显示书名、时间和“阅读安排”。先展开周六的安排再缩窄窗口，说明仍应保持展开。</blockquote>
+        </details>
+      </div>
+    </section>
     <p class="guide-next"><a href="../../examples/card-spacing/index.html#whitespace">加练 · 用留白把相关信息排成组</a> · <a href="../interface-cases/index.html">比较品牌页、商品页和工作台</a></p>
     <section class="course-output" id="project-output" aria-labelledby="content-order-title">
       <h2 id="content-order-title">本课交付 · 信息顺序</h2>

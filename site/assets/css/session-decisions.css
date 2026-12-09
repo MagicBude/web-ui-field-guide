@@ -1,0 +1,57 @@
+.session-decision-surface {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1px;
+  margin-block: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.session-decision-surface > * {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+  background: var(--paper);
+}
+
+.session-decision-surface h3 { margin: 0 0 .65rem; }
+.session-decision-surface p { margin: 0 0 .5rem; }
+.session-decision-surface ul { margin: 0; padding-inline-start: 1.35rem; }
+.session-decision-surface ul li + li { margin-block-start: .25rem; }
+.session-decision-surface noscript { grid-column: 1 / -1; }
+
+#session-week-choice {
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 .5rem;
+  border: 0;
+}
+
+#session-week-choice legend { color: var(--muted); font-size: .9rem; }
+#session-week-choice label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  margin-inline-end: .75rem;
+  cursor: pointer;
+}
+
+.session-decisions-answer summary { color: var(--teal); font-weight: 650; cursor: pointer; }
+.session-decisions-answer p { max-width: 44em; }
+
+.session-release-dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.session-release-dialog h3 { margin-block: 0 .6rem; }
+.session-release-dialog form { display: flex; flex-wrap: wrap; gap: .6rem; }
+.session-release-dialog::backdrop { background: #17322f85; }
+html:has(.session-release-dialog[open]) { overflow: hidden; }

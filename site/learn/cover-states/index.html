@@ -9,7 +9,10 @@
   <link rel="stylesheet" href="../../assets/css/site.css">
   <link rel="stylesheet" href="../../assets/css/resources.css">
   <link rel="stylesheet" href="../../assets/css/course.css">
+  <link rel="stylesheet" href="../../assets/css/booking-form.css">
+  <link rel="stylesheet" href="../../assets/css/feedback-compare.css">
   <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/feedback-compare.js"></script>
 </head>
 <body>
   <header data-site-header data-root="../../" data-active="learn"></header>
@@ -28,17 +31,59 @@
         <h2 id="state-practice">试一遍填表到提交</h2>
 
         <section id="try-form" aria-labelledby="try-form-title">
-          <h3 id="try-form-title">先填错一次，再改对</h3>
-          <p>检查输入是否符合要求，叫<strong>表单校验（Form Validation）</strong>。写在出错输入项旁边的说明叫<strong>内联提示（Inline Message）</strong>。</p>
+          <h3 id="try-form-title">报名没成功，我该改哪里？</h3>
+          <p>一下就消失的短消息叫<strong>轻提示（Toast）</strong>。写在相关输入框旁边的文字叫<strong>内联提示（Inline Message）</strong>。试着用两种提醒来处理同一个错误。</p>
           <ol class="res-checks">
-            <li>打开<a href="../../examples/booking-form/index.html#form-validation">报名表实验</a>。保留预填的 0 人，直接点“提交报名”，看看表单开头怎么说。</li>
-            <li>保持同样的昵称和人数，选“同时标出填错的一项”，再提交。到人数框附近找“至少报名 1 人”。</li>
-            <li>把人数改成 2，确认昵称还保留着，再提交一次。看到“模拟报名成功”后返回本课。</li>
+            <li>保留预填的 0 人，点“提交报名”。等短提示消失，找找页面上哪里说明该怎么改。</li>
+            <li>切换到“在填错处说明”，保留同一份输入并再次提交。看错误说明和焦点分别去了哪里。</li>
+            <li>把人数改成 2 再提交。核对回执里的昵称、场次和人数。</li>
           </ol>
+
+          <div class="feedback-compare" id="feedback-compare">
+            <fieldset class="signup-modes" id="feedback-modes" hidden>
+              <legend>报名没提交时，页面怎么办？</legend>
+              <label><input type="radio" name="feedback-mode" id="feedback-mode-toast" value="toast" checked> 闪一下就消失</label>
+              <label><input type="radio" name="feedback-mode" id="feedback-mode-inline" value="inline"> 在填错处说明</label>
+            </fieldset>
+            <div class="signup-ticket">
+              <header>
+                <p>山页书店 · 周六 10:30</p>
+                <h4 id="feedback-title">《林间手记》读书会</h4>
+              </header>
+              <form id="feedback-form" aria-labelledby="feedback-title" novalidate>
+                <fieldset id="feedback-fields" disabled>
+                  <legend>报名信息</legend>
+                  <div class="signup-field">
+                    <label for="feedback-name">昵称（必填）</label>
+                    <input id="feedback-name" type="text" value="小山" required autocomplete="off">
+                    <p id="feedback-name-error" class="signup-error" hidden></p>
+                  </div>
+                  <div class="signup-field">
+                    <label for="feedback-count">人数（必填）</label>
+                    <input id="feedback-count" type="number" min="1" max="4" step="1" value="0" required inputmode="numeric" aria-describedby="feedback-count-help">
+                    <p id="feedback-count-help" class="signup-help">每张报名单可填 1 至 4 人。</p>
+                    <p id="feedback-count-error" class="signup-error" hidden></p>
+                  </div>
+                  <div role="status"><p id="feedback-toast" class="signup-result" data-tone="error" hidden></p></div>
+                  <p id="feedback-success" class="signup-result" role="status"></p>
+                  <button class="button" id="feedback-submit" type="submit">提交报名</button>
+                </fieldset>
+                <p class="signup-help">报名仅在本页模拟。</p>
+              </form>
+            </div>
+            <p id="feedback-static" class="signup-help">启用 JavaScript 后可以操作。这里的两种做法分别是短暂显示“报名未提交”，以及在人数字段旁保留“至少报名 1 人”，直至人数改对。</p>
+          </div>
+
+          <details class="feedback-notes">
+            <summary>把反馈规则写给 AI</summary>
+            <blockquote>在《林间手记》报名表保留昵称和人数的文字标签。填 0 人提交时，在人数框下写“至少报名 1 人”，把键盘焦点放到人数框，保留昵称。人数改成 2 后清除错误。再次提交成功时，留下一份含昵称、周六 10:30 和 2 人的报名回执。</blockquote>
+          </details>
+          <p>想再比较错误写在表单开头和写在输入框附近的区别，可以打开<a href="../../examples/booking-form/index.html#form-validation">报名表实验</a>，练习检查输入规则，也叫<strong>表单校验（Form Validation）</strong>。</p>
         </section>
 
         <section id="try-loading" aria-labelledby="try-loading-title">
           <h3 id="try-loading-title">等报名结果，再试一次失败</h3>
+          <p>上一课的“报名参加”是<strong>链接（Link）</strong>，负责带人去表单。表单里的“提交报名”是<strong>按钮（Button）</strong>，负责发送填写的内容，所以点完后还要告诉人正在等什么。</p>
           <p>提交后到结果出现之前是<strong>加载态（Loading State）</strong>。用同一张报名页试一次失败和重试，留意昵称和人数各留在哪里。</p>
           <ol class="res-checks">
             <li>打开<a href="../../examples/booking-page/index.html#register" target="_blank" rel="noopener">完整报名页的表单（新标签）</a>，填“小山”和 2 人。展开“试试提交失败”并勾选，再点“提交报名”。</li>
@@ -46,6 +91,8 @@
             <li>直接再点一次“提交报名”。成功后，核对人数和周六 10:30 的场次。</li>
           </ol>
           <p>想慢一点观察等待画面，也可以打开<a href="../../examples/list-states/index.html#loading-state">书单等待实验</a>，手动切换到断线再重试。</p>
+          <p>同一份书单也能试出两个看起来都没内容的结果。<a href="../../examples/list-states/index.html#empty-state">筛选后确实没有结果</a>时，可以提示清除条件。<a href="../../examples/list-states/index.html#error-state">网络出错、还没拿到结果</a>时，应该说清失败并提供重试。</p>
+          <p>如果等的是一整列书，可以用<a href="../../examples/list-states/index.html#skeleton">骨架屏（Skeleton）</a>先保留列表的位置。解释图标的一两句文字可以放进<a href="../../terms/entry/index.html?id=tooltip">工具提示（Tooltip）</a>，填表必需的信息则应写在输入框旁，让触屏用户也能读到。</p>
         </section>
 
         <section id="try-mobile" aria-labelledby="try-mobile-title">

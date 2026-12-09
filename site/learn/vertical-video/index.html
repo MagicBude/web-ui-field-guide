@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="用同一条纸样短视频比较两种字幕摆法，检查竖屏播放器挡住了什么，再写出可验收的分镜。">
+  <title>竖屏视频的字幕怎样摆才看得清？ · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/vertical-video.css">
+  <script defer src="../../assets/js/shell.js"></script>
+  <script defer src="../../assets/js/vertical-video.js"></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="learn"></header>
+  <main id="main" class="container vertical-lesson">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../index.html#extra-topics">课程路线</a><span aria-hidden="true">/</span><a href="../video-storyboard/index.html">视频分镜</a><span aria-hidden="true">/</span><span>竖屏字幕</span></nav>
+    <header class="vertical-intro">
+      <h1>竖屏视频的字幕怎样摆才看得清？</h1>
+      <p>“在剪辑器里看得见字幕，发出去就被播放器挡住了。”在同一张纸样画面上盖一层模拟播放器，试着把字幕和结尾提示移进常留给重要内容的位置。它叫画面安全区（Video Safe Area）。</p>
+    </header>
+
+    <section id="vertical-lab" class="vertical-lab" aria-labelledby="vertical-lab-title">
+      <h2 id="vertical-lab-title">同一张画面，文字往里挪一点</h2>
+      <p>开始时文字贴着画面边缘。先关掉“显示模拟播放器”，认出原本写了什么。再打开遮挡，选“移进安全区”，看字幕有没有从底栏上方露出来。</p>
+      <div class="vertical-layout">
+        <fieldset id="vertical-placement" class="vertical-choices" hidden>
+          <legend>文字摆在哪儿？</legend>
+          <label><input type="radio" name="vertical-placement" value="edge" checked> 贴着画面边缘</label>
+          <label><input type="radio" name="vertical-placement" value="safe"> 移进安全区</label>
+        </fieldset>
+        <figure class="vertical-figure">
+          <div class="vertical-frame" id="vertical-preview" data-placement="edge" data-beat="open" aria-hidden="true">
+            <div class="vertical-scene">
+              <div class="vertical-frame-brand">山岚纸样</div>
+              <div class="vertical-art">
+                <span class="vertical-swatch vertical-swatch-back"></span>
+                <span class="vertical-swatch vertical-swatch-front"><span>02</span></span>
+              </div>
+              <strong class="vertical-frame-title" id="vertical-frame-title">同一张纸，两种光泽</strong>
+              <span class="vertical-caption" id="vertical-caption">同一张纸，为什么会变色？</span>
+              <span class="vertical-cta" id="vertical-cta" hidden>收藏纸样搭配</span>
+            </div>
+            <div class="vertical-platform" id="vertical-platform-layer">
+              <div class="vertical-platform-top"><span>播放器</span><i></i></div>
+              <div class="vertical-platform-left"></div>
+              <div class="vertical-platform-rail"><i>赞</i><i>评</i><i>转</i></div>
+              <div class="vertical-platform-bottom"><span></span><b>作者与播放进度</b></div>
+            </div>
+            <div class="vertical-guide" id="vertical-guide-layer" hidden><span>画面安全区</span></div>
+          </div>
+          <figcaption>9:16 竖屏画幅 · 山岚纸样</figcaption>
+        </figure>
+        <div class="vertical-controls vertical-choices">
+          <div id="vertical-controls" hidden>
+            <fieldset>
+              <legend>画面上叠着什么？</legend>
+              <label><input type="checkbox" id="vertical-platform" checked> 显示模拟播放器</label>
+              <label><input type="checkbox" id="vertical-guide"> 标出安全区的虚线框</label>
+            </fieldset>
+            <fieldset class="vertical-time-options">
+              <legend>停在哪一幕？</legend>
+              <button type="button" class="button secondary" data-vertical-beat="open" aria-pressed="true">0.8 秒 · 开头</button>
+              <button type="button" class="button secondary" data-vertical-beat="detail" aria-pressed="false">2.5 秒 · 近看</button>
+              <button type="button" class="button secondary" data-vertical-beat="close" aria-pressed="false">5.3 秒 · 结尾</button>
+            </fieldset>
+          </div>
+          <noscript><p>上方是 0.8 秒的开头画面。启用 JavaScript 可以轮流看三个时刻，切换遮挡和排版。</p></noscript>
+          <div class="vertical-observation" id="vertical-live" role="status" aria-atomic="true">
+            <p id="vertical-observation">模拟底栏挡住了开场字幕。</p>
+            <p id="vertical-transcript">这一幕的字幕是“同一张纸，为什么会变色？”</p>
+          </div>
+          <p>切到“5.3 秒 · 结尾”，再把文字移回边缘。试着读完右侧的“收藏纸样搭配”，看看模拟按钮压到了哪几个字。</p>
+        </div>
+      </div>
+      <details class="vertical-note">
+        <summary>示意中的边距从哪里来？</summary>
+        <p>练习采用 frame-smith 给 1080 × 1920 画面的参考尺寸，上方 160、右侧 120、下方 220、左侧 44 像素，再按比例缩进预览。平台按钮、进度和作者区域由本站绘制。实际发布前，用目标平台当前版本和手机的预览再查一次。<a href="../../about/index.html">关于与致谢</a></p>
+      </details>
+    </section>
+
+    <section class="vertical-follow-up" aria-labelledby="vertical-beats-title">
+      <h2 id="vertical-beats-title">字幕跟着说话，一幕做一件事</h2>
+      <p>假设有人配音，每句话从说出口时开始显示，到说完时换下一句。静音看一遍也应看懂画面的变化。</p>
+      <ol class="vertical-beat-notes">
+        <li><strong>0–1.4 秒 · 先给一个看得见的问题</strong><p>两张纸样的反光不同。字幕写“同一张纸，为什么会变色？”</p></li>
+        <li><strong>1.4–4 秒 · 让画面给出答案</strong><p>切到月白纸纹近景。字幕写“转个角度，光泽就变了。”</p></li>
+        <li><strong>4–6 秒 · 留出读完结尾的时间</strong><p>纸样和编号停住。字幕写“这款叫 02 月白。”画面同时留出“收藏纸样搭配”的行动提示。</p></li>
+      </ol>
+      <details class="vertical-note" id="vertical-cover">
+        <summary>选封面时还能留下哪些信息？</summary>
+        <p>停在 5.3 秒，先读到“02 月白 · 样册 01”。如果作品列表只保留画面中间一块，检查纸样和编号是否都留下，必要时单独做一张封面，再到发布预览里检查它是怎样被裁切的。</p>
+      </details>
+    </section>
+
+    <section class="vertical-follow-up" aria-labelledby="vertical-practice-title">
+      <h2 id="vertical-practice-title">换成自己的素材，再写给 AI</h2>
+      <p>挑一个适合用近景说明的东西，如杯子的釉面、衣服的缝线。写下第一幕要看见的证据、中间那句字幕以及最后要读清的提示。用平台预览逐幕核对。</p>
+      <details class="vertical-note">
+        <summary>看一段可以改写的需求</summary>
+        <blockquote>用我的产品做一条六秒的 9:16 竖屏短视频。0–1.4 秒同时给正面和侧面，让人看见釉面反光不同。1.4–4 秒切到细节，字幕随话音显示“转个角度，光泽就变了”。4–6 秒停稳，让人读清型号和“收藏配色”。所有字幕和结尾提示放进播放器叠层内侧。分别停在 0.8、2.5、5.3 秒，再用手机预览和静音回放核对文字是否完整。</blockquote>
+      </details>
+      <p><a href="../video-storyboard/index.html#beats">返回四种视频动作，继续练停帧</a></p>
+    </section>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

@@ -44,7 +44,7 @@
             <dt>页面内容</dt>
             <dd data-example="brief-regions">页眉放店名和活动导航。主视觉先显示《林间手记》、周六 10:30 和“报名参加”按钮。正文先放“查看场次”，再放报名表。页脚放营业时间和活动咨询。</dd>
             <dt>操作和反馈</dt>
-            <dd data-example="brief-behavior">点“查看场次”，在原处展开周六 10:30、山页书店二楼和每单 1 至 4 人，再点一次可以收起。点“报名参加”跳到同一页的报名表。昵称必填，人数限 1 至 4 的整数。填错时，在对应输入框下写改法并保留其他输入。等待时显示“正在报名”并拦住重复提交。失败时保留信息并允许重试，成功时显示场次和人数。</dd>
+            <dd data-example="brief-behavior">点“查看场次”，在原处展开周六 10:30、山页书店二楼和每单 1 至 4 人，再点一次可以收起。点“报名参加”跳到同一页的报名表。昵称必填，人数限 1 至 4 的整数。填错时，在对应输入框下写改法并保留其他输入。等待时显示“正在报名”并拦住重复提交。失败时保留信息并允许重试。成功后直接显示场次和人数，并让结果留在提交区域下方供读者核对。</dd>
             <dt>手机上的安排</dt>
             <dd data-example="brief-mobile">手机上把场次说明、输入框和提交按钮依次排成一列。软键盘打开时，仍能向下滚到“提交报名”按钮。</dd>
             <dt>怎样检查</dt>
@@ -124,6 +124,25 @@
         </noscript>
       </section>
     </div>
+
+    <section class="brief-review brief-motion" id="feedback-motion" aria-labelledby="feedback-motion-title">
+      <h2 id="feedback-motion-title">报名结果需要动起来吗？</h2>
+      <p>先选“直接显示”，点“显示模拟结果”，看看你最快能读到什么。再选“短过渡”，点同一个按钮。两次用的是同一份报名结果。</p>
+      <fieldset id="brief-motion-controls" hidden>
+        <legend>结果出现的方式</legend>
+        <label><input type="radio" name="brief-motion" value="still" checked> 直接显示</label>
+        <label><input type="radio" name="brief-motion" value="short"> 短过渡</label>
+        <button class="button secondary" type="button" id="brief-motion-show">显示模拟结果</button>
+      </fieldset>
+      <div role="status">
+        <p id="brief-motion-result" hidden>报名成功 · 周六 10:30 · 山页书店二楼 · 2 人</p>
+        <p id="brief-motion-mode" hidden></p>
+      </div>
+      <noscript><p>静态结果示例是“报名成功 · 周六 10:30 · 山页书店二楼 · 2 人”。</p></noscript>
+      <p>从一个画面变到另一个画面所用的短暂过程叫<strong>过渡（Transition）</strong>。在这个例子里，读者点完提交只想马上核对场次和人数，直接显示就够了。</p>
+      <blockquote>提交成功后，在提交区域下方直接显示“报名成功”、周六 10:30 和报名人数。读者开启减少动态效果（Reduced Motion）时也能立即读到同样的信息。拿 2 人的报名分别检查两种系统设置。</blockquote>
+      <p>如果想让按钮在操作那一刻给出很小的回应，可以接着试<a href="../../terms/entry/index.html?id=micro-interaction">微交互（Microinteraction）</a>。提交结果仍由页面上的回执告诉读者。</p>
+    </section>
 
     <section class="course-output" id="project-output" aria-labelledby="review-title">
       <h2 id="review-title">本课交付 · 需求和验收清单</h2>

@@ -257,6 +257,101 @@ def check_course(page, base):
     sample.close()
 
 
+def check_course_language_practice(page, base):
+    exercises = (
+        ("describe-region", "我想点阅读安排看到详情再点一下收起来", "page-anatomy"),
+        ("layout-width", "电脑两列手机一列怎么写需求", "interface-design"),
+        ("choose-interruption", "取消报名要不要弹窗确认", "compare-product-details"),
+        ("feedback-compare", "提交失败提示闪一下就找不到了", "cover-states"),
+        ("feedback-motion", "提交成功提示要不要加动画", "write-brief"),
+    )
+
+    for anchor, query, chapter in exercises:
+        page.goto(base + "search/index.html?" + urlencode({"q": query}))
+        result = page.locator(f'#lookup-list [data-id="{anchor}"]')
+        result.get_by_role("link", name="动手试").click()
+        assert page.url == base + f"learn/{chapter}/index.html#{anchor}", page.url
+        expect(page.locator(f"#{anchor}")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
+
+        if anchor == "describe-region":
+            page.locator('#describe-region a[href="#card"]').click()
+            expect(page.locator("#an-jump")).to_have_value("card")
+            toggle = page.locator("#labels-toggle")
+            toggle.press("Enter")
+            expect(toggle).to_have_attribute("aria-pressed", "false")
+            arrangement = page.locator("#card details")
+            arrangement.locator("summary").press("Enter")
+            expect(arrangement).to_have_js_property("open", True)
+            expect(arrangement.locator("p")).to_be_visible()
+            arrangement.locator("summary").press("Enter")
+            expect(arrangement).to_have_js_property("open", False)
+
+        if anchor == "layout-width":
+            first, second = page.locator(".session-layout-list > li").all()
+            assert first.bounding_box()["x"] < second.bounding_box()["x"]
+            first.locator("summary").press("Enter")
+            page.locator('input[name="session-layout-width"][value="wide"]').press("ArrowRight")
+            assert first.bounding_box()["x"] == second.bounding_box()["x"]
+            assert first.bounding_box()["y"] < second.bounding_box()["y"]
+            expect(first.locator("details > p")).to_be_visible()
+
+        if anchor == "choose-interruption":
+            page.locator('input[name="session-week"][value="current"]').press("ArrowRight")
+            expect(page.locator("#session-week-status")).to_have_text("正在查看下周场次")
+            reservation = page.locator("#session-reservation-status")
+            expect(reservation).to_contain_text("已留位")
+            cancel_booking = page.locator("#session-release-trigger")
+            cancel_booking.press("Enter")
+            expect(page.locator("#session-release-dialog:modal")).to_be_visible()
+            keep = page.locator("#session-keep")
+            expect(keep).to_be_focused()
+            keep.press("Escape")
+            expect(cancel_booking).to_be_focused()
+            expect(reservation).to_contain_text("已留位")
+            cancel_booking.press("Enter")
+            page.locator("#session-release-confirm").press("Enter")
+            expect(reservation).to_contain_text("已释放")
+            page.locator("#session-release-reset").press("Enter")
+            expect(reservation).to_contain_text("已留位")
+
+        if anchor == "feedback-compare":
+            submit = page.locator("#feedback-submit")
+            submit.press("Enter")
+            toast = page.locator("#feedback-toast")
+            expect(toast).to_be_visible()
+            expect(toast).not_to_be_visible()
+            page.locator("#feedback-mode-toast").press("ArrowRight")
+            submit.press("Enter")
+            number = page.locator("#feedback-count")
+            expect(number).to_be_focused()
+            expect(page.locator("#feedback-count-error")).to_contain_text("至少报名 1 人")
+            expect(page.locator("#feedback-name")).to_have_value("小山")
+            number.fill("2")
+            submit.press("Enter")
+            expect(page.locator("#feedback-success")).to_contain_text("周六 10:30 · 2 人")
+
+    page.emulate_media(reduced_motion="no-preference")
+    show_result = page.locator("#brief-motion-show")
+    result = page.locator("#brief-motion-result")
+    show_result.press("Enter")
+    expect(result).to_contain_text("周六 10:30 · 山页书店二楼 · 2 人")
+    page.locator('input[name="brief-motion"][value="still"]').press("ArrowRight")
+    animations = result.evaluate(
+        """node => {
+            document.getElementById('brief-motion-show').click();
+            return node.getAnimations().length;
+        }"""
+    )
+    assert animations == 1
+    expect(page.locator("#brief-motion-mode")).to_contain_text("短过渡")
+    page.emulate_media(reduced_motion="reduce")
+    show_result.press("Enter")
+    assert result.evaluate("node => node.getAnimations().length") == 0
+    expect(page.locator("#brief-motion-mode")).to_contain_text("减少动态效果")
+    expect(result).to_contain_text("周六 10:30 · 山页书店二楼 · 2 人")
+
+
 def check_controls(page, base):
     page.goto(base + "index.html")
     page.locator('.home-paths a[href="examples/index.html"]').click()
@@ -667,7 +762,12 @@ def check_enlarged_text(browser, base):
         expect(page.locator("#site-navigation").get_by_role("link", name="课程路线")).to_be_focused()
         page.keyboard.press("Escape")
         expect(menu).to_be_focused()
-        print(f"{base.split(':', 1)[0]} at 320px: 200% text and menu focus passed.")
+        page.goto(base + "learn/write-brief/index.html#feedback-motion")
+        page.add_style_tag(content=":root { font-size: 200% }")
+        page.locator("#brief-motion-show").press("Enter")
+        expect(page.locator("#brief-motion-result")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
+        print(f"{base.split(':', 1)[0]} at 320px: 200% text, menu focus and feedback passed.")
     finally:
         page.close()
 
@@ -816,6 +916,63 @@ def check_video_storyboard(page, base):
     expect(time_slider).to_have_value(paused_time)
 
 
+def check_vertical_video(page, base):
+    def overlaps(first, second):
+        a, b = first.bounding_box(), second.bounding_box()
+        return (
+            max(a["x"], b["x"]) < min(a["x"] + a["width"], b["x"] + b["width"])
+            and max(a["y"], b["y"]) < min(a["y"] + a["height"], b["y"] + b["height"])
+        )
+
+    path = "learn/vertical-video/index.html"
+    page.goto(base + "index.html")
+    page.get_by_role("link", name=re.compile("按项目选专题")).click()
+    page.get_by_role("link", name=re.compile("检查竖屏字幕")).click()
+    assert page.url == base + path, page.url
+    expect(page.locator("#vertical-lab")).to_be_visible()
+
+    query = urlencode({"q": "竖屏字幕被点赞按钮挡住了"})
+    page.goto(base + "search/index.html?" + query)
+    result = page.locator('#lookup-list [data-id="vertical-video"]')
+    result.get_by_role("link", name="读专题").click()
+    assert page.url == base + path, page.url
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
+
+    preview = page.locator("#vertical-preview")
+    caption = page.locator("#vertical-caption")
+    action = page.locator("#vertical-cta")
+    bottom_bar = page.locator(".vertical-platform-bottom")
+    right_rail = page.locator(".vertical-platform-rail")
+    platform_switch = page.locator("#vertical-platform")
+    platform_layer = page.locator("#vertical-platform-layer")
+    guide_layer = page.locator("#vertical-guide-layer")
+    observation = page.locator("#vertical-observation")
+    expect(platform_layer).to_be_visible()
+    expect(observation).to_contain_text("挡住")
+    expect(caption).to_contain_text("为什么会变色")
+    assert overlaps(caption, bottom_bar)
+    platform_switch.press("Space")
+    expect(platform_layer).not_to_be_visible()
+    platform_switch.press("Space")
+    page.locator("#vertical-guide").press("Space")
+    expect(guide_layer).to_be_visible()
+    page.locator('input[name="vertical-placement"][value="edge"]').press("ArrowRight")
+    expect(preview).to_have_attribute("data-placement", "safe")
+    expect(caption).to_contain_text("为什么会变色")
+    assert not overlaps(caption, bottom_bar)
+
+    page.locator('button[data-vertical-beat="detail"]').press("Enter")
+    expect(caption).to_contain_text("光泽就变了")
+    page.locator('button[data-vertical-beat="close"]').press("Enter")
+    expect(action).to_be_visible()
+    expect(page.locator("#vertical-transcript")).to_contain_text("02 月白")
+    expect(preview).to_have_attribute("data-placement", "safe")
+    assert not overlaps(action, right_rail)
+    page.locator('input[name="vertical-placement"][value="edge"]').check()
+    expect(observation).to_contain_text("挡住")
+    assert overlaps(action, right_rail)
+
+
 def check(browser, base, width):
     context = browser.new_context(viewport={"width": width, "height": 850}, reduced_motion="reduce")
     try:
@@ -828,6 +985,7 @@ def check(browser, base, width):
         check_term_routes(page, base)
         check_term_advice(page, base)
         check_course(page, base)
+        check_course_language_practice(page, base)
         check_controls(page, base)
         check_example_routes(page, base, LAYOUT_EXAMPLES)
         check_layout_examples(page, base)
@@ -854,6 +1012,7 @@ def check(browser, base, width):
         check_interface_cases(page, base)
         check_workbench_spec(page, base)
         check_video_storyboard(page, base)
+        check_vertical_video(page, base)
         assert not failures, failures
         print(f"{base.split(':', 1)[0]} at {width}px: course, search, booking and example journeys passed.")
     finally:

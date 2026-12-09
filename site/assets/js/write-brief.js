@@ -143,4 +143,34 @@
 
   restoreDraft();
   form.hidden = false;
+
+  const motionControls = document.getElementById("brief-motion-controls");
+  const motionResult = document.getElementById("brief-motion-result");
+  const motionMode = document.getElementById("brief-motion-mode");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let resultAnimation;
+
+  motionControls.hidden = false;
+  document.getElementById("brief-motion-show").addEventListener("click", () => {
+    const wantsTransition = motionControls.querySelector('input[name="brief-motion"]:checked').value === "short";
+    resultAnimation?.cancel();
+    motionResult.hidden = false;
+    motionMode.hidden = false;
+    if (wantsTransition && !reduceMotion.matches && motionResult.animate) {
+      resultAnimation = motionResult.animate(
+        [{ transform: "translateY(7px)", opacity: 0.55 }, { transform: "none", opacity: 1 }],
+        { duration: 220, easing: "ease-out" }
+      );
+      motionMode.textContent = "结果出现时有一次短过渡。";
+    } else {
+      motionMode.textContent = wantsTransition && reduceMotion.matches
+        ? "浏览器已开启减少动态效果，结果直接显示。"
+        : "结果直接显示。";
+    }
+  });
+  reduceMotion.addEventListener("change", () => {
+    if (!reduceMotion.matches || resultAnimation?.playState !== "running") return;
+    resultAnimation.cancel();
+    motionMode.textContent = "浏览器已开启减少动态效果，结果直接显示。";
+  });
 })();

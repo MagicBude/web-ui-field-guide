@@ -1,0 +1,23 @@
+.feedback-compare {
+  --signup-error: #873f2c;
+  --signup-error-paper: #faeee6;
+  padding: clamp(12px, 2.5vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--wash);
+  scroll-margin-top: 1rem;
+}
+
+#feedback-modes { margin-bottom: 12px; }
+.feedback-compare .signup-ticket h4 {
+  margin: 3px 0 0;
+  font: 700 1.18rem/1.35 var(--serif);
+}
+
+#feedback-form { padding: clamp(12px, 2.5vw, 20px); }
+#feedback-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
+#feedback-fields legend { padding: 0; font-weight: 700; }
+#feedback-submit { margin-block: 8px; }
+.feedback-notes { margin-top: 16px; }
+.feedback-notes summary { color: var(--teal); cursor: pointer; }
+.feedback-notes blockquote { margin-block-start: 8px; }

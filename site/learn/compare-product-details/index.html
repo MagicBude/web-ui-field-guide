@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="../../assets/css/resources.css">
   <link rel="stylesheet" href="../../assets/css/course.css">
   <link rel="stylesheet" href="../../assets/css/session-choices.css">
+  <link rel="stylesheet" href="../../assets/css/session-decisions.css">
   <script src="../../assets/js/shell.js" defer></script>
   <script src="../../assets/js/session-choices.js" defer></script>
+  <script src="../../assets/js/session-decisions.js" defer></script>
 </head>
 <body>
   <header data-site-header data-root="../../" data-active="learn"></header>
@@ -90,10 +92,60 @@
       <p>书店的场次资料只有三行，所以这张报名页采用行内展开。主视觉中的“报名参加”仍直达表单，方便已经决定参加的访客。</p>
     </section>
 
+    <section class="session-observe" id="choose-interruption" aria-labelledby="interruption-heading">
+      <h2 id="interruption-heading">看下一周，需要先停下来吗？</h2>
+      <p>你已经为《林间手记》留了一个座位，现在想看看下周的场次。先切到“下周”，再点“释放这个名额”。试一次保留，再试一次确认释放，看看两次分别改动了什么。</p>
+      <div class="session-decision-surface">
+        <section aria-labelledby="session-week-heading">
+          <h3 id="session-week-heading">山页书店 · 读书会日历</h3>
+          <fieldset id="session-week-choice" hidden>
+            <legend>浏览场次</legend>
+            <label><input type="radio" name="session-week" value="current" checked> 本周</label>
+            <label><input type="radio" name="session-week" value="next"> 下周</label>
+          </fieldset>
+          <p id="session-week-status" role="status">正在查看本周场次</p>
+          <ul data-session-week="current">
+            <li>周六 10:30 · 林间手记</li>
+            <li>周日 14:00 · 河流来信</li>
+          </ul>
+          <ul data-session-week="next" hidden>
+            <li>周六 10:30 · 植物邮局</li>
+            <li>周日 14:00 · 山径地图</li>
+          </ul>
+        </section>
+        <section aria-labelledby="session-reservation-heading">
+          <h3 id="session-reservation-heading">我的示例预约</h3>
+          <p>本周六 10:30 ·《林间手记》</p>
+          <p id="session-reservation-status" role="status">已留位，保留 1 个名额。</p>
+          <button class="button secondary" type="button" id="session-release-trigger" aria-haspopup="dialog" aria-controls="session-release-dialog" hidden>释放这个名额</button>
+          <button class="button secondary" type="button" id="session-release-reset" hidden>重置练习</button>
+        </section>
+        <noscript><p>启用 JavaScript 后可以切换周次和试做确认。本练习使用示例预约。</p></noscript>
+      </div>
+      <dialog class="session-release-dialog" id="session-release-dialog" aria-labelledby="session-release-title" aria-describedby="session-release-copy">
+        <h3 id="session-release-title">释放《林间手记》的名额？</h3>
+        <p id="session-release-copy">确认后，本周六 10:30 为你预留的位置会留给其他人。</p>
+        <form method="dialog">
+          <button class="button" id="session-keep" value="keep" autofocus>保留名额</button>
+          <button class="button secondary" id="session-release-confirm" value="release">确认释放</button>
+        </form>
+      </dialog>
+      <details class="session-decisions-answer">
+        <summary>为什么这两个操作用不同的控件？</summary>
+        <p>切周只换眼前的列表，原预约保留。两组同级内容也可以用<strong><a href="../../terms/entry/index.html?id=tabs">标签页（Tabs）</a></strong>，也叫选项卡，点“本周”就能换回来。</p>
+        <p>释放名额会改变预约。这里用<strong><a href="../../terms/entry/index.html?id=modal">模态框（Modal Dialog）</a></strong>，在背景暂停操作时让读者看清影响。点“保留名额”或按 <kbd>Esc</kbd> 都会回到原按钮。上面的侧边抽屉也需要关闭后才能操作背景，写需求时可以单独讲清这一点。</p>
+        <p>如果只需要选“按时间排序”，可以试短小的<a href="../../terms/entry/index.html?id=dropdown">下拉菜单（Dropdown）</a>。如果手机上的场次筛选需要同时显示几组条件，则可以试从屏幕底部展开的<a href="../../terms/entry/index.html?id=bottom-sheet">底部面板（Bottom Sheet）</a>。</p>
+      </details>
+    </section>
+
     <section class="course-output" id="project-output" aria-labelledby="practice">
       <h2 id="practice">本课交付 · 操作说明</h2>
       <blockquote>《林间手记》的主视觉显示“周六 10:30”。在正文点“查看场次”时，在原处展开时间、地点和每单人数。同一个入口可以收起；展开和收起都留在这张网页上。点主视觉里的“报名参加”时，直接移到这张网页的报名表。</blockquote>
       <p>试着给你自己的网页写一句操作说明。用“点哪里 → 在哪儿出现 → 怎么收起或返回”把它说完整。</p>
+      <details>
+        <summary>给会改动数据的操作加上确认条件</summary>
+        <p>把周次切到下周时，只更新日历中的场次。点“释放这个名额”时，显示座位将被释放的确认框。按 <kbd>Esc</kbd> 或点“保留名额”都维持已留位状态，并将键盘焦点送回打开确认框的按钮。</p>
+      </details>
     </section>
 
     <nav class="course-after" aria-label="继续学习">
