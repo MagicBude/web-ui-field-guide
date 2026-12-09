@@ -7,7 +7,7 @@
     { id: "C-30", purpose: "流水计数", size: "40 × 20 mm", mount: "导轨固定" }
   ];
   const observation = {
-    detail: "详情页（Detail page）给一款型号单独一页。点开 B-20 时，列表去了哪里？用页内的返回按钮或浏览器的后退键，看看从哪一行接着读。",
+    detail: "这里用一块独立画面模拟详情页。点开 B-20 时，列表去了哪里？用返回按钮或浏览器的后退键，看看从哪一行接着读。",
     inline: "行内展开（Inline expansion）把参数放在当前行下面。先打开 A-10，再打开 B-20。两份参数能一起看吗？第三行去了哪里？",
     drawer: "侧边面板打开时，还能看见哪些型号？关掉面板后，看看高亮的是哪一行。有键盘的话，按 Tab 键继续到下一款。"
   };
@@ -115,13 +115,13 @@
     content.replaceChildren(heading, specs(product));
   }
 
-  function showDrawer(product, interactive) {
+  function showDrawer(product) {
     drawerId = product.id;
     fillPanel(drawer, product, "h3");
-    drawer.classList.toggle("is-opening", interactive);
+    drawer.classList.add("is-opening");
     drawer.hidden = false;
     updateRows();
-    if (interactive) drawerClose.focus({ preventScroll: true });
+    drawerClose.focus({ preventScroll: true });
   }
 
   function closeDrawer() {
@@ -144,7 +144,7 @@
 
   function activate(product) {
     if (mode === "drawer") {
-      showDrawer(product, true);
+      showDrawer(product);
     } else if (mode === "inline") {
       const { inline, trigger } = rowButtons.get(product.id);
       inline.hidden = !inline.hidden;
@@ -157,10 +157,9 @@
   }
 
   function resetDemo() {
-    switchMode("drawer");
-    showDrawer(products[1], false);
+    switchMode("inline");
     reset.textContent = "已重置";
-    lab.querySelector("#lab-feedback").textContent = "演示已回到 B-20 的侧边抽屉。";
+    lab.querySelector("#lab-feedback").textContent = "演示已回到尚未展开的型号列表。";
     clearTimeout(feedbackTimer);
     feedbackTimer = setTimeout(() => {
       reset.textContent = "重置演示";
@@ -234,8 +233,7 @@
   if (initialProduct) {
     showDetail(initialProduct, false);
   } else {
-    switchMode("drawer");
-    showDrawer(products[1], false);
+    switchMode("inline");
   }
 
   const draft = document.querySelector("#request-draft");
@@ -284,13 +282,4 @@
   document.querySelector("#copy-reference").addEventListener("click", () =>
     copyText(document.querySelector("#reference-text"), document.querySelector("#reference-status"), "已复制参考说法。")
   );
-  const mobileNav = document.querySelector(".mobile-lesson-nav");
-  mobileNav.addEventListener("click", event => {
-    const link = event.target.closest("a");
-    if (!link) return;
-    mobileNav.open = false;
-    const section = document.querySelector(link.hash);
-    section.tabIndex = -1;
-    section.focus({ preventScroll: true });
-  });
 })();

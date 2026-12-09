@@ -3,102 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>我只想看一眼参数 · 网页表达课</title>
+  <meta name="description" content="围绕同一场《林间手记》读书会，分别打开独立详情页、行内展开和侧边抽屉，为报名页选一种查看方式。">
+  <title>点“查看场次”，内容在哪里出现？ · 网页表达课</title>
   <link rel="icon" href="../../assets/favicon.ico">
   <link rel="stylesheet" href="../../assets/css/site.css">
-  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/resources.css">
   <link rel="stylesheet" href="../../assets/css/course.css">
+  <link rel="stylesheet" href="../../assets/css/session-choices.css">
   <script src="../../assets/js/shell.js" defer></script>
-  <script src="../../assets/js/lesson.js" defer></script>
+  <script src="../../assets/js/session-choices.js" defer></script>
 </head>
 <body>
   <header data-site-header data-root="../../" data-active="learn"></header>
-  <main id="main" class="container lesson-page">
-    <div class="lesson-trail">
-      <nav class="course-trail" aria-label="课程进度"><a href="../index.html">课程路线</a><span>第 3 课 / 共 5 课</span></nav>
-      <details class="mobile-lesson-nav">
-        <summary>本课目录</summary>
-        <nav aria-label="手机本课目录">
-          <a href="#compare">比较三种做法</a>
-          <a href="#observe">观察阅读位置</a>
-          <a href="#practice">向 AI 提需求</a>
-        </nav>
-      </details>
-    </div>
-    <div class="lesson-columns">
-      <aside class="lesson-nav">
-        <nav aria-label="本课目录">
-          <strong>本课目录</strong>
-          <a href="#compare">比较三种做法</a>
-          <a href="#observe">观察阅读位置</a>
-          <a href="#practice">向 AI 提需求</a>
-        </nav>
-      </aside>
-      <article class="lesson-body">
-        <h1>我只想看一眼参数</h1>
-        <p class="lesson-intro">查 B-20 的安装尺寸，再接着看第三款。换一种查看方式，你从哪一行继续？</p>
+  <main id="main" class="container res-page session-lesson">
+    <nav class="course-trail" aria-label="课程进度"><a href="../index.html">课程路线</a><span>第 3 课 / 共 5 课</span></nav>
+    <header class="course-intro">
+      <h1>点“查看场次”，<span class="session-title-word">内容</span>在哪里出现？</h1>
+      <p class="res-intro">上一课给《林间手记》读书会<a href="../interface-design/index.html#project-output">排好了信息顺序</a>。现在要决定，访客想进一步看地点和人数限制时，这些信息应该在哪里出现。</p>
+    </header>
 
-        <section class="lesson-lab" id="compare" aria-labelledby="compare-heading">
-          <div class="lab-toolbar">
-            <div class="lab-controls-title">
-              <h2 id="compare-heading">同一组型号，三种查看方式</h2>
-              <button class="lesson-quiet" type="button" id="lab-reset">重置演示</button>
+    <section class="session-compare" id="compare" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">同一场读书会，三种打开方式</h2>
+      <p>依次试三个“查看场次”。每次都找一遍地点，再回到出发的位置。</p>
+      <div class="session-options">
+        <article class="session-option" aria-labelledby="session-detail-mode">
+          <h3 id="session-detail-mode">去一张新页面</h3>
+          <p>给场次单独一张<strong>详情页（Detail Page）</strong>。</p>
+          <div class="session-card">
+            <div class="session-card-head"><span>山页书店</span><strong>《林间手记》</strong></div>
+            <div class="session-card-action">
+              <a class="button secondary" id="session-detail-trigger" href="session-detail.html" aria-label="查看场次，跳到详情页">查看场次 <span aria-hidden="true">→</span></a>
             </div>
-            <span id="lab-feedback" class="lesson-sr" role="status"></span>
-            <div class="lab-modes" role="group" aria-label="参数查看方式">
-              <button type="button" data-mode="detail" aria-pressed="false">详情页</button>
-              <button type="button" data-mode="inline" aria-pressed="false">行内展开</button>
-              <button type="button" data-mode="drawer" aria-pressed="true">侧边抽屉</button>
+            <p class="session-card-next">下一场 · 河流来信</p>
+          </div>
+          <p>打开后看地址栏。再点“返回三种做法”，也可以试试浏览器的后退按钮。</p>
+        </article>
+        <article class="session-option" aria-labelledby="session-inline-mode">
+          <h3 id="session-inline-mode">在这张卡里展开</h3>
+          <p>信息出现在原卡片下方，叫<strong>行内展开（Inline Expansion）</strong>。</p>
+          <div class="session-card">
+            <div class="session-card-head"><span>山页书店</span><strong>《林间手记》</strong></div>
+            <details id="session-inline">
+              <summary class="session-summary" aria-label="查看场次，在卡片下方展开">查看场次</summary>
+              <dl class="session-facts">
+                <div><dt>时间</dt><dd>周六 10:30</dd></div>
+                <div><dt>地点</dt><dd>山页书店二楼</dd></div>
+                <div><dt>每单人数</dt><dd>1 至 4 人</dd></div>
+              </dl>
+            </details>
+            <p class="session-card-next">下一场 · 河流来信</p>
+          </div>
+          <p>再点一次可以收起。留意“下一场”有没有移动，地址栏有没有变。</p>
+        </article>
+        <article class="session-option" aria-labelledby="session-drawer-mode">
+          <h3 id="session-drawer-mode">从屏幕右边打开</h3>
+          <p>从边缘进入的面板叫<strong>侧边抽屉（Drawer）</strong>。</p>
+          <div class="session-card">
+            <div class="session-card-head"><span>山页书店</span><strong>《林间手记》</strong></div>
+            <div class="session-card-action">
+              <button class="button secondary" id="session-drawer-trigger" type="button" aria-haspopup="dialog" aria-controls="session-drawer" aria-label="查看场次，打开侧边抽屉" hidden>查看场次 <span aria-hidden="true">→</span></button>
+              <noscript><p>启用 JavaScript 后可打开抽屉。</p></noscript>
             </div>
+            <p class="session-card-next">下一场 · 河流来信</p>
           </div>
-          <div class="lab-stage">
-            <section class="lab-list" aria-labelledby="models-heading">
-              <h3 id="models-heading">型号列表</h3>
-              <ul id="model-list"></ul>
-            </section>
-            <section class="lab-drawer" id="lab-drawer" aria-label="侧边抽屉" hidden>
-              <div class="panel-top"><span>型号参数</span><button type="button" id="drawer-close" class="lab-small">关闭 <span aria-hidden="true">×</span></button></div>
-              <div class="spec-body"></div>
-            </section>
-            <section class="lab-detail" aria-label="型号详情页" hidden>
-              <div class="panel-top"><span>型号详情页</span><button type="button" id="detail-back" class="lab-small">← 返回型号列表</button></div>
-              <div class="spec-body"></div>
-            </section>
-            <noscript>打开 JavaScript 后可以切换和操作上面的三种示例。第二款 B-20 的示例安装尺寸为 32 × 18 mm。</noscript>
-          </div>
-        </section>
-        <p class="lesson-observe" id="observe"><strong>观察</strong><span id="observation">打开参数后，还能看见哪些型号？关掉面板后，刚才选中的那一行在哪里？</span></p>
-        <p class="related-term">从侧边滑出的面板叫<strong>抽屉（Drawer）</strong>。<a href="../../terms/drawer/index.html">看抽屉的图解与用法 →</a></p>
+          <p>看看背景有没有换页。点“关闭”或按 <kbd>Esc</kbd>，会回到刚才的按钮。</p>
+        </article>
+      </div>
+    </section>
 
-        <section class="writing-practice" id="practice" aria-labelledby="practice-heading">
-          <h2 id="practice-heading">向 AI 提需求</h2>
-          <label for="request-draft">选一种你喜欢的做法，写清点哪里、看到什么、怎样继续看下一款。</label>
-          <textarea id="request-draft" rows="3" placeholder="客户在型号列表里点……"></textarea>
-          <div class="draft-actions"><button type="button" class="lab-small" id="copy-draft" disabled>复制我的需求</button><span id="draft-status" role="status"></span></div>
-          <details class="practice-reference">
-            <summary>对照参考说法<span id="reference-mode">（侧边抽屉）</span></summary>
-            <div>
-              <blockquote id="reference-text">点型号旁的“看参数”时，从右侧打开该型号的尺寸表。关掉面板后，列表仍停在刚才读到的那一行，按 Tab 可以继续往下看。</blockquote>
-              <button type="button" class="lesson-quiet" id="copy-reference">复制例句</button>
-              <span class="lesson-feedback" id="reference-status" role="status"></span>
-            </div>
-          </details>
-        </section>
-        <section class="transfer-task" aria-labelledby="transfer-heading">
-          <h2 id="transfer-heading">换个目标，再选一次</h2>
-          <p>如果客户要<strong>同时对照 A-10 和 B-20 的尺寸</strong>，你会选哪种方式？回到演示区试试看，再检查你的需求里有没有说清楚两份参数怎样留在眼前。</p>
-          <a href="#compare">回到演示区 ↑</a>
-          <details><summary>检查我的想法</summary><p>试着在“行内展开”里先后打开两款。两个尺寸现在可以一起看。若你更喜欢抽屉，也可以告诉 AI 给它加一个“加入对比”入口，并说明两款型号会在哪里并排出现。</p></details>
-        </section>
-        <nav class="course-after" aria-label="继续学习">
-          <p>能说清访客点哪里、看见什么、怎样接着操作，就可以去下一课补上加载、失败和手机窄屏时的行为。</p>
-          <div>
-            <a class="button secondary" href="../interface-design/index.html">上一课 · 安排内容</a>
-            <a class="button" href="../cover-states/index.html">第 4 课 · 补齐状态 <span aria-hidden="true">→</span></a>
-          </div>
-        </nav>
-      </article>
-    </div>
+    <dialog class="session-drawer" id="session-drawer" aria-labelledby="session-drawer-title">
+      <div class="session-drawer-bar">
+        <strong>山页书店</strong>
+        <form method="dialog"><button class="button secondary" id="session-drawer-close" type="submit" autofocus>关闭</button></form>
+      </div>
+      <h2 id="session-drawer-title">《林间手记》场次与地点</h2>
+      <dl class="session-facts">
+        <div><dt>时间</dt><dd>周六 10:30</dd></div>
+        <div><dt>地点</dt><dd>山页书店二楼</dd></div>
+        <div><dt>每单人数</dt><dd>1 至 4 人</dd></div>
+      </dl>
+    </dialog>
+
+    <section class="session-observe" id="observe" aria-labelledby="observe-heading">
+      <h2 id="observe-heading">回到报名页，你想保留哪一种？</h2>
+      <p>详情需要解释很多事或单独发给别人时，可以给它一张独立页面。几行信息放行内，读者看完就能继续往下找报名表。侧边抽屉能在同一页集中读一段资料，关闭后再接着操作。</p>
+      <p>书店的场次资料只有三行，所以这张报名页采用行内展开。主视觉中的“报名参加”仍直达表单，方便已经决定参加的访客。</p>
+    </section>
+
+    <section class="course-output" id="project-output" aria-labelledby="practice">
+      <h2 id="practice">本课交付 · 操作说明</h2>
+      <blockquote>《林间手记》的主视觉显示“周六 10:30”。在正文点“查看场次”时，在原处展开时间、地点和每单人数。同一个入口可以收起；展开和收起都留在这张网页上。点主视觉里的“报名参加”时，直接移到这张网页的报名表。</blockquote>
+      <p>试着给你自己的网页写一句操作说明。用“点哪里 → 在哪儿出现 → 怎么收起或返回”把它说完整。</p>
+    </section>
+
+    <nav class="course-after" aria-label="继续学习">
+      <p>已经知道访客怎么到达表单。下一课接着设计提交后的结果，包括填错、等待和提交失败。</p>
+      <div>
+        <a class="button secondary" href="../interface-design/index.html">上一课 · 安排内容</a>
+        <a class="button" href="../cover-states/index.html">第 4 课 · 补齐状态 <span aria-hidden="true">→</span></a>
+      </div>
+    </nav>
   </main>
   <footer data-site-footer data-root="../../"></footer>
 </body>

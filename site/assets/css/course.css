@@ -153,6 +153,64 @@
   border-inline-start: 1px solid var(--line);
 }
 
+.course-intro {
+  max-width: 54rem;
+  margin: clamp(17px, 3.5vw, 38px) 0 clamp(21px, 3.5vw, 38px);
+  padding: 0;
+}
+
+.course-intro h1 {
+  margin: 0;
+  font: 700 clamp(2.1rem, 1.45rem + 3vw, 4rem)/1.16 var(--serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.course-intro p {
+  max-width: 43em;
+  margin: .75rem 0 0;
+  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+.course-output {
+  margin-top: clamp(22px, 4vw, 44px);
+  padding: clamp(14px, 3vw, 29px);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--warm);
+  border-radius: 4px;
+  background: #f2f4ec;
+  scroll-margin-top: 1rem;
+}
+
+.course-output h2 {
+  margin: 0;
+  font: 700 clamp(1.35rem, 1.12rem + .9vw, 1.9rem)/1.38 var(--serif);
+}
+
+.course-output p {
+  max-width: 47em;
+  margin: .65rem 0 0;
+}
+
+.course-output :is(ol, ul) {
+  max-width: 47em;
+  padding-inline-start: 1.4em;
+}
+
+.course-output li + li {
+  margin-top: .4em;
+}
+
+.course-output blockquote {
+  max-width: 45em;
+  margin: .8em 0;
+  padding: .65em .9em;
+  border-inline-start: 2px solid var(--warm);
+  background: var(--paper);
+}
+
 .course-after {
   margin-top: clamp(24px, 4vw, 46px);
   padding: clamp(16px, 3vw, 31px);

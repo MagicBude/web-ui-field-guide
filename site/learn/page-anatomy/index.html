@@ -16,9 +16,9 @@
   <header data-site-header data-root="../../" data-active="learn"></header>
   <main id="lesson-content" class="container anatomy" tabindex="-1">
     <nav class="course-trail" aria-label="课程进度"><a href="../index.html">课程路线</a><span>第 1 课 / 共 5 课</span></nav>
-    <header class="an-intro">
+    <header class="an-intro course-intro">
       <h1>认识一张完整网页</h1>
-      <p>一个网站可以有很多张网页。山页书店的首页和这张活动页是其中两张，页眉、主视觉和页脚则是同一张网页里的不同部分。</p>
+      <p>这五课一起设计山页书店的《林间手记》报名页。访客需要确认活动时间和地点，再填昵称和人数完成报名。本课先拆一张已有的活动页，给报名页画出从上到下的结构。</p>
       <p>想说“把上面那块改小一点”？点一下书店页面上的框，先认出它叫什么。隐藏标注后，可以像访客一样查看场次。</p>
     </header>
     <section class="an-lab" aria-label="山页书店网页拆解">
@@ -127,7 +127,7 @@
         <li>打开<a href="bookstore.html#shop-weekend">山页书店首页</a>，点“进入活动页”。地址从 <code>bookstore.html</code> 变到活动页，页面内容也变了。</li>
         <li>在活动页点一本书下的“阅读安排”。文字就在这张场次卡里展开，展开前后的网页地址相同。</li>
       </ol>
-      <p>如果书店还需要报名，可以安排一条访客路线。首页负责发现活动，活动页负责选时间，报名页负责填写并提交信息。向 AI 提需求时，可以先说清在哪一张网页，再指出要改哪个区域。</p>
+      <p>网站可以把不同任务分到多张网页。比如书店首页让读者发现活动，活动页让读者选择场次。选定《林间手记》之后，这五课设计的那一张报名页负责介绍场次、填写和提交。向 AI 提需求时，先说清是哪一张网页，再指出要改哪个区域。</p>
     </section>
     <section class="an-quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">换你来指一指</h2>
@@ -138,8 +138,19 @@
       <button class="button secondary" type="button" id="next-question" hidden>下一题 →</button>
     </section>
     <noscript><p>启用 JavaScript 后可以选择区域和答题。示例框上的中文标注展示了整页各部分的位置。</p></noscript>
+    <section class="course-output" id="project-output" aria-labelledby="page-plan-title">
+      <h2 id="page-plan-title">本课交付 · 页面草图</h2>
+      <p>从活动页选出《林间手记》，给它安排一张独立的报名页。用下面这四行当草图，每一行是一块区域。</p>
+      <ol>
+        <li><strong>页眉和导航。</strong> 放山页书店的店名，以及“场次”“报名”“到店”三个本页入口。</li>
+        <li><strong>主视觉。</strong> 放《林间手记》、周六 10:30 和“报名参加”按钮。</li>
+        <li><strong>正文。</strong> 先说明场次与地点（山页书店二楼，每单 1 至 4 人），再放报名表，收集昵称和人数。</li>
+        <li><strong>页脚。</strong> 放营业时间和活动咨询方式。</li>
+      </ol>
+      <p>试着用手指从上到下指一遍草图，说出访客在哪里确认活动、在哪里填写报名。</p>
+    </section>
     <nav class="course-after" aria-label="继续学习">
-      <p>能在活动页上指出导航、主视觉和页脚，就可以去下一课。接下来用同一场活动的两种排法，找出怎样让人先看见报名入口。</p>
+      <p>带着这四块草图进入第 2 课。下一步要决定《林间手记》的访客第一眼应该先看到什么。</p>
       <div>
         <a class="button secondary" href="../index.html">返回课程路线</a>
         <a class="button" href="../interface-design/index.html">第 2 课 · 安排内容 <span aria-hidden="true">→</span></a>

@@ -20,12 +20,12 @@
     </nav>
     <header class="course-intro">
       <h1>补齐页面状态和手机体验</h1>
-      <p class="res-intro">点了“提交报名”，怎么知道是在等结果，还是人数填错了？用山页书店的读书会报名做练习，给每种情况写一句反馈，再确认手机上也能看懂、能继续操作。</p>
+      <p class="res-intro">上节课给《林间手记》报名页<a href="../compare-product-details/index.html#project-output">定下了两个动作</a>。“查看场次”在原处展开，“报名参加”带访客到同页表单。这一课接着做表单，决定填错、等待和成功时，访客分别看见什么。</p>
     </header>
 
     <div class="res-writing">
       <section aria-labelledby="state-practice">
-        <h2 id="state-practice">从访客的操作开始</h2>
+        <h2 id="state-practice">试一遍填表到提交</h2>
 
         <section id="try-form" aria-labelledby="try-form-title">
           <h3 id="try-form-title">先填错一次，再改对</h3>
@@ -38,44 +38,47 @@
         </section>
 
         <section id="try-loading" aria-labelledby="try-loading-title">
-          <h3 id="try-loading-title">观察等待，再试一次断线</h3>
-          <p>等待系统返回结果时，页面处于<strong>加载态（Loading State）</strong>。报名表实验用本地模拟结果。用同一家书店的书单来观察等待和失败，再把看见的反馈用到报名页。</p>
+          <h3 id="try-loading-title">等报名结果，再试一次失败</h3>
+          <p>提交后到结果出现之前是<strong>加载态（Loading State）</strong>。用同一张报名页试一次失败和重试，留意昵称和人数各留在哪里。</p>
           <ol class="res-checks">
-            <li>打开<a href="../../examples/list-states/index.html#loading-state">书单等待实验</a>。等待画面已经停住，找到“正在查找书单”和“显示查询结果”。</li>
-            <li>将查询情境换成“本周上架 · 第一次断线”，点“显示查询结果”。看到“未取得查询结果”后，用原条件重试，再点一次“显示查询结果”。</li>
-            <li>回到报名页的设想。写下“正在提交”会出现在哪里，以及确认提交失败之后，访客能不能带着原有信息重试。</li>
+            <li>打开<a href="../../examples/booking-page/index.html#register" target="_blank" rel="noopener">完整报名页的表单（新标签）</a>，填“小山”和 2 人。展开“试试提交失败”并勾选，再点“提交报名”。</li>
+            <li>先找到“正在报名”，再找失败后的重试提示。确认昵称和人数仍在原来的输入框。</li>
+            <li>直接再点一次“提交报名”。成功后，核对人数和周六 10:30 的场次。</li>
           </ol>
+          <p>想慢一点观察等待画面，也可以打开<a href="../../examples/list-states/index.html#loading-state">书单等待实验</a>，手动切换到断线再重试。</p>
         </section>
 
         <section id="try-mobile" aria-labelledby="try-mobile-title">
-          <h3 id="try-mobile-title">再把画面缩窄</h3>
-          <p>内容会随可用宽度换列或重排，这种做法叫<strong>响应式布局（Responsive Layout）</strong>。在<a href="../../examples/responsive-shelf/index.html#responsive-breakpoint">书架实验</a>里分别点 540 和 539，找出第三张书卡移到了哪里。</p>
-          <p>回到报名表用窄窗口试一遍。检查“人数”标签、错误提示和提交按钮能不能只靠上下滚动就找到。给自己的页面写一句同样可以实际检查的要求。</p>
+          <h3 id="try-mobile-title">在窄窗口重走报名流程</h3>
+          <p>内容会随可用宽度换列或重排，这种做法叫<strong>响应式布局（Responsive Layout）</strong>。把完整报名页的窗口拉窄，从页首点“报名参加”，重复填 0 人和改成 2 人。检查能否只靠上下滚动找到人数、错误提示和提交按钮。</p>
+          <p>想看清换列在哪个宽度发生，可以到<a href="../../examples/responsive-shelf/index.html#responsive-breakpoint">书架实验</a>对比 540 和 539 像素。</p>
         </section>
       </section>
 
       <section id="state-reference" aria-labelledby="state-reference-title">
-        <h2 id="state-reference-title">给报名页写五个检查条件</h2>
+        <h2 id="state-reference-title">同一张报名表的五种状态</h2>
         <p>按“什么时候发生 → 看到什么 → 接下来能做什么”来写。每条都能在浏览器里照着走一遍。</p>
         <ol class="res-checks">
           <li><strong>刚打开。</strong> 在人数输入框旁说明“每单 1 至 4 人”。访客可以直接填写昵称和人数。</li>
           <li><strong>填错。</strong> 输入 0 后点提交，在人数框下显示“至少报名 1 人”，让键盘焦点回到人数框，保留昵称。</li>
-          <li><strong>正在提交。</strong> 填好并点提交后，按钮处显示“正在提交…”。等待期间再次点按，也只发出一次报名请求。</li>
-          <li><strong>报名成功。</strong> 收到成功结果后，明确显示报名状态、场次和人数。读者可以核对自己报的是哪一场。</li>
-          <li><strong>确认提交失败。</strong> 保留已填信息，说明可以重新提交。如果还无法确认是否成功，显示“报名结果待确认”，提供查询结果的入口。</li>
+          <li><strong>正在提交。</strong> 填好并点提交后，按钮显示“正在报名…”。等结果时拦住重复提交。</li>
+          <li><strong>报名成功。</strong> 显示“报名成功”、周六 10:30 的场次和报名人数。访客可以核对结果。</li>
+          <li><strong>提交失败。</strong> 保留昵称和人数，说明可以按原来的内容重试。</li>
         </ol>
-        <p>前端原型可以让 AI 模拟每种结果。真正接收报名时，让 AI 说明结果来自哪里，并指出要怎样验证重复提交和结果待确认的情况。</p>
-        <h3>带到下一课</h3>
-        <p>任选你想做的一个页面，先写一条容易出错的情况，再写一条窄屏检查条件。下面是报名页的两个例子。</p>
-        <blockquote>
-          人数填 0 后提交，在人数框下显示“至少报名 1 人”，并保留昵称。<br>
-          手机竖屏上，从人数框往下滚可以看到完整提示和提交按钮。
-        </blockquote>
+        <p>课程成品用浏览器模拟报名结果。将来接入真实系统时，还要处理断线后结果待确认、怎样防止重复占名额等情况。</p>
       </section>
     </div>
 
+    <section class="course-output" id="project-output" aria-labelledby="state-output-title">
+      <h2 id="state-output-title">本课交付 · 状态与检查</h2>
+      <ul>
+        <li><strong>规则和反馈。</strong> 昵称必填，人数限 1 至 4 的整数。错误写在原输入框下，等待时暂时拦住提交，失败后保留输入，成功后显示场次和人数。</li>
+        <li><strong>电脑和手机都能复测。</strong> 输入“小山”和 0 人，确认错误提示靠着人数框，昵称仍在。改成 2 人再提交，确认周六 10:30 和 2 人。手机竖屏时用上下滚动完成同一流程。</li>
+      </ul>
+    </section>
+
     <nav class="course-after" aria-label="继续学习">
-      <p>拿着刚写的两个检查条件，去下一课补上页面目标和访客的操作步骤，整理成一份可以发给 AI 的需求。</p>
+      <p>下一课把这份状态规则，与前面选好的页面区域、信息顺序和点击动作一起交给 AI。</p>
       <div>
         <a class="button secondary" href="../compare-product-details/index.html">上一课 · 选择交互</a>
         <a class="button" href="../write-brief/index.html">第 5 课 · 写给 AI <span aria-hidden="true">→</span></a>

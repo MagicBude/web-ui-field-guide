@@ -12,19 +12,20 @@
 .study-options legend { font-size: .84rem; color: var(--muted); }
 .study-options label, .desk-filter { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; cursor: pointer; }
 .study-options input, .desk-filter input { accent-color: var(--teal); }
-.study-poster { display: grid; grid-template-columns: minmax(40px, 90px) 1fr; margin: clamp(16px, 3vw, 38px) auto; width: min(90%, 750px); background: #fbf6e8; border: 1px solid #acb6a5; box-shadow: 4px 5px 0 #dbe3d5; }
+.study-poster { display: grid; grid-template-columns: minmax(40px, 90px) minmax(0, 1fr); margin: clamp(16px, 3vw, 38px) auto; width: min(90%, 750px); background: #fbf6e8; border: 1px solid #acb6a5; box-shadow: 4px 5px 0 #dbe3d5; }
 .poster-spine { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .3em; padding: 22px 8px; justify-self: stretch; display: flex; align-items: center; background: #354e40; color: #f7f3df; font: 700 1.15rem var(--serif); }
 .poster-copy { padding: clamp(17px, 3vw, 38px); }
-.poster-kicker { color: #56614d; font-size: .8rem; }
+.poster-kicker { color: #56614d; font-size: .9rem; margin: 0; }
 .poster-copy h3 { font: bold clamp(1.7rem, 3.6vw, 3rem)/1.25 var(--serif); color: #243e32; margin: 8px 0 14px; }
-.poster-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 10px; }
-.poster-body { margin: 0 0 18px; color: #535d4e; }
-.poster-action summary, .guide-assignment summary { cursor: pointer; }
-.poster-action summary { width: fit-content; color: #fbf6e8; background: #354e40; padding: 8px 12px; border-radius: 4px; }
-.poster-action p { border-inline-start: 2px solid #74856d; margin: 12px 0 0; padding-left: 10px; }
-.guide-demo:has([value="flat"]:checked) .poster-copy :is(h3,.poster-kicker,.poster-meta,.poster-meta strong,.poster-body,.poster-action summary) { font: 400 1rem/1.6 var(--sans); color: var(--ink); background: transparent; }
-.guide-demo:has([value="flat"]:checked) .poster-copy :is(h3,.poster-meta,.poster-body) { margin-block: 6px; }
-.guide-demo:has([value="flat"]:checked) .poster-action summary { padding: 0; text-decoration: underline; }
+.poster-meta { margin: 0 0 10px; }
+.poster-action { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #fbf6e8; background: #354e40; padding: 6px 13px; border-radius: 4px; font-weight: 650; }
+.poster-section { margin: 12px 0 0; padding: .65rem 0 0; border-top: 1px solid #acb6a5; scroll-margin-block: 12px; }
+.poster-section :is(h4, p) { margin: 0; }
+.poster-section p { color: var(--muted); }
+.poster-section:target { background: var(--wash); outline: 2px solid #a7b9aa; outline-offset: 3px; }
+.guide-demo:has([name="hierarchy"][value="flat"]:checked) .poster-copy :is(h3,.poster-kicker,.poster-meta,.poster-meta strong,.poster-action,h4) { font: 400 1rem/1.6 var(--sans); color: var(--ink); background: transparent; }
+.guide-demo:has([name="hierarchy"][value="flat"]:checked) .poster-copy :is(h3,.poster-meta) { margin-block: 6px; }
+.guide-demo:has([name="hierarchy"][value="flat"]:checked) .poster-action { padding-inline: 0; }
 .study-desk { display: grid; grid-template-columns: minmax(180px, .8fr) 1.2fr; }
 .desk-roll { padding: 14px clamp(12px, 2.2vw, 28px); border-inline-end: 1px solid var(--line); }
 .desk-filter { font-size: .92rem; margin-bottom: 6px; }
@@ -76,7 +77,7 @@ html:has(.ticket-dialog[open]) { overflow: hidden; }
 .guide-explain h2 { margin: 0; font: bold clamp(1.45rem, 2.3vw, 2.05rem)/1.35 var(--serif); }
 .guide-explain p { margin: 12px 0; max-width: 38em; }
 .guide-assignment { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(20px, 3.8vw, 48px); }
-.guide-assignment summary { color: var(--teal); font-weight: 650; }
+.guide-assignment summary { cursor: pointer; color: var(--teal); font-weight: 650; }
 .guide-assignment blockquote { border-left: 3px solid var(--teal); padding-left: 14px; margin: 12px 0; }
 .guide-next { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
 @media (max-width: 680px) {
@@ -84,7 +85,7 @@ html:has(.ticket-dialog[open]) { overflow: hidden; }
   .guide-explain,.study-desk { grid-template-columns: minmax(0, 1fr); }
   .desk-roll { border-inline-end: 0; border-bottom: 1px solid var(--line); }
   .guide-assignment { border-inline-start: 0; border-top: 1px solid var(--line); padding: 17px 0 0; }
-  .study-poster { grid-template-columns: 28px 1fr; }
+  .study-poster { grid-template-columns: 28px minmax(0, 1fr); }
   .poster-spine { font-size: .85rem; padding-inline: 3px; }
   .guide-head { padding-top: 22px; }
 }

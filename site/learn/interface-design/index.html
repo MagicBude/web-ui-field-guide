@@ -15,23 +15,64 @@
   <header data-site-header data-root="../../" data-active="learn"></header>
   <main id="main" class="container guide-page">
     <nav class="course-trail" aria-label="课程进度"><a href="../index.html">课程路线</a><span>第 2 课 / 共 5 课</span></nav>
-    <header class="guide-head"><p>我列了时间、地点和报名入口，为什么读者还是要找半天？</p><h1>让人一眼找到报名入口</h1><p>先在两种排法里各找一次集合时间。观察你先读到哪行、下一眼落在哪里。</p></header>
+    <header class="guide-head course-intro">
+      <h1>让人一眼找到报名入口</h1>
+      <p>拿上第 1 课的<a href="../page-anatomy/index.html#project-output">《林间手记》报名页草图</a>。四块内容已经分好，这次先排主视觉，让访客一眼知道这是什么活动、几点开始、在哪里报名。</p>
+    </header>
     <section class="guide-demo" id="compare" aria-labelledby="compare-title">
-  <header><h2 id="compare-title">同一场活动，两种排法</h2>
-  <fieldset class="study-options"><legend>选择信息排法</legend>
-  <label><input type="radio" name="hierarchy" value="flat"> 等重排列</label>
-  <label><input type="radio" name="hierarchy" value="ranked" checked> 突出重点</label></fieldset></header>
-  <article class="study-poster"><div class="poster-spine" aria-hidden="true">周末走读</div>
-    <div class="poster-copy"><span class="poster-kicker">街区走读 · 春季场</span><h3>去河岸认一棵树</h3>
-    <p class="poster-meta"><strong>周六 09:30</strong><span>南桥步道入口集合</span></p>
-    <p class="poster-body">沿河走一小时，在手账里留下三种叶子的轮廓。现场提供纸和铅笔。</p>
-    <details class="poster-action"><summary>查看报名场次</summary><p>上午场 · 09:30—10:30<br>下午场 · 14:00—15:00</p></details></div>
-  </article>
-</section>
-    <div class="guide-explain"><section><h2>什么在引导你的视线？</h2><p>让标题、时间和操作拥有不同的重要程度，叫<strong>视觉层级（Visual Hierarchy）</strong>。大标题先回答“这是什么活动”，时间和地点放在一起，读者才容易判断自己能否参加。</p><p>“查看报名场次”是这页的<strong>行动入口（Call to Action，CTA）</strong>。试着盖住按钮的文字，只看它的位置、颜色和留白，再决定它够不够容易发现。</p></section><section class="guide-assignment"><h2>换一个任务</h2><p>下周活动改成需要自带雨具。你会把这句话放在主标题、时间旁边，还是活动说明里？先说出谁需要看见它，以及读到哪个位置时需要知道。</p><details><summary>看看本例可以怎样写给 AI</summary><blockquote>把活动名放在页面最醒目的位置，紧接着并列展示集合时间和地点。让“查看报名场次”可以直接打开当日场次；参加须知放在它下面。</blockquote></details></section></div>
+      <header>
+        <h2 id="compare-title">同一份报名内容，两种排法</h2>
+        <p>先找“周六 10:30”和“报名参加”。切到另一种排法，再找一次。留意你第一眼停在哪儿。</p>
+        <fieldset class="study-options">
+          <legend>选择信息排法</legend>
+          <label><input type="radio" name="hierarchy" value="flat" checked> 大小差不多</label>
+          <label><input type="radio" name="hierarchy" value="ranked"> 突出重点</label>
+        </fieldset>
+      </header>
+      <article class="study-poster" aria-label="报名页草图">
+        <div class="poster-spine" aria-hidden="true">山页书店</div>
+        <div class="poster-copy">
+          <p class="poster-kicker">周末读书会</p>
+          <h3>《林间手记》</h3>
+          <p class="poster-meta"><strong>周六 10:30</strong></p>
+          <a class="poster-action" href="#register">报名参加 <span aria-hidden="true">↓</span></a>
+          <section class="poster-section" id="schedule" aria-labelledby="preview-schedule">
+            <h4 id="preview-schedule">场次与地点</h4>
+            <p>山页书店二楼，每单 1 至 4 人。</p>
+          </section>
+          <section class="poster-section" id="register" aria-labelledby="preview-register" tabindex="-1">
+            <h4 id="preview-register">报名表</h4>
+            <p>在这里填写昵称和人数。</p>
+          </section>
+        </div>
+      </article>
+    </section>
+    <div class="guide-explain">
+      <section>
+        <h2>什么在引导你的视线？</h2>
+        <p>标题、时间和操作各有自己的重要程度，叫<strong>视觉层级（Visual Hierarchy）</strong>。这里先突出书名，下一眼能看到开场时间，再用按钮提示可以报名。</p>
+        <p>用来引导访客执行主要操作的按钮，叫<strong>行动按钮（Call to Action，CTA）</strong>。本页用“报名参加”，点它能找到同一页的报名表。</p>
+      </section>
+      <section class="guide-assignment">
+        <h2>新信息放在哪里？</h2>
+        <p>书店临时改到一楼阅读桌。你会把地点挪到封面前，还是更新“场次与地点”？先问自己，访客第一眼必须知道什么，准备到店时又要找什么。</p>
+        <details>
+          <summary>看看本例怎样写给 AI</summary>
+          <blockquote>主视觉先显示《林间手记》、周六 10:30 和“报名参加”。地址更新到正文的“场次与地点”，使访客准备到店时能找到正确的楼层。</blockquote>
+        </details>
+      </section>
+    </div>
     <p class="guide-next"><a href="../../examples/card-spacing/index.html#whitespace">加练 · 用留白把相关信息排成组</a></p>
+    <section class="course-output" id="project-output" aria-labelledby="content-order-title">
+      <h2 id="content-order-title">本课交付 · 信息顺序</h2>
+      <p>在第 1 课的草图上写下两个决定。第 3 课会沿用这套信息，再试不同的打开方式。</p>
+      <ol>
+        <li><strong>第一眼。</strong> 主视觉突出《林间手记》、周六 10:30 和“报名参加”。请读者试着在滚动前找到这三项。</li>
+        <li><strong>往下看。</strong> 在正文的“场次与地点”补充二楼和每单 1 至 4 人。“报名参加”会带访客到同一页的报名表。</li>
+      </ol>
+    </section>
     <nav class="course-after" aria-label="继续学习">
-      <p>试着说出访客应该先看到哪条信息、再点哪个入口。下一课会用同一个按钮试三种打开方式，观察各自怎样回到原处。</p>
+      <p>信息已经排好。第 3 课会用“查看场次”试三种打开方式，决定访客怎样看完细节，再继续报名。</p>
       <div>
         <a class="button secondary" href="../page-anatomy/index.html">上一课 · 认识网页</a>
         <a class="button" href="../compare-product-details/index.html">第 3 课 · 选择交互 <span aria-hidden="true">→</span></a>

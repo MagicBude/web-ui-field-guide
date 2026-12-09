@@ -13,7 +13,7 @@
 
 ## 从这里阅读
 
-下载仓库后，用浏览器打开[网页表达课首页](site/index.html)，点“从零开始”查看[五课入门路线](site/learn/index.html)。从认识网页、安排内容，到选择交互和补齐状态。第五课可以填写并复制一份自己的[AI 建站需求](site/learn/write-brief/index.html)，再根据验收条件检查做出来的网页。
+下载仓库后，用浏览器打开[网页表达课首页](site/index.html)，点“从零开始”查看[五课入门路线](site/learn/index.html)。五课围绕同一张书店读书会报名页，从页面草图、信息顺序，到操作和状态。第五课把每一步的决定合成一份可复制的[AI 建站需求](site/learn/write-brief/index.html)，并用[验收练习](site/learn/write-brief/verify.html)逐项检查成品。
 
 ![书店活动页的区域标注，左侧选中了主视觉，右侧显示它的用途和给 AI 的需求示例](docs/design/page-anatomy-preview.png)
 

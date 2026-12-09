@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="山页书店《林间手记》周末读书会报名页。网页表达课的独立示例。">
+  <title>《林间手记》读书会 · 山页书店</title>
+  <link rel="stylesheet" href="booking.css">
+  <script src="booking.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="frame">
+      <a class="brand" href="#main">山页书店</a>
+      <nav aria-label="活动导航">
+        <a href="#schedule">场次</a>
+        <a href="#register">报名</a>
+        <a href="#visit">到店</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="event-hero" aria-labelledby="event-title">
+      <div class="frame hero-layout">
+        <div class="hero-copy">
+          <p class="event-type">周末读书会</p>
+          <h1 id="event-title">林间手记</h1>
+          <p class="event-time">周六 10:30</p>
+          <p>从一段写树的文字出发，说说你在哪个地方留意过同一棵树。</p>
+          <a class="action" href="#register">报名参加 <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-rings"></div>
+          <div class="art-book">
+            <span class="book-label">山页书店 · 自然共读</span>
+            <span class="book-title">林间<br>手记</span>
+            <div class="book-trees"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame event-info" id="schedule" aria-labelledby="schedule-title">
+      <h2 id="schedule-title">场次与地点</h2>
+      <details>
+        <summary>查看场次</summary>
+        <dl>
+          <div><dt>时间</dt><dd>周六 10:30</dd></div>
+          <div><dt>地点</dt><dd>山页书店二楼</dd></div>
+          <div><dt>每单人数</dt><dd>1 至 4 人</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <section class="frame registration" id="register" aria-labelledby="register-title">
+      <div class="registration-copy">
+        <h2 id="register-title">报名参加</h2>
+        <p>填写昵称和同行人数，提交后可以核对报名场次。</p>
+        <p class="demo-note" id="booking-sample-note">课程演示。报名结果在当前页面模拟，填写的内容仅用于本次练习。</p>
+      </div>
+      <form class="booking-form" id="booking-form" aria-labelledby="register-title" aria-describedby="booking-sample-note">
+        <fieldset id="booking-fields" disabled>
+          <legend>报名信息</legend>
+          <div class="form-field">
+            <label for="booking-nickname">昵称 <span>必填</span></label>
+            <input id="booking-nickname" type="text" maxlength="30" autocomplete="off" required>
+            <p class="field-error" id="booking-nickname-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="booking-people">人数 <span>必填</span></label>
+            <input id="booking-people" type="number" min="1" max="4" step="1" value="1" aria-describedby="booking-people-hint" required>
+            <p class="field-error" id="booking-people-error" hidden></p>
+            <p class="field-hint" id="booking-people-hint">含本人，每单填写 1 至 4 人。</p>
+          </div>
+          <button type="submit" class="action" id="booking-submit">提交报名</button>
+          <details class="booking-simulation" id="booking-simulation" hidden>
+            <summary>试试提交失败</summary>
+            <label><input type="checkbox" id="booking-fail-next"> 让下一次有效提交失败</label>
+            <p>按原来的内容再提交一次，就能走到成功结果。</p>
+          </details>
+        </fieldset>
+        <p id="booking-status" role="status" tabindex="-1"></p>
+        <button type="reset" class="reset-button" id="booking-restart" hidden>重新练习</button>
+        <p id="booking-fallback">启用 JavaScript 后可以模拟报名。</p>
+      </form>
+    </section>
+  </main>
+  <footer id="visit">
+    <div class="frame footer-layout">
+      <h2>山页书店</h2>
+      <p><strong>营业时间</strong><br>周二至周日 10:00–18:00</p>
+      <p><strong>活动咨询</strong><br>到店请询问一楼服务台</p>
+    </div>
+  </footer>
+</body>
+</html>

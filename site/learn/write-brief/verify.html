@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="打开完整的书店报名页，按页面内容、提交过程和手机排版逐项检查，练习把发现的问题说给 AI。">
+  <title>照着需求验收一张报名页 · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/course.css">
+  <link rel="stylesheet" href="../../assets/css/write-brief.css">
+  <script src="../../assets/js/shell.js" defer></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="learn"></header>
+  <main class="container brief-lesson" id="main">
+    <nav class="course-trail" aria-label="课程进度">
+      <a href="index.html#review-title">回到第 5 课</a><span>验收练习</span>
+    </nav>
+    <header class="brief-intro">
+      <h1>照着需求<span class="verify-title-word">验收</span>一张报名页</h1>
+      <p>假设 AI 按第 5 课的需求交了一张书店报名页。打开它，一次只检查一件事。实际看到的结果符合预期，再勾选这一项。</p>
+      <a class="button" href="../../examples/booking-page/index.html" target="_blank" rel="noopener">打开报名页成品（新标签） <span aria-hidden="true">↗</span></a>
+      <details class="verify-files">
+        <summary>收到网页文件时，应该打开哪个？</summary>
+        <p>这个例子由三个文件组成。<code>index.html</code> 放页面内容，<code>booking.css</code> 管颜色和排版，<code>booking.js</code> 管校验和模拟提交。从文件管理器打开时，把三个文件放在同一个文件夹，再双击 <code>index.html</code>。</p>
+      </details>
+    </header>
+    <form class="brief-review" autocomplete="off" id="verify-checks">
+      <fieldset class="verify-checks">
+        <legend>按顺序检查</legend>
+        <ol>
+          <li>
+            <label><input type="checkbox"> <strong>找到时间和报名入口</strong></label>
+            <p>从页首开始看，确认书名、周六 10:30 和“报名参加”在一起。先试导航里的“场次”，它应把你带到下方的“场次与地点”。</p>
+          </li>
+          <li>
+            <label><input type="checkbox"> <strong>在同一页展开场次并进入报名表</strong></label>
+            <p>点“查看场次”，确认地点和人数范围就在原处展开。再回到页首点主视觉里的“报名参加”，页面应移到同一页的报名表。</p>
+          </li>
+          <li>
+            <label><input type="checkbox"> <strong>填错时知道该改哪里</strong></label>
+            <p>输入昵称“小山”和人数 0，点“提交报名”。人数框下应出现“至少报名 1 人”，焦点回到人数框，昵称仍保留。</p>
+          </li>
+          <li>
+            <label><input type="checkbox"> <strong>区分正在提交和已经成功</strong></label>
+            <p>把人数改成 2，再点“提交报名”。先出现“正在报名”，提交按钮暂时不可用。完成后可以确认场次是周六 10:30，人数是 2。</p>
+          </li>
+          <li>
+            <label><input type="checkbox"> <strong>提交失败后能用原信息重试</strong></label>
+            <p>点“重新练习”，再次填入“小山”和 2 人。展开“试试提交失败”，勾选后提交。看到失败提示时，昵称和人数应该都还在。再点一次提交，应能成功。</p>
+          </li>
+          <li>
+            <label><input type="checkbox"> <strong>用手机宽度重做一次</strong></label>
+            <p>在手机上打开，或把电脑浏览器窗口拉窄。场次、输入框和按钮应排成一列。重复填 0 和改成 2 的操作，检查能否通过上下滚动读完整条提示，并找到提交按钮。有手机的话，再试试键盘弹出时能否滚到按钮。</p>
+          </li>
+        </ol>
+        <button class="button secondary" type="reset">清空勾选</button>
+      </fieldset>
+    </form>
+    <section class="brief-review" aria-labelledby="verify-rewrite">
+      <h2 id="verify-rewrite">有一项没对，怎样请 AI 改？</h2>
+      <p>记下你刚才做的动作、实际看到的结果，以及改好后怎样复测。比如第 3 项只有页顶提示时，可以这样写。</p>
+      <blockquote>我在报名页输入“小山”和 0 人后点了“提交报名”。页顶显示“提交失败”，人数框下没有提示。请把“至少报名 1 人”放在人数框下，并保留昵称。改完用相同的输入再试一次。</blockquote>
+      <label class="verify-draft-label" for="verify-draft"><strong>写一条你看到的问题</strong></label>
+      <textarea id="verify-draft" class="verify-draft" rows="4" placeholder="我打开了……，输入或点击了……，现在看到……。请改成……，再用同样的步骤检查。"></textarea>
+    </section>
+    <nav class="course-after" aria-label="继续学习">
+      <p>验收自己的项目时，先用需求里写过的条件跑一遍。后续发现的新问题也可以用这里的写法记录。</p>
+      <div><a class="button secondary" href="index.html#brief-builder">回第 5 课写自己的需求</a><a class="button" href="../index.html">返回课程路线</a></div>
+    </nav>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>

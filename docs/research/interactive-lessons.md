@@ -30,3 +30,10 @@
 | [web.dev 布局偏移指南](https://web.dev/articles/optimize-cls) | 阅读图片缺少尺寸与预留空间的说明，以及 CLS 的指标定义。 | [封面对照](../../site/examples/cover-shift/index.html)显示按钮在单次模拟加载中的位移。 |
 | [Carbon Design System 的标签指南](https://www.carbondesignsystem.com/building-blocks/core/components/tag/guidelines) | 阅读标签用途与分类、筛选的文字说明。 | [书单筛选](../../site/examples/filter-books/index.html#chip)用小标签列出正在生效的条件。 |
 | [GOV.UK Design System 的分页指南](https://design-system.service.gov.uk/components/pagination/) | 阅读使用条件、当前页标记、窄屏页码和前后页的示例代码。 | [长书单对照](../../site/examples/browse-booklist/index.html#pagination)用三页书展示页码跳转，并加上本站自制的另一种追加列表。 |
+
+## 同一任务贯穿课程
+
+2026 年 12 月 9 日查阅以下资料。
+
+- 阅读 Diátaxis 对教程目标、可见结果和连贯学习步骤的说明。本站围绕同一张报名页安排五次练习，每次留下下一课或最终需求可用的结果。[Diátaxis 教程设计](https://diataxis.fr/tutorials/)
+- 阅读 MDN 对原生展开和模态框的说明，重点查阅摘要控件、键盘操作以及模态框打开后的行为。示例文字、结构和交互设计为本站自编。[MDN 展开控件](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details) · [MDN 对话框](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)

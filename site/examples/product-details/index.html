@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>我只想看一眼参数 · 网页表达课</title>
+  <link rel="icon" href="../../assets/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/shell.js" defer></script>
+  <script src="../../assets/js/lesson.js" defer></script>
+</head>
+<body>
+  <header data-site-header data-root="../../" data-active="examples"></header>
+  <main id="main" class="container lesson-page">
+    <nav aria-label="当前位置" class="breadcrumb"><a href="../index.html">看示例</a><span aria-hidden="true">/</span><span>产品参数</span></nav>
+    <article class="lesson-body">
+    <h1>我只想看一眼参数</h1>
+    <p class="lesson-intro">查 B-20 的安装尺寸，再接着看第三款。换一种查看方式，你从哪一行继续？</p>
+
+    <section class="lesson-lab" id="compare" aria-labelledby="compare-heading">
+      <div class="lab-toolbar">
+        <div class="lab-controls-title">
+          <h2 id="compare-heading">同一组型号，三种查看方式</h2>
+          <button class="lesson-quiet" type="button" id="lab-reset">重置演示</button>
+        </div>
+        <span id="lab-feedback" class="lesson-sr" role="status"></span>
+        <p class="lab-instructions">先选一种方式，再点 B-20 旁边的“看参数”。</p>
+        <div class="lab-modes" role="group" aria-label="参数查看方式">
+          <button type="button" data-mode="detail" aria-pressed="false">模拟详情页</button>
+          <button type="button" data-mode="inline" aria-pressed="true">行内展开</button>
+          <button type="button" data-mode="drawer" aria-pressed="false">侧边抽屉</button>
+        </div>
+      </div>
+      <div class="lab-stage">
+        <section class="lab-list" aria-labelledby="models-heading">
+          <h3 id="models-heading">型号列表</h3>
+          <ul id="model-list"></ul>
+        </section>
+        <section class="lab-drawer" id="lab-drawer" aria-label="侧边抽屉" hidden>
+          <div class="panel-top"><span>型号参数</span><button type="button" id="drawer-close" class="lab-small">关闭 <span aria-hidden="true">×</span></button></div>
+          <div class="spec-body"></div>
+        </section>
+        <section class="lab-detail" aria-label="型号详情页" hidden>
+          <div class="panel-top"><span>型号详情页</span><button type="button" id="detail-back" class="lab-small">← 返回型号列表</button></div>
+          <div class="spec-body"></div>
+        </section>
+        <noscript>打开 JavaScript 后可以切换和操作上面的三种示例。第二款 B-20 的示例安装尺寸为 32 × 18 mm。</noscript>
+      </div>
+    </section>
+    <p class="lesson-observe" id="observe"><strong>观察</strong><span id="observation">打开参数后，还能看见哪些型号？关掉面板后，刚才选中的那一行在哪里？</span></p>
+    <p class="related-term">从侧边滑出的面板叫<strong>抽屉（Drawer）</strong>。<a href="../../terms/drawer/index.html">看抽屉的图解与用法 →</a></p>
+
+    <section class="writing-practice" id="practice" aria-labelledby="practice-heading">
+      <h2 id="practice-heading">向 AI 提需求</h2>
+      <label for="request-draft">选一种你喜欢的做法，写清点哪里、看到什么、怎样继续看下一款。</label>
+      <textarea id="request-draft" rows="3" placeholder="客户在型号列表里点……"></textarea>
+      <div class="draft-actions"><button type="button" class="lab-small" id="copy-draft" disabled>复制我的需求</button><span id="draft-status" role="status"></span></div>
+      <details class="practice-reference">
+        <summary>对照参考说法<span id="reference-mode">（侧边抽屉）</span></summary>
+        <div>
+          <blockquote id="reference-text">点型号旁的“看参数”时，从右侧打开该型号的尺寸表。关掉面板后，列表仍停在刚才读到的那一行，按 Tab 可以继续往下看。</blockquote>
+          <button type="button" class="lesson-quiet" id="copy-reference">复制例句</button>
+          <span class="lesson-feedback" id="reference-status" role="status"></span>
+        </div>
+      </details>
+    </section>
+    <section class="transfer-task" aria-labelledby="transfer-heading">
+      <h2 id="transfer-heading">换个目标，再选一次</h2>
+      <p>如果客户要<strong>同时对照 A-10 和 B-20 的尺寸</strong>，你会选哪种方式？回到演示区试试看，再检查你的需求里有没有说清楚两份参数怎样留在眼前。</p>
+      <a href="#compare">回到演示区 ↑</a>
+      <details><summary>检查我的想法</summary><p>试着在“行内展开”里先后打开两款。两个尺寸现在可以一起看。若你更喜欢抽屉，也可以告诉 AI 给它加一个“加入对比”入口，并说明两款型号会在哪里并排出现。</p></details>
+    </section>
+      <p><a href="../../learn/compare-product-details/index.html#compare">第 3 课 · 对照查看场次的三种做法</a></p>
+    </article>
+  </main>
+  <footer data-site-footer data-root="../../"></footer>
+</body>
+</html>
